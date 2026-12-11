@@ -12,6 +12,9 @@ from __future__ import annotations
 import math
 
 RAYS = 256
+# Unity's default Light.shadowNearPlane. Surfaces nearer the light than this, such as the lamp fitting it
+# sits in, neither stop it nor count as where it lands.
+SHADOW_NEAR = 0.2
 
 
 def directions(n: int = RAYS) -> list[tuple[float, float, float]]:
@@ -37,10 +40,12 @@ def farthest_lit(hits, shadowed: bool, light_range: float) -> float:
     """Along one ray, the distance of the farthest surface the light lights. `hits` are the ray's
     crossings in order, (distance, faces the light, casts shadows): a surface lights only where it faces
     the light; a back face, or a surface that casts no shadow, lets the light through (as in both
-    renderers); a shadow-casting surface facing a light that casts shadows stops it. The light's range
-    where it lights nothing."""
+    renderers); a shadow-casting surface facing a light that casts shadows stops it. Surfaces within the
+    shadow near plane (SHADOW_NEAR) are left out. The light's range where it lights nothing."""
     lit = None
     for dist, facing, casts in hits:
+        if dist < SHADOW_NEAR:
+            continue
         if facing:
             lit = dist
             if shadowed and casts:

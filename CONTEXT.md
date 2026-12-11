@@ -114,6 +114,10 @@ _Avoid_: lightmaps, bake
 The Blender lights and World that a Map Variant recreates from the Game's lights, sky, ambient light and fog.
 _Avoid_: light setup, light preset
 
+**Light Reach**:
+How far one of the Game's point or spot lights reaches into its Map Variant: the typical distance of the farthest surface it lights, which the Lighting Rig matches the Game's falloff at.
+_Avoid_: light distance, falloff distance
+
 **Grade**:
 The colour grade a Game applies at one Time of Day, applied inside materials.
 _Avoid_: LUT, colour correction, post

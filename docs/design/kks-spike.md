@@ -192,7 +192,7 @@ Points that bear on the contract and the decisions, to settle before the Extract
 
 Fitted on the KKS Golden Maps' Reference Captures (camera "game"), 2026-11-26; mean ΔE before the Grade for aquariuminside, hoteloutside and minsyukulobby, from 10.5, 10.7 and 5.2 at the first build:
 
-- **Point and spot lights** agree with Unity's falloff at 0.6 of their range (`games.LIGHTS["KKS"].point_reference`; 0.2 to 0.8 tried). minsyukulobby went from 5.2 at 0.2 to 3.8; past 0.6 nothing changes.
+- **Point and spot lights** agree with Unity's falloff at 0.6 of their range (`games.LIGHTS["KKS"].point_reference`; 0.2 to 0.8 tried). minsyukulobby went from 5.2 at 0.2 to 3.8; past 0.6 nothing changes. Where the light's Light Reach is nearer, it is matched there instead (ADR 0038).
 - **An unbaked skybox reflection** reflects the ambient light (ADR 0037): hoteloutside 8.9 with the sky, 7.2 with the ambient.
 - **Lux Water's opacity** is 1 − exp(−_Density · 5 m) (`materials.WATER_DEPTH`; 2, 5 and 15 m tried, against the tier's constant 0.6). aquariuminside's tank glass is a Lux surface the camera looks through, and the constant tinted everything behind it: 8.4 to 6.5.
 - **The detail normal map** takes `_DetailAlbedoMap`'s tiling, as Unity's Standard samples it.

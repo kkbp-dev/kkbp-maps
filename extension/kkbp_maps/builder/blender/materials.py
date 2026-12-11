@@ -25,6 +25,7 @@ import bpy
 
 from .. import look, shaders
 from ..games import light_convention
+from ..reach import match_distance
 from .nodes import Graph, io, new_group
 
 PROP_TILE = "kkbp_maps_lightmap_tile"
@@ -943,16 +944,18 @@ def unity_light_rgb(color, intensity: float, lights_use_linear_intensity: bool) 
     return [linear(c * intensity) for c in color[:3]]
 
 
-def point_power(color, intensity: float, light_range: float, convention) -> tuple[tuple, float]:
+def point_power(color, intensity: float, light_range: float, convention, reach: float | None = None
+                ) -> tuple[tuple, float]:
     """A Unity point or spot light as a Blender light's (colour, watts). A Blender light of P watts lights
     a white diffuse surface at distance d to P / (4π² d²) (measured in both renderers); Unity's to
-    colour · 1 / (1 + 25 (d/range)²). They agree at d = point_reference · range."""
+    colour · 1 / (1 + 25 (d/range)²). They agree at d = point_reference · range, or at the light's
+    `reach` into the Map where that is nearer (builder/reach.py, ADR 0038)."""
     rgb = unity_light_rgb(color, intensity, convention.lights_use_linear_intensity)
     peak = max(rgb)
     if peak <= 0 or light_range <= 0:
         return (1.0, 1.0, 1.0), 0.0
-    share = look.number("point_reference", convention.point_reference)
-    d = share * light_range
+    d = match_distance(look.number("point_reference", convention.point_reference), light_range, reach)
+    share = d / light_range
     falloff = 1.0 / (1.0 + 25.0 * share ** 2)
     return tuple(c / peak for c in rgb), 4.0 * math.pi ** 2 * d * d * falloff * peak
 

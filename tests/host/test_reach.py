@@ -30,11 +30,15 @@ def test_farthest_lit_goes_through_back_faces_and_non_casters():
     assert reach.farthest_lit([], shadowed=False, light_range=20.0) == 20.0
 
 
-def test_farthest_lit_leaves_out_the_lamp_fitting():
-    # a light a centimetre inside its fitting, then the floor 2.4 m below
-    hits = [(0.01, True, True), (2.4, True, True), (2.6, True, True)]
+def test_farthest_lit_passes_over_the_lamp_fitting():
+    # a light a centimetre inside its housing, a shade at 0.25 m, then the floor 2.4 m below
+    hits = [(0.01, True, True), (0.25, True, True), (2.4, True, True), (2.6, True, True)]
     assert reach.farthest_lit(hits, shadowed=True, light_range=10.0) == 2.4
-    assert reach.farthest_lit([(0.01, True, True)], shadowed=True, light_range=10.0) == 10.0
+    # a ray that meets only the fitting is left out; one that meets nothing gives the range
+    assert reach.farthest_lit([(0.01, True, True), (0.12, False, True)], shadowed=True, light_range=10.0) is None
+    assert reach.farthest_lit([], shadowed=True, light_range=10.0) == 10.0
+    assert reach.median([None, 3.0, None, 1.0, 2.0]) == 2.0
+    assert reach.median([None]) is None
 
 
 def test_match_distance_is_the_nearer():

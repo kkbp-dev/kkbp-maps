@@ -30,8 +30,9 @@ def map_tree(made: dict, world: dict):
     return water._tree(parts)[0], np.concatenate(casts)
 
 
-def light_reach(tree, casts, light: dict) -> float:
-    """A point or spot light's reach: the median over its rays of the farthest surface it lights."""
+def light_reach(tree, casts, light: dict) -> float | None:
+    """A point or spot light's reach: the median over its rays of the farthest surface it lights; None if
+    every ray meets only its fitting."""
     p = Vector(light["position"])
     rng = light["range"]
     rays = rule.directions()

@@ -12,9 +12,9 @@ from __future__ import annotations
 import math
 
 RAYS = 256
-# Unity's default Light.shadowNearPlane. Surfaces nearer the light than this, such as the lamp fitting it
-# sits in, neither stop it nor count as where it lands.
-SHADOW_NEAR = 0.2
+# A light's fitting: surfaces nearer the light than this, such as the lamp housing or shade it sits in,
+# neither stop it nor count as where it lands (a little beyond Unity's default shadow near plane, 0.2 m).
+FITTING = 0.3
 
 
 def directions(n: int = RAYS) -> list[tuple[float, float, float]]:
@@ -36,26 +36,30 @@ def in_cone(rays, forward, angle_deg: float) -> list:
     return out or [tuple(forward)]
 
 
-def farthest_lit(hits, shadowed: bool, light_range: float) -> float:
+def farthest_lit(hits, shadowed: bool, light_range: float) -> float | None:
     """Along one ray, the distance of the farthest surface the light lights. `hits` are the ray's
     crossings in order, (distance, faces the light, casts shadows): a surface lights only where it faces
     the light; a back face, or a surface that casts no shadow, lets the light through (as in both
     renderers); a shadow-casting surface facing a light that casts shadows stops it. Surfaces within the
-    shadow near plane (SHADOW_NEAR) are left out. The light's range where it lights nothing."""
+    light's FITTING are passed over. None where the ray meets only the fitting, which says nothing about
+    the room; the light's range where it meets nothing at all."""
     lit = None
     for dist, facing, casts in hits:
-        if dist < SHADOW_NEAR:
+        if dist < FITTING:
             continue
         if facing:
             lit = dist
             if shadowed and casts:
                 break
-    return light_range if lit is None else lit
+    if lit is None:
+        return None if hits and hits[0][0] < FITTING else light_range
+    return lit
 
 
-def median(values) -> float:
-    v = sorted(values)
-    return v[len(v) // 2]
+def median(values) -> float | None:
+    """The median of the values that aren't None; None if none is."""
+    v = sorted(x for x in values if x is not None)
+    return v[len(v) // 2] if v else None
 
 
 def match_distance(share: float, light_range: float, reach: float | None) -> float:

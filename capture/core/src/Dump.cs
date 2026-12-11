@@ -73,7 +73,7 @@ namespace KKMaps.Capture
             };
         }
 
-        private static string PathOf(Transform t)
+        internal static string PathOf(Transform t)
         {
             string p = t.name;
             for (t = t.parent; t != null; t = t.parent) p = t.name + "/" + p;

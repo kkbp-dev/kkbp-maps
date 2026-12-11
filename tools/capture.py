@@ -125,7 +125,8 @@ def variants(map_key: str) -> list[dict]:
 
 def request(look: dict, seed: bool, only: list[str] | None = None, lights: list[str] | None = None,
             views_only: list[str] | None = None, sun_off: bool = False, sun_no_shadows: bool = False,
-            camera: str = "studio", also_disable: list[str] | None = None) -> dict:
+            camera: str = "studio", also_disable: list[str] | None = None,
+            lights_off: list[str] | None = None) -> dict:
     """With `lights`, a run that only dumps each Map Variant's lights and those renderers, taking no frames."""
     views = {} if seed else json.loads(VIEWS.read_text(encoding="utf-8"))["views"]
     maps = []
@@ -155,6 +156,8 @@ def request(look: dict, seed: bool, only: list[str] | None = None, lights: list[
         out.update(sun_off=True, output=winpath(out_dir / "sun-off"))
     elif sun_no_shadows:
         out.update(sun_shadows_off=True, output=winpath(out_dir / "sun-no-shadows"))
+    elif lights_off:
+        out.update(lights_off=lights_off, output=winpath(out_dir / "lights-off"))
     elif also_disable:
         out.update(disable=look["disable_effects"] + also_disable,
                    output=winpath(out_dir / ("no-" + "-".join(also_disable))))
@@ -290,6 +293,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--also-disable", action="append", metavar="EFFECT",
                     help="also switch off this camera effect, such as SunShafts; frames go to "
                          "captures/<Game>/[<profile>/]no-<EFFECT>/ (a measurement)")
+    ap.add_argument("--light-off", action="append", metavar="PATH",
+                    help="switch off the light at this hierarchy path (as lights.json names it); frames go to "
+                         "captures/<Game>/[<profile>/]lights-off/ (a measurement)")
     ap.add_argument("--globals", nargs="+", metavar="NAME",
                     help="take no frames: dump these shader globals per Map Variant (globals.json)")
     ap.add_argument("--series", nargs=2, type=float, metavar=("COUNT", "SECONDS"),
@@ -331,7 +337,7 @@ def main(argv: list[str]) -> int:
         return 2
     look = json.loads(LOOK.read_text(encoding="utf-8"))
     req = request(look, args.seed, args.map, args.lights if args.lights is not None else ([] if args.globals else None),
-                  args.view, args.sun_off, args.sun_no_shadows, args.camera, args.also_disable)
+                  args.view, args.sun_off, args.sun_no_shadows, args.camera, args.also_disable, args.light_off)
     if args.globals:
         req["globals"] = args.globals
     if args.series:

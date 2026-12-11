@@ -33,7 +33,8 @@ namespace KKMaps.Capture
     /// view is taken n more times, that many seconds apart (&lt;view&gt;.t&lt;k&gt;.png), with &lt;view&gt;.series.json
     /// holding each frame's moment (Dump.Moment). With "frames": false it writes no frames; with "sun_off": true the
     /// Map's sun (RenderSettings.sun) is switched off after each Time of Day is set, and with
-    /// "sun_shadows_off": true it casts no shadows. The result goes
+    /// "sun_shadows_off": true it casts no shadows; with "lights_off": [paths] the lights at those hierarchy paths
+    /// (as Dump.Lights writes them) are switched off after each Time of Day is set. The result goes
     /// to kkbp-maps-capture.result.json next to the request:
     /// { "state": "running" | "succeeded" | "failed", "error": …, "files": […], "warnings": […], "views": […] },
     /// rewritten after each view while "running", then the game quits.
@@ -119,6 +120,7 @@ namespace KKMaps.Capture
             var rendererNames = List(request, "renderers").Cast<string>().ToList();
             bool sunOff = request.ContainsKey("sun_off") && (bool)request["sun_off"];
             bool sunShadowsOff = request.ContainsKey("sun_shadows_off") && (bool)request["sun_shadows_off"];
+            var lightsOff = new HashSet<string>(List(request, "lights_off").Cast<string>());
 
             Dictionary<string, object> series = request.ContainsKey("series") ? (Dictionary<string, object>)request["series"] : null;
             int seriesCount = series != null ? Int(series, "count", 10) : 0;
@@ -146,6 +148,21 @@ namespace KKMaps.Capture
                     if (sunShadowsOff && RenderSettings.sun != null)
                     {
                         RenderSettings.sun.shadows = LightShadows.None;   // to measure what its shadows take away
+                        yield return new WaitForSecondsRealtime(0.5f);
+                    }
+                    if (lightsOff.Count > 0)
+                    {
+                        var found = new HashSet<string>();
+                        foreach (var l in Resources.FindObjectsOfTypeAll<Light>())
+                        {
+                            if (!l.gameObject.scene.IsValid()) continue;
+                            string path = Dump.PathOf(l.transform);
+                            if (!lightsOff.Contains(path)) continue;
+                            l.enabled = false;   // to measure what a light adds (look check)
+                            found.Add(path);
+                        }
+                        foreach (var path in lightsOff.Except(found))
+                            warnings.Add(vname + ": no light at " + path);
                         yield return new WaitForSecondsRealtime(0.5f);
                     }
                     Resources.UnloadUnusedAssets();

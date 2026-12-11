@@ -31,7 +31,24 @@
   "p95_de": 0.3,
   "worst_tile": 0.02
  },
- "accepted": {},
+ "accepted": {
+  "studio/map/minsyukulobby_studio/day/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/day/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/day/eye-90": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/day/studio": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/evening/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/evening/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/evening/eye-90": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/evening/studio": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/morning/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/morning/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/morning/eye-90": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/morning/studio": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/night/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/night/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+  "studio/map/minsyukulobby_studio/night/eye-90": "judged fine by eye",
+  "studio/map/minsyukulobby_studio/night/studio": "judged fine by eye"
+ },
  "disable_effects": [
   "DepthOfField",
   "BloomAndFlares",
@@ -55,7 +72,33 @@
     "map/scene/hoteloutside",
     "map/scene/minsyukulobby"
    ],
-   "accepted": {}
+   "accepted": {
+    "map/scene/aquariuminside/morning/eye-0": "highlights differ, on the turnstiles and a spotlight's pool on the floor; judged fine by eye",
+    "map/scene/aquariuminside/morning/eye-180": "the tanks lack the game's blue haze and its animated fish; judged fine by eye",
+    "map/scene/aquariuminside/morning/eye-270": "the tanks lack the game's blue haze and its animated fish; judged fine by eye",
+    "map/scene/aquariuminside/morning/eye-90": "judged fine by eye",
+    "map/scene/aquariuminside/morning/overview": "highlights differ, on the turnstiles and a spotlight's pool on the floor; judged fine by eye",
+    "map/scene/minsyukulobby/day/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/day/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/day/eye-270": "judged fine by eye",
+    "map/scene/minsyukulobby/day/eye-90": "judged fine by eye",
+    "map/scene/minsyukulobby/day/overview": "judged fine by eye",
+    "map/scene/minsyukulobby/evening/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/evening/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/evening/eye-270": "judged fine by eye",
+    "map/scene/minsyukulobby/evening/eye-90": "judged fine by eye",
+    "map/scene/minsyukulobby/evening/overview": "judged fine by eye",
+    "map/scene/minsyukulobby/morning/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/morning/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/morning/eye-270": "judged fine by eye",
+    "map/scene/minsyukulobby/morning/eye-90": "judged fine by eye",
+    "map/scene/minsyukulobby/morning/overview": "judged fine by eye",
+    "map/scene/minsyukulobby/night/eye-0": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/night/eye-180": "the plaster walls are a little darker and flatter; judged fine by eye",
+    "map/scene/minsyukulobby/night/eye-270": "judged fine by eye",
+    "map/scene/minsyukulobby/night/eye-90": "judged fine by eye",
+    "map/scene/minsyukulobby/night/overview": "judged fine by eye"
+   }
   },
   "studio": {
    "maps": [

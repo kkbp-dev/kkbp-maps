@@ -1,5 +1,7 @@
 # kkbp-maps
 
+<p align="center"><img src="docs/images/hero.jpg" alt="A KK Map in Blender's 3D Viewport, and the Map Library's Maps and Props in the Asset Browser" width="900"></p>
+
 Turn the maps of your own KK, KKS or SVS install into Blender asset libraries:
 
 - every prop (desks, chairs, trees) and every shell piece (walls, floors, terrain) as a tagged asset, kept once however many maps use it;

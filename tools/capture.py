@@ -88,6 +88,17 @@ def use_game(game: str):
 use_game("KK")
 
 
+def use_survey(folder: Path):
+    """Points the paths at a survey (tools/look.py --survey): its own look file, Capture Views and
+    Map Bundles in `folder`, outside the repository, and its captures in captures/<Game>/survey/, so the
+    Golden Maps' are left alone."""
+    global LOOK, VIEWS, OUT, GOLDEN
+    LOOK = folder / "look.json"
+    VIEWS = folder / "views.json"
+    OUT = REPO / "captures" / GAME / "survey"
+    GOLDEN = folder / "bundles" / GAME
+
+
 def winpath(p: Path) -> str:
     """A Linux path as Wine sees it (Z: is /); a Windows path stays as it is."""
     return str(p) if os.name == "nt" else "Z:" + str(p).replace("/", "\\")
@@ -257,7 +268,7 @@ def keep_views(placed: list[dict]):
     views.sort(key=lambda v: (v["map"], v["variant"], v["name"]))
     VIEWS.parent.mkdir(parents=True, exist_ok=True)
     VIEWS.write_text(json.dumps({"game": GAME, "space": "blender", "views": views}, indent=1) + "\n", encoding="utf-8")
-    print(f"capture: kept {len(new)} new Capture Views, {len(views)} in all, in {VIEWS.relative_to(REPO)}")
+    print(f"capture: kept {len(new)} new Capture Views, {len(views)} in all, in {VIEWS}")
 
 
 def main(argv: list[str]) -> int:
@@ -288,8 +299,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--series-properties", nargs="+", default=[], metavar="PROPERTY")
     ap.add_argument("--sun-no-shadows", action="store_true",
                     help="the Map's sun casts no shadows; frames go to captures/<Game>/sun-no-shadows/ (a measurement)")
+    ap.add_argument("--survey", metavar="FOLDER",
+                    help="a survey's folder (look.json, views.json, bundles/) instead of the Golden Maps")
     args = ap.parse_args(argv)
     use_game(args.game)
+    if args.survey:
+        use_survey(Path(args.survey).resolve())
     look_camera = json.loads(LOOK.read_text(encoding="utf-8")).get("camera", "studio") if LOOK.exists() else "studio"
     args.camera = args.camera or look_camera
     if args.camera not in EXES:

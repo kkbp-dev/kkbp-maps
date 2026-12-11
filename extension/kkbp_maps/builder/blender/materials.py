@@ -255,7 +255,12 @@ def base_material(bundle, material_id: str, images: Images) -> bpy.types.ShaderN
     m = bundle.materials[material_id]
     tier = shaders.tier(m["shader"])
     inputs = [("Light Tint", "NodeSocketColor", (1.0, 1.0, 1.0, 1.0))] if tier.model == "koikano" else []
-    tree = new_group(f".KKM {m['name']} {material_id[:8]}", inputs=inputs, outputs=BASE_OUTPUTS)
+    depth_aware = tier.model == "water" and tier.depth_model and look.get("water") == "depth"
+    if depth_aware:
+        inputs = [(WATER_DEPTH_INPUT, "NodeSocketFloat", WATER_DEEP), (WATER_BAKED_INPUT, "NodeSocketFloat", 0.0)]
+    outputs = BASE_OUTPUTS + ([(WATER_TINT_OUTPUT, "NodeSocketColor"), (WATER_REFRACT_OUTPUT, "NodeSocketVector")]
+                              if depth_aware else [])
+    tree = new_group(f".KKM {m['name']} {material_id[:8]}", inputs=inputs, outputs=outputs)
     tree[PROP_HASH] = material_id
     tree["kkbp_maps_shader"] = m["shader"]
     tree["kkbp_maps_tier"] = tier.level
@@ -265,7 +270,7 @@ def base_material(bundle, material_id: str, images: Images) -> bpy.types.ShaderN
     elif tier.model == "unlit":
         _unlit(g, out, bundle, m, tier, images)
     elif tier.model == "water":
-        _water(g, out, m, tier)
+        _water(g, out, bundle, m, tier, images, ((tree_in, WATER_DEPTH_INPUT), (tree_in, WATER_BAKED_INPUT)) if depth_aware else None)
     else:
         _standard(g, out, bundle, m, images, vertex_color=tier.vertex_color)
     return tree
@@ -437,19 +442,127 @@ def _koikano(g: Graph, out, tree_in, bundle, m, images):
 WATER_DEPTH = 5.0
 
 
-def _water(g: Graph, out, m, tier):
+WATER_DEPTH_INPUT = "Water Depth"   # water.DEPTH_INPUT: metres of water straight down from the surface
+WATER_BAKED_INPUT = "Water Depth Baked"   # water.BAKED_INPUT: 1 where the depth was measured, else the flat rule
+WATER_DEEP = 1000.0                 # water.DEEP
+WATER_TINT_OUTPUT = "Water Transmission Tint"   # what the refracted scene is multiplied by (water._refract)
+WATER_REFRACT_OUTPUT = "Water Refraction Normal"  # the normal it is refracted through
+# The games bend what shows through by a screen-space offset, far more than a surface this smooth refracts;
+# the refraction's normal is the waves' at this many times their strength. Fitted on hoteloutside's pool.
+RIPPLE_GAIN = 6.0
+RIPPLE_SIZE = 4.0   # metres the river's normal map spans in world space
+GRAZING = 0.05                      # the least |N·V| the depth along the view is divided by
+
+
+# Sea foam where the water is shallow (water=depth): the band of vertical depth it fades out over, and its
+# colour, which the captures show near white. Fitted on hoteloutside's captures.
+FOAM_BAND = 0.5
+FOAM_ALBEDO = 0.8
+
+
+def _water_waves(g: Graph, bundle, m, images, gain: float = 1.0):
+    """A NatureManufacture river's normal map (_WaterNormal, xy in alpha and green as Unity's DXT5nm),
+    scaled by _NormalScale and `gain`, as a world normal of water lying flat, the map laid out in world
+    space RIPPLE_SIZE metres across (the river's own UVs stretch it over the whole pool); None where it
+    has none."""
+    slot = _texture(bundle, m, "_WaterNormal")
+    if slot is None:
+        return None
+    img = images.get(bundle, slot["texture"])
+    size = look.number("ripple_size", RIPPLE_SIZE)
+    uv = g.vmath("MULTIPLY", (g.node("ShaderNodeNewGeometry"), "Position"), (1.0 / size, 1.0 / size, 0.0))
+    tex = g.node("ShaderNodeTexImage", image=img, interpolation="Linear", extension="REPEAT", Vector=uv)
+    k = m["floats"].get("_NormalScale", 1.0) * gain
+    x = g.math("MULTIPLY", g.math("MULTIPLY_ADD", (tex, "Alpha"), 2.0, -1.0), k)
+    y = g.math("MULTIPLY", g.math("MULTIPLY_ADD", (g.node("ShaderNodeSeparateColor", Color=(tex, "Color")), "Green"),
+                                  2.0, -1.0), k)
+    return g.vmath("NORMALIZE", g.node("ShaderNodeCombineXYZ", X=x, Y=y, Z=1.0))
+
+
+def _water_foam(g: Graph, bundle, m, images, depth, baked):
+    """Lux Water's foam where the water is shallow: its foam mask (_MainTex's alpha, mapped by world
+    position at _FoamTiling) over a band FOAM_BAND deep at the shore; 0 where the depth wasn't measured."""
+    slot = _texture(bundle, m, "_MainTex")
+    if slot is None or not m["floats"].get("_FoamEnabled", 0.0):
+        return None
+    img = images.get(bundle, slot["texture"])
+    tiling = m["floats"].get("_FoamTiling", 1.0)
+    uv = g.vmath("MULTIPLY", (g.node("ShaderNodeNewGeometry"), "Position"), (tiling, tiling, 0.0))
+    tex = g.node("ShaderNodeTexImage", image=img, interpolation="Linear", extension="REPEAT", Vector=uv)
+    shore = g.math("SUBTRACT", 1.0, g.math("DIVIDE", depth, FOAM_BAND), clamp=True)
+    edge = g.math("MULTIPLY", shore, shore)
+    mask = g.math("MULTIPLY_ADD", (tex, "Alpha"), 2.0, edge)                 # the mask, widened at the edge
+    return g.math("MULTIPLY", g.math("MULTIPLY", g.math("MINIMUM", mask, 1.0), shore), baked)
+
+
+def _water(g: Graph, out, bundle, m, tier, images, depth=None):
     """Water as a smooth surface of one colour, partly see-through (shaders._water): its alpha is the
-    tier's, or 1 − exp(−density · WATER_DEPTH) where the tier names a density property."""
-    albedo = g.rgb(linear_rgb(m["colors"].get(tier.color, [0.0, 0.4, 0.7, 1.0])))
-    normal = (g.node("ShaderNodeNewGeometry"), "Normal")
-    bsdf = g.node("ShaderNodeBsdfPrincipled", **{"Base Color": albedo, "Metallic": 0.0, "Roughness": 0.05,
-                                                  "Normal": normal, "Specular IOR Level": 0.5})
-    g.link(bsdf, (out, "BSDF"))
+    tier's, or 1 − exp(−density · WATER_DEPTH) where the tier names a density property.
+
+    With `depth` (the look switch water=depth, blender/water.py: the measured depth straight down, and 1
+    where it was measured) it shades by the depth along the view, d = depth / |N·V|. Lux Water absorbs,
+    alpha 1 − exp(−density · d), adds its translucency to the direct light, and foams at the shore; a
+    NatureManufacture river mixes its deep and shallow colours by shallow = saturate((d +
+    _ShalowDepth)^_ShalowFalloff), shows what is under it by 1 − shallow, brightened by its translucency,
+    and ripples by its normal map. The reflection lies over the water whole, and what shows through is
+    refracted (water._refract). Unmeasured water keeps the flat rule."""
+    color = tier.color
+    fl, co = m["floats"], m["colors"]
+    albedo = g.rgb(linear_rgb(co.get(color, [0.0, 0.4, 0.7, 1.0])))
+    geo = g.node("ShaderNodeNewGeometry")
+    normal = (geo, "Normal")
     alpha = tier.alpha
-    if tier.density and tier.density in m["floats"]:
-        alpha = 1.0 - math.exp(-m["floats"][tier.density] * WATER_DEPTH)
-    for key, value in (("Alpha", alpha), ("Albedo", albedo), ("Metallic", 0.0), ("Smoothness", 0.95),
-                       ("Occlusion", 1.0), ("Normal", normal), ("Reflections", 1.0)):
+    smoothness = 0.95
+    if tier.density and tier.density in fl:
+        alpha = 1.0 - math.exp(-fl[tier.density] * WATER_DEPTH)
+    flat_alpha = alpha
+    tint = None
+    direct_color = None
+    if depth is not None:
+        depth, baked = depth
+        nv = g.math("MAXIMUM", g.math("ABSOLUTE", g.vmath("DOT_PRODUCT", normal, (geo, "Incoming"))), GRAZING)
+        d = g.math("DIVIDE", depth, nv)
+        if tier.depth_model == "absorb" and tier.density in fl:
+            alpha = g.math("SUBTRACT", 1.0, g.math("EXPONENT", g.math("MULTIPLY", d, -fl[tier.density])))
+            if "_TranslucencyColor" in co:   # the sun or moon scattered back through the waves: direct light only
+                k = fl.get("_TranslucencyIntensity", 1.0)
+                scatter = g.rgb(tuple(k * c for c in linear_rgb(co["_TranslucencyColor"])))
+                direct_color = g.mix(baked, albedo, g.mix(1.0, albedo, scatter, blend_type="ADD"))
+        elif tier.depth_model == "river":
+            shallow = g.math("POWER", g.math("ADD", d, fl.get("_ShalowDepth", 0.7)), fl.get("_ShalowFalloff", 0.0),
+                             clamp=True)
+            albedo = g.mix(g.math("MULTIPLY", shallow, baked), albedo,
+                           g.mix(shallow, g.rgb(linear_rgb(co.get("_DeepColor", [0.0, 0.0, 0.0, 1.0]))), albedo))
+            alpha = g.math("SUBTRACT", 1.0, shallow)
+            # its translucency brightens what shows through: 1 + power, the shallow one by the shallow mask
+            k = g.math("MULTIPLY_ADD", shallow, fl.get("_WaterShalowTranslucencyPower", 0.0),
+                       g.math("MULTIPLY", g.math("SUBTRACT", 1.0, shallow), fl.get("_WaterDeepTranslucencyPower", 0.0)))
+            k = g.math("ADD", k, 1.0)
+            tint = g.combine(k, k, k)
+        alpha = g.mix(baked, flat_alpha, alpha, data_type="FLOAT")
+        waves = _water_waves(g, bundle, m, images) if tier.depth_model == "river" else None
+        refract_normal = normal
+        if waves is not None:
+            normal = waves
+            refract_normal = _water_waves(g, bundle, m, images, look.number("ripple_gain", RIPPLE_GAIN))
+        foam = _water_foam(g, bundle, m, images, depth, baked) if tier.depth_model == "absorb" else None
+        if foam is not None:
+            albedo = g.mix(foam, albedo, (FOAM_ALBEDO,) * 3 + (1.0,))
+            if direct_color is not None:
+                direct_color = g.mix(foam, direct_color, (FOAM_ALBEDO,) * 3 + (1.0,))
+            alpha = g.math("MAXIMUM", alpha, foam)
+            smoothness = g.math("MULTIPLY_ADD", foam, -0.65, 0.95)
+    reflections = 1.0
+    if depth is not None:   # the reflection lies over the water whole, however much shows through it
+        reflections = g.mix(baked, 1.0, g.math("DIVIDE", 1.0, g.math("MAXIMUM", alpha, 0.05)), data_type="FLOAT")
+    bsdf = g.node("ShaderNodeBsdfPrincipled", **{"Base Color": direct_color or albedo, "Metallic": 0.0,
+                                                  "Roughness": 0.05, "Normal": normal, "Specular IOR Level": 0.5})
+    g.link(bsdf, (out, "BSDF"))
+    if depth is not None:
+        g.set(out, WATER_TINT_OUTPUT, tint if tint is not None else (1.0, 1.0, 1.0, 1.0))
+        g.set(out, WATER_REFRACT_OUTPUT, refract_normal)
+    for key, value in (("Alpha", alpha), ("Albedo", albedo), ("Metallic", 0.0), ("Smoothness", smoothness),
+                       ("Occlusion", 1.0), ("Normal", normal), ("Reflections", reflections)):
         g.set(out, key, value)
 
 

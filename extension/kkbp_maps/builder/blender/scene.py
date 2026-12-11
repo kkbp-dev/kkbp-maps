@@ -23,6 +23,7 @@ from ..games import light_convention
 from ..plan import LibraryPlan, MapPlan, VariantPlan, asset_nodes, koikano_tint, passes
 from . import materials as mats
 from . import sky as skystudio
+from . import water
 from .meshes import Meshes
 from .nodes import Graph
 
@@ -215,6 +216,7 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
         lm = {a["node"]: a for a in b.lightmap_sets[v["lightmap_set"]]["assignments"]} if v["lightmap_set"] else {}
         shown = _shown_nodes(b, v)
         objects: dict[int, bpy.types.Object] = {}
+        made_by_node: dict[int, list[bpy.types.Object]] = {}
         drawers: list[bpy.types.Object] = []
         for n in b.nodes:
             i = n["id"]
@@ -223,6 +225,7 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
             parent = objects.get(n["parent"]) if n["parent"] is not None else None
             made = fb.make_object(b, n, m.draws.get(i, ()), coll, parent, material_for)
             obj = objects[i] = made[0]
+            made_by_node[i] = made
             if i in m.roots:
                 asset = plan.assets.get(m.roots[i]) or plan.left_out_assets.get(m.roots[i])
                 obj[PROP_ASSET] = m.roots[i]
@@ -241,6 +244,8 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
                     o[mats.PROP_REALTIME_GI] = int(n["renderer"]["realtime_gi"])
                     o[PROP_LAYER] = n["renderer"]["layer"]
                     drawers.append(o)
+        if look.get("water") == "depth":
+            water.bake_variant(b, world, shown, m.draws, made_by_node, fb, fb.images.library)
         _link_lights(coll, [_light_object(plan.game, light_record, f"{vp.name} {light_record['type'].title()}")
                             for light_record in v["lights"]], v["lights"], drawers)
         w = build_world(b, as_shown, vp, fb, grade, sky_tree)

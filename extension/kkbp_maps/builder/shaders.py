@@ -28,17 +28,18 @@ class Tier:
     color: str | None = None     # the water model's colour property
     alpha: float = 1.0           # the water model's opacity
     density: str | None = None   # the water model's density property, which sets its opacity instead
+    depth_model: str | None = None   # how the water's depth shades it: "absorb" (Lux) or "river" (NatureManufacture)
 
 
 def _standard(level=REBUILT, reason="", double_sided=False, vertex_color=False):
     return Tier("standard", level, reason, double_sided, vertex_color=vertex_color)
 
 
-def _water(color, alpha=0.6, density=None, reason="water drawn as a smooth tinted surface"):
+def _water(color, alpha=0.6, density=None, depth_model=None, reason="water drawn as a smooth tinted surface"):
     """Water (Lux Water, NatureManufacture's rivers): its textures are foam, caustics and flow, not its
     colour; drawn as a smooth, partly see-through surface of one colour property (a first guess)."""
     return Tier("water", APPROXIMATED, reason, double_sided=True, blend="alpha", color=color, alpha=alpha,
-                density=density)
+                density=density, depth_model=depth_model)
 
 
 def blend_mode(material: dict) -> str:
@@ -101,11 +102,11 @@ TIERS: dict[str, Tier] = {
     # Lux Water: its _Color is the colour the captures show for the sea at evening and night, and its
     # _Density sets how much of what lies behind it shows (materials.WATER_DEPTH); its refraction, depth
     # absorption and underwater effect aren't drawn, so the day sea lacks the sand's turquoise.
-    "Lux Water/WaterSurface": _water("_Color", density="_Density"),
-    "Lux Water/WaterSurface Tessellation": _water("_Color", density="_Density"),
-    "NatureManufacture Shaders/Water/Water River Mobile": _water("_ShalowColor"),
-    "NatureManufacture Shaders/Water/Water River Tesseled": _water("_ShalowColor"),
-    "NatureManufacture Shaders/Water/Water River Tesseled Vertex Color": _water("_ShalowColor"),
+    "Lux Water/WaterSurface": _water("_Color", density="_Density", depth_model="absorb"),
+    "Lux Water/WaterSurface Tessellation": _water("_Color", density="_Density", depth_model="absorb"),
+    "NatureManufacture Shaders/Water/Water River Mobile": _water("_ShalowColor", depth_model="river"),
+    "NatureManufacture Shaders/Water/Water River Tesseled": _water("_ShalowColor", depth_model="river"),
+    "NatureManufacture Shaders/Water/Water River Tesseled Vertex Color": _water("_ShalowColor", depth_model="river"),
     "Legacy Shaders/Particles/VertexLit Blended": _unlit(APPROXIMATED, "drawn unlit", tint="_EmisColor"),
     "FX/MirrorReflection": _skip("mirror"),
     "Custom/MiniMapRoad": _skip("mini-map overlay"),

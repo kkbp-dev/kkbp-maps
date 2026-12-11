@@ -4,12 +4,12 @@
 
 Turn the maps of your own KK, KKS or SVS install into Blender asset libraries:
 
-- every prop and every structural piece as a tagged asset
-- every map as a finished asset at all three times of day
+- every map
+- every prop as a tagged asset
 
 It runs in Blender on Windows, Mac and Linux. It reads the game's files directly, so the game never has to start, and it ships no game content: your library is built from your own install. It is a sister project of [KKBP](https://github.com/kkbp-dev/kkbp), and its maps are made to fit KKBP Characters.
 
-**Status:** v0.1 builds KK's Maps, and is tested on Linux only so far: the Windows and macOS zips are built the same way but haven't been tried yet. KKS and SVS come next (see the [roadmap](docs/design/roadmap.md)). Install the zip for your platform in Blender 5.2 or later, then use the KKBP Maps tab in the 3D Viewport's sidebar: pick your game folder and an output folder, choose Maps and build. The output folder gets the Map Library (`KK Maps`) and the Map Bundles it was built from, about 2 GB for every KK Map.
+**Status:** v0.1 builds KK's Maps, and is tested on Linux only so far: the Windows and macOS zips are built the same way but haven't been tried yet. KKS and SVS come next (see the [roadmap](docs/design/roadmap.md)). 
 
 ### Using it
 1. Install the kkbp-maps zip made for your platform in Blender 5.2 or later (Preferences > Get Extensions > Install from Disk).

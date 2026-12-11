@@ -181,6 +181,43 @@ namespace KKMaps.Capture
             return fields;
         }
 
+        /// <summary>A moment of a frame series: the times the shaders animate by, and each named renderer
+        /// that is shown: where it is, and the material vectors and floats asked for (Lux Water's Gerstner
+        /// waves, to tell where the game draws its sea).</summary>
+        public static Dictionary<string, object> Moment(IEnumerable<string> rendererNames, IEnumerable<string> properties)
+        {
+            var renderers = new List<object>();
+            var wanted = new HashSet<string>(rendererNames);
+            var props = new List<string>(properties);
+            foreach (var r in UnityEngine.Object.FindObjectsOfType<Renderer>())
+            {
+                if (!wanted.Contains(r.gameObject.name) || !r.isVisible && !r.enabled) continue;
+                var values = new Dictionary<string, object>();
+                var m = r.sharedMaterial;
+                if (m != null)
+                {
+                    foreach (var name in props)
+                    {
+                        if (!m.HasProperty(name)) continue;
+                        try { values[name] = Value(m.GetVector(name)); }
+                        catch (Exception) { values[name] = (double)m.GetFloat(name); }
+                    }
+                }
+                renderers.Add(new Dictionary<string, object>
+                {
+                    { "path", PathOf(r.transform) }, { "active", r.gameObject.activeInHierarchy }, { "enabled", r.enabled },
+                    { "visible", r.isVisible }, { "material", m == null ? null : m.name },
+                    { "position", Value(r.transform.position) }, { "lossy_scale", Value(r.transform.lossyScale) },
+                    { "bounds_min", Value(r.bounds.min) }, { "bounds_max", Value(r.bounds.max) }, { "values", values },
+                });
+            }
+            return new Dictionary<string, object>
+            {
+                { "time_since_level_load", (double)Time.timeSinceLevelLoad }, { "time", (double)Time.time },
+                { "shader_time", Value(Shader.GetGlobalVector("_Time")) }, { "renderers", renderers },
+            };
+        }
+
         private static object Value(object v)
         {
             if (v == null) return null;

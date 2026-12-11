@@ -281,6 +281,11 @@ def main(argv: list[str]) -> int:
                          "captures/<Game>/[<profile>/]no-<EFFECT>/ (a measurement)")
     ap.add_argument("--globals", nargs="+", metavar="NAME",
                     help="take no frames: dump these shader globals per Map Variant (globals.json)")
+    ap.add_argument("--series", nargs=2, type=float, metavar=("COUNT", "SECONDS"),
+                    help="take each view COUNT more times, SECONDS apart, with each frame's time and the "
+                         "--series-renderers' material values, into <output>/series/")
+    ap.add_argument("--series-renderers", nargs="+", default=[], metavar="RENDERER")
+    ap.add_argument("--series-properties", nargs="+", default=[], metavar="PROPERTY")
     ap.add_argument("--sun-no-shadows", action="store_true",
                     help="the Map's sun casts no shadows; frames go to captures/<Game>/sun-no-shadows/ (a measurement)")
     args = ap.parse_args(argv)
@@ -314,6 +319,11 @@ def main(argv: list[str]) -> int:
                   args.view, args.sun_off, args.sun_no_shadows, args.camera, args.also_disable)
     if args.globals:
         req["globals"] = args.globals
+    if args.series:
+        out_dir = OUT if args.camera == "studio" else OUT / args.camera
+        req.update(output=winpath(out_dir / "series"),
+                   series={"count": int(args.series[0]), "interval": args.series[1],
+                           "renderers": args.series_renderers, "properties": args.series_properties})
     res = run(req, look, args.timeout)
     if res is None:
         print("capture: no result", file=sys.stderr)

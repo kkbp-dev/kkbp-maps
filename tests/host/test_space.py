@@ -148,3 +148,13 @@ def test_direction_lightmaps_are_reencoded_exactly():
     blender = out[:, :, :3].reshape(-1, 3) / 255.0 - 0.5
     assert np.allclose(blender, unity @ C.T)
     assert np.array_equal(out[:, :, 3], rgba[:, :, 3])
+
+
+def test_plain_float_matrices_match_numpys():
+    rot = space.unity_rotation_matrix((0.1, 0.7, -0.2, 0.68) / np.linalg.norm((0.1, 0.7, -0.2, 0.68))).tolist()
+    m = [[rot[i][j] * s for j, s in enumerate((2.0, 0.5, 1.5))] + [t] for i, t in enumerate((3.0, -1.0, 7.5))]
+    m.append([0.0, 0.0, 0.0, 1.0])
+    n = [[1.0, 0.0, 0.0, -2.0], [0.0, 0.0, -1.0, 0.25], [0.0, 1.0, 0.0, 4.0], [0.0, 0.0, 0.0, 1.0]]
+    assert np.allclose(space.matmul(m, n), np.array(m) @ np.array(n))
+    assert np.allclose(space.affine_inverse(m), np.linalg.inv(np.array(m)))
+    assert np.allclose(space.matmul(space.affine_inverse(m), m), np.eye(4))

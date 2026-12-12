@@ -90,19 +90,23 @@ class Graph:
         return q
 
     def world_matrix(self, obj: Obj) -> np.ndarray:
-        """The Unity world matrix (4 × 4) of an object."""
-        m = np.eye(4)
+        """The Unity world matrix (4 × 4) of an object, composed in plain floats (space.matmul)."""
+        return np.array(self.world_rows(obj))
+
+    def world_rows(self, obj: Obj) -> list[list[float]]:
+        m = [[float(i == j) for j in range(4)] for i in range(4)]
         chain = []
         while obj is not None:
             chain.append(obj)
             obj = obj.parent
         for o in reversed(chain):
             t = self.store.tree(o.tf)
-            local = np.eye(4)
             p, s = t["m_LocalPosition"], t["m_LocalScale"]
-            local[:3, :3] = space.unity_rotation_matrix(t["m_LocalRotation"]) @ np.diag([s["x"], s["y"], s["z"]])
-            local[:3, 3] = (p["x"], p["y"], p["z"])
-            m = m @ local
+            rot = space.unity_rotation_matrix(t["m_LocalRotation"]).tolist()
+            scale = (float(s["x"]), float(s["y"]), float(s["z"]))
+            pos = (float(p["x"]), float(p["y"]), float(p["z"]))
+            local = [[rot[i][j] * scale[j] for j in range(3)] + [pos[i]] for i in range(3)] + [[0.0, 0.0, 0.0, 1.0]]
+            m = space.matmul(m, local)
         return m
 
     def obj_of(self, component: Ref) -> Obj | None:
@@ -276,9 +280,9 @@ def mesh_renderer(graph: Graph, obj: Obj) -> Renderer | None:
     batch = r.get("m_StaticBatchInfo", {})
     if batch.get("subMeshCount", 0):   # KKS: the renderer's part of a Combined Mesh, moved back (ADR 0034)
         from .meshes import BatchPiece
-        inverse = np.linalg.inv(graph.world_matrix(obj))
+        inverse = space.affine_inverse(graph.world_rows(obj))
         mesh = BatchPiece(mesh, int(batch["firstSubMesh"]), int(batch["subMeshCount"]),
-                          tuple(float(v) for v in inverse.reshape(-1)))
+                          tuple(v for row in inverse for v in row))
     materials = [store.resolve(ref, m) for m in r.get("m_Materials", [])]
     materials = [m if m is not None and store.is_loaded(m) else None for m in materials]
     if not any(materials):

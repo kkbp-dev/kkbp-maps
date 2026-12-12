@@ -25,7 +25,7 @@
    "textures": 92,
    "variants": 1
   },
-  "geometry_hash": "5d3190220edc46ae4d183c3eb6364a80",
+  "geometry_hash": "8cb523d5a66684435f1c001275ccf9f3",
   "lightmaps": [],
   "outdoor": false,
   "skipped": {
@@ -87,7 +87,7 @@
    "textures": 164,
    "variants": 4
   },
-  "geometry_hash": "805873b88de17944befc9d5854cb1a70",
+  "geometry_hash": "c9502ff0afbd7d11797aeef800823fd6",
   "lightmaps": [],
   "outdoor": true,
   "skipped": {
@@ -181,7 +181,7 @@
    "textures": 81,
    "variants": 4
   },
-  "geometry_hash": "6de410f57b94872ca687b79dfb24a99c",
+  "geometry_hash": "be928f948dda9b23e50abdcfa83a8980",
   "lightmaps": [],
   "outdoor": false,
   "skipped": {},

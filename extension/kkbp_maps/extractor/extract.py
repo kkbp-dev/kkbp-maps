@@ -105,7 +105,7 @@ def write_bundle(install: Install, m: MapSource, store, folder: Path, options: O
     nodes = node_records(w, graph, lambda ref: meshes.add(store, ref), lambda n: draws(store, n, meshes, materials, queues),
                          winds)
     lm = lightmap_set(graph, w, meshes, textures)
-    vs = variants(graph, w, textures, lm["id"] if lm else None, materials)
+    vs = variants(graph, w, textures, lm["id"] if lm else None, materials, game.dark_lights.get(m.key, ()))
     assets = candidates(nodes, game.prefixes, game.containers, game.containers_at_root)
     map_record = {
         "key": m.key,

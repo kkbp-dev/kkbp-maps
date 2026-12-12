@@ -78,6 +78,10 @@ class Game:
     # carries its colours, UV2, UV3 and the _zw halves (SpeedTree's wind data, Map Bundle 0.10). Other
     # meshes don't, so KK's UV2 (Enlighten's) doesn't change their identity.
     vertex_data_shaders: tuple[str, ...] = ()
+    # Lights the game has on that measurably light nothing in its frames (ADR 0039), by Map key: their
+    # hierarchy paths from the scene's root, as the capture plugin's lights.json names them. They are left
+    # out of every Map Variant, and a path that names no light stops the extraction.
+    dark_lights: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 
 KK = Game(
@@ -116,6 +120,7 @@ KKS = Game(
     vertex_data_shaders=("Nature/SpeedTree", "ProBuilder/Standard Vertex Color"),
     replays_visible_change=False,
     visible_state=0,
+    dark_lights={"map/scene/hoteloutside": ("Map/light/night_light/Directional Light",)},
 )
 SVS = Game(id="SVS", data_folder="SamabakeScramble_Data", normal_x_from_alpha=False)
 

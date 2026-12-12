@@ -6277,7 +6277,7 @@
      "no_shadow": 1,
      "objects": {
       "EMPTY": 282,
-      "LIGHT": 3,
+      "LIGHT": 2,
       "MESH": 525
      },
      "placements": 407,
@@ -6468,7 +6468,7 @@
     "materials": 379,
     "meshes": 149,
     "node_groups": 111,
-    "objects": 3216
+    "objects": 3215
    },
    "groups": {
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
@@ -7226,7 +7226,6 @@
     }
    ],
    "lights": [
-    "SUN shadow=False",
     "SUN shadow=False",
     "SUN shadow=False",
     "SUN shadow=False",

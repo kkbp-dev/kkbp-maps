@@ -28,8 +28,13 @@ UNITY_GREY = 0.21404114   # Unity's default "grey" texture, sRGB 0.5, as linear
 SIX_SIDED = ("_FrontTex", "_BackTex", "_LeftTex", "_RightTex", "_UpTex", "_DownTex")
 
 
-def variants(graph: Graph, walk: Walk, textures: Textures, lightmap_set: str | None, materials=None) -> list[dict]:
+def variants(graph: Graph, walk: Walk, textures: Textures, lightmap_set: str | None, materials=None,
+             dark: tuple[str, ...] = ()) -> list[dict]:
+    """The Map Variants, one per distinct Time of Day. `dark`: the paths of lights left out (Game.dark_lights)."""
     store = graph.store
+    missing = set(dark) - {_path(graph.obj_of(ref)) for ref in store.refs("Light") if graph.obj_of(ref) is not None}
+    if missing:
+        raise Unsupported(f"no light at {', '.join(sorted(missing))} (Game.dark_lights)")
     rs = store.tree(store.refs("RenderSettings")[0])
     rs_ref = store.refs("RenderSettings")[0]
     sun_ref, infos = sun_infos(graph)
@@ -42,7 +47,7 @@ def variants(graph: Graph, walk: Walk, textures: Textures, lightmap_set: str | N
         record = {
             "hidden": walk.hidden[tod],
             "lightmap_set": lightmap_set,
-            "lights": _lights(graph, tod, sun_light, info, sky, profile),
+            "lights": _lights(graph, tod, sun_light, info, sky, profile, dark),
             "ambient": _ambient(rs, info),
             "fog": _fog(rs, info),
             "reflection": _reflection(graph, rs_ref, rs, tod, textures),
@@ -66,7 +71,16 @@ def variants(graph: Graph, walk: Walk, textures: Textures, lightmap_set: str | N
 
 # --- lights ------------------------------------------------------------------------------------
 
-def _lights(graph: Graph, tod: str, sun_light, info, sky=None, profile=None) -> list[dict]:
+def _path(obj: Obj) -> str:
+    """An object's hierarchy path from the scene's root, as the capture plugin names it."""
+    names = []
+    while obj is not None:
+        names.append(obj.name)
+        obj = obj.parent
+    return "/".join(reversed(names))
+
+
+def _lights(graph: Graph, tod: str, sun_light, info, sky=None, profile=None, dark: tuple[str, ...] = ()) -> list[dict]:
     store = graph.store
     out = []
     bodies = sky.body_lights(profile) if sky is not None and profile is not None else {}
@@ -75,7 +89,7 @@ def _lights(graph: Graph, tod: str, sun_light, info, sky=None, profile=None) -> 
         obj = graph.obj_of(ref)
         body = bodies.get(ref, "absent")   # a SkyStudio sun or moon: the controller switches it
         enabled = bool(t.get("m_Enabled", 1)) if body == "absent" else body is not None
-        if obj is None or not enabled or not graph.world_active(obj, tod):
+        if obj is None or not enabled or not graph.world_active(obj, tod) or _path(obj) in dark:
             continue
         kind = LIGHT_TYPES.get(t.get("m_Type"))
         if kind is None:

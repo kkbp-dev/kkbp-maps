@@ -148,7 +148,7 @@
    {
     "grade": true,
     "hidden": 8,
-    "lights": 3,
+    "lights": 2,
     "probes": 0,
     "reflection": "skybox (none)",
     "sky": "material/skystudio",

@@ -60,7 +60,7 @@ Over all 107 infos of the 31 Maps:
 | Bloom and ambient occlusion | non-zero in every info. |
 | Fog | on in 104 infos. |
 
-hoteloutside's night, for example, is `Lut_TimeNight1` blended 0.5 with `Lut_Amount`; aquariuminside's only info is `Lut_Amount` blended 0.3 with `Lut_TimeNight1`. Today the Extractor stops on any blended LUT.
+hoteloutside's night, for example, is `Lut_TimeNight1` blended 0.5 with `Lut_Amount`; aquariuminside's only info is `Lut_Amount` blended 0.3 with `Lut_TimeNight1`. The Extractor records the blend in the Map Variant's Grade.
 
 **The camera.** The story camera's `CameraEffector` holds GlobalFog, AmplifyColor, AmplifyOcclusion, BloomAndFlares, SunShafts, Vignette, DepthOfField, Blur, CrossFade and SepiaTone: Unity's legacy image effects, not PostProcessing v2. `Unity.Postprocessing.Runtime.dll` ships, but no class in `Assembly-CSharp` uses a `PostProcessLayer` or `PostProcessVolume`, and only forest holds a `PostProcessProfile`. Whether the cameras' enabled flags, tonemapper and exposure match KK's is for the capture plugin (ADR 0010).
 
@@ -201,6 +201,14 @@ Fitted on the KKS Golden Maps' Reference Captures (camera "game"), 2026-11-26; m
 **Realtime probes, measured and set aside.** hoteloutside's two realtime probes (a 120 m box over the whole Map, a 28 m one over the pool area) and aquariuminside's one cover nearly every renderer, so they, not ADR 0037's missing skybox reflection, are what the game reflects. The capture plugin read them from the running game (2026-11-26): each renders once, when the Map wakes (`OnAwake`), and never again, so day and night hold the same map; it renders over the skybox the scene saves (`SkyboxMaterial_night` in hoteloutside, a dull blue gradient), before SkyStudio sets the Time of Day's sky; it is 16 texels a face in hoteloutside, 128 in aquariuminside; and the scene is lit as it is at load, before `SunLightInfo.Set`. Unity's default reflection, outside every probe, is black. Rendering them in the Builder from each Map Variant (a draft Map Bundle 0.14 and ADR 0038, kept as a patch outside the repository) made hoteloutside worse (7.3 to 8.6); with the load-time sky and resolution its sky matched the game's, but not its ground, which needs the load-time lights too. Set aside until the look check shows reflections are what keeps views from passing; the pool, which the game draws as its tiles reflecting the probe (its water objects are switched off), stays approximate.
 
 **The sea, measured.** hoteloutside's sea planes and sand are where the game draws them: the capture plugin read the renderers' bounds in the running game (2026-11-26), the sea at Unity y −5.95 at every Time of Day and the sand from −8.57 to −0.36, as the bundle has them. So where the game shows turquoise sea and the Builder sand, the difference is Lux Water's shading (the scene behind it refracted and tinted by depth, and a sky reflection over it), not the geometry. Two cheap stand-ins didn't pay: the opacity along the view through a 5 m or 2 m layer, and the reflection kept whole over what shows through; neither showed the sea, and both made aquariuminside worse (6.5 to 7.3 and 8.6).
+
+**Settled later** (2026-12-11), on the three Golden Maps and the survey of every story Map:
+
+- **Light Reach** passes over a light's fitting, the surfaces within 0.3 m of it, and leaves out of the median a ray that meets only those (ADR 0038).
+- **hoteloutside's night light** under `Map/light/night_light` is on in the game but lights nothing there: captured with it switched off, the night views change by under 2 %. The Extractor leaves it out by path (ADR 0039); the night views went from 7.5–12.3 to 3.9–7.5.
+- **A scaled normal map's z** is rebuilt from its scaled x and y, as Unity's `UnpackScaleNormal` does; keeping the stored z left hoteloutside's sand speckled.
+
+**Where it stands.** Through the story camera, 45 views: aquariuminside, minsyukulobby and hoteloutside's day eye-90 are accepted by eye, and hoteloutside's other 19 fail, mostly on the sea and the pool. Through the Studio camera, 20 views: 4 pass and 16 are accepted. The look snapshots (`tests/snapshots/look/KKS.json`) are recorded for both Blender builds and both cameras.
 
 Left as they are: the day sea's turquoise, which comes from the sand seen through Lux's refraction; the underwater haze in aquariuminside's tank.
 

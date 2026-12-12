@@ -2,8 +2,8 @@
 
 Game differences live here, not as checks of a Game's id in the code (CLAUDE.md). So do the few names
 the game gives as the only marker of something: the Candidate prefixes and the Helper names
-(docs/design/games.md). Only KK is filled in; KKS and SVS are known well enough to be detected and
-refused until their phases.
+(docs/design/games.md). KK and KKS are filled in; SVS is known well enough to be detected and refused
+until its phase.
 """
 
 from __future__ import annotations
@@ -102,6 +102,7 @@ KK = Game(
 KKS = Game(
     id="KKS",
     data_folder="KoikatsuSunshine_Data",
+    supported=True,
     times_of_day=("morning", "day", "evening", "night"),
     sun_types={0: "morning", 1: "day", 2: "evening", 3: "night"},
     map_lists=(

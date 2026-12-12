@@ -41,7 +41,7 @@ class Session:
         except (NotAGameFolder, UnsupportedGame) as e:
             self.install_error = str(e)
             if isinstance(e, UnsupportedGame):
-                self.install_error += ". v0.1 builds KK only; KKS and SVS come later"
+                self.install_error += ". KK and KKS are built so far; SVS comes later"
         return self.install
 
     def list_maps(self, work: Path):

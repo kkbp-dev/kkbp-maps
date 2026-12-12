@@ -49,6 +49,7 @@ The Phase 7 spike checked these; its evidence is in [kks-spike.md](kks-spike.md)
 - `VisibleChange` runs only at H and esthetic points, not when a Map loads. `MapVisibleState` (seacretbeach) switches objects by the weekday.
 - Room containers: one renderer-less `p_ks_` or `o_ks_` node directly under the `Map` root in 30 of the 31 Maps (`o_ks_m00hotel00_00`, `p_ks_r01`). Names: `p_ks_`/`o_ks_` with `m<NN>` for a Map's own pieces and `r<NN>` for sets shared between interiors.
 - Helpers: `obstacle (N)`, `navmesh_*`, `SEmesh_*`, `*col` (1,381 renderer-less `ks_` nodes are colliders named `…col`).
+- Lights the game has on that light nothing in its frames, measured with the capture plugin's `--light-off`: hoteloutside's `Map/light/night_light/Directional Light` (ADR 0039). Listed by path in `Game.dark_lights`; why Unity leaves them dark is not known.
 - Mods: 28 Sideloader map zipmods (223 Scene Bundles, 5.5 GB).
 
 ## SVS

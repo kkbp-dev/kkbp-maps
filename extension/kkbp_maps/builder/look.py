@@ -18,8 +18,6 @@ SWITCHES: dict[str, tuple[object, str]] = {
     # spot's blend, instead of the Game's (games.GameLight).
     "point_reference": (float, ""),
     "spot_blend": (float, ""),
-    # Water shaded by the depth under it, baked at build time (blender/water.py), or flat as before.
-    "water": (("flat", "depth"), "flat"),
     # How many times its waves' strength a water surface refracts through (materials.RIPPLE_GAIN).
     "ripple_gain": (float, ""),
     "ripple_size": (float, ""),

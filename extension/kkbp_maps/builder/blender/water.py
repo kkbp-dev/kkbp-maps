@@ -1,4 +1,4 @@
-"""Water shaded by the depth under it (look switch `water=depth`).
+"""Water shaded by the depth under it.
 
 Lux Water and NatureManufacture's rivers shade a water surface by how much water the camera looks through:
 the scene's depth behind the surface less the surface's own. A Blender material can't read the scene's

@@ -244,8 +244,7 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
                     o[mats.PROP_REALTIME_GI] = int(n["renderer"]["realtime_gi"])
                     o[PROP_LAYER] = n["renderer"]["layer"]
                     drawers.append(o)
-        if look.get("water") == "depth":
-            water.bake_variant(b, world, shown, m.draws, made_by_node, fb, fb.images.library)
+        water.bake_variant(b, world, shown, m.draws, made_by_node, fb, fb.images.library)
         reaches = _reaches(v["lights"], made_by_node, world)
         _link_lights(coll, [_light_object(plan.game, light_record, f"{vp.name} {light_record['type'].title()}",
                                           reaches.get(k))

@@ -162,12 +162,12 @@ def _clear_file_browsers():
 
 def _map_file(plan: LibraryPlan, m, library: Path, previews_on: bool) -> dict:
     scene = _new_file()
-    if look.get("water") == "depth":
-        scene.eevee.use_raytracing = True   # the water's refraction is traced in screen space (water.py)
-        scene.eevee.ray_tracing_options.resolution_scale = "1"   # at full resolution, unblurred
-        scene.eevee.ray_tracing_options.use_denoise = False
     fb = FileBuilder(mats.Images(library))
     collections = build_map(plan, m, fb)
+    if any(t.interface.items_tree.get(mats.WATER_BAKED_INPUT) for t in bpy.data.node_groups):
+        scene.eevee.use_raytracing = True   # depth water's refraction is traced in screen space (water.py)
+        scene.eevee.ray_tracing_options.resolution_scale = "1"   # at full resolution, unblurred
+        scene.eevee.ray_tracing_options.use_denoise = False
     catalog = plan.catalogs()[m.catalog]
     with_preview = 0
     for coll, vp in zip(collections, m.variants):

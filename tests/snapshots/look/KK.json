@@ -2,1424 +2,1424 @@
  "latest": {
   "graded": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 3.57,
-    "p95_de": 11.273,
+    "mean_de": 3.548,
+    "p95_de": 11.165,
     "worst_tile": 0.2128
    },
    "map/scene/1f/day/eye-180": {
-    "mean_de": 1.13,
-    "p95_de": 3.113,
-    "worst_tile": 0.107
+    "mean_de": 1.131,
+    "p95_de": 3.123,
+    "worst_tile": 0.1104
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 2.065,
-    "p95_de": 6.3,
+    "mean_de": 2.062,
+    "p95_de": 6.265,
     "worst_tile": 0.1538
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 2.032,
-    "p95_de": 7.163,
+    "mean_de": 2.03,
+    "p95_de": 7.149,
     "worst_tile": 0.2058
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 3.26,
-    "p95_de": 10.522,
+    "mean_de": 3.223,
+    "p95_de": 10.414,
     "worst_tile": 0.1616
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 3.279,
-    "p95_de": 10.129,
+    "mean_de": 3.238,
+    "p95_de": 10.013,
     "worst_tile": 0.2128
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 1.13,
-    "p95_de": 3.113,
-    "worst_tile": 0.107
+    "mean_de": 1.131,
+    "p95_de": 3.123,
+    "worst_tile": 0.1104
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 1.921,
-    "p95_de": 5.619,
-    "worst_tile": 0.2988
+    "mean_de": 1.918,
+    "p95_de": 5.609,
+    "worst_tile": 0.299
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 2.409,
-    "p95_de": 9.16,
+    "mean_de": 2.407,
+    "p95_de": 9.154,
     "worst_tile": 0.2013
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 3.421,
-    "p95_de": 10.502,
+    "mean_de": 3.332,
+    "p95_de": 10.022,
     "worst_tile": 0.1616
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 2.984,
-    "p95_de": 7.998,
+    "mean_de": 2.981,
+    "p95_de": 7.996,
     "worst_tile": 0.2128
    },
    "map/scene/1f/night/eye-180": {
-    "mean_de": 1.13,
-    "p95_de": 3.113,
-    "worst_tile": 0.107
+    "mean_de": 1.131,
+    "p95_de": 3.123,
+    "worst_tile": 0.1104
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 1.947,
-    "p95_de": 5.592,
-    "worst_tile": 0.2988
+    "mean_de": 1.943,
+    "p95_de": 5.585,
+    "worst_tile": 0.2989
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 2.048,
-    "p95_de": 7.106,
+    "mean_de": 2.047,
+    "p95_de": 7.081,
     "worst_tile": 0.207
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 2.927,
-    "p95_de": 7.938,
+    "mean_de": 2.902,
+    "p95_de": 7.768,
     "worst_tile": 0.1616
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 4.684,
-    "p95_de": 11.304,
+    "mean_de": 4.74,
+    "p95_de": 11.341,
     "worst_tile": 0.1329
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 3.007,
-    "p95_de": 8.201,
-    "worst_tile": 0.0774
+    "mean_de": 2.945,
+    "p95_de": 7.921,
+    "worst_tile": 0.0804
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 4.051,
-    "p95_de": 12.288,
-    "worst_tile": 0.1848
+    "mean_de": 3.855,
+    "p95_de": 11.474,
+    "worst_tile": 0.1849
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 4.602,
-    "p95_de": 18.06,
-    "worst_tile": 0.2133
+    "mean_de": 3.368,
+    "p95_de": 10.357,
+    "worst_tile": 0.2951
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 4.903,
-    "p95_de": 11.543,
-    "worst_tile": 0.2821
+    "mean_de": 4.894,
+    "p95_de": 11.4,
+    "worst_tile": 0.308
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 4.044,
-    "p95_de": 10.478,
-    "worst_tile": 0.1546
+    "mean_de": 4.001,
+    "p95_de": 10.199,
+    "worst_tile": 0.1544
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 2.931,
-    "p95_de": 7.888,
-    "worst_tile": 0.0774
+    "mean_de": 2.881,
+    "p95_de": 7.679,
+    "worst_tile": 0.0804
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 5.825,
-    "p95_de": 17.615,
-    "worst_tile": 0.3512
+    "mean_de": 5.633,
+    "p95_de": 17.407,
+    "worst_tile": 0.3513
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 3.63,
-    "p95_de": 9.864,
-    "worst_tile": 0.1547
+    "mean_de": 2.991,
+    "p95_de": 6.694,
+    "worst_tile": 0.1546
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 5.708,
-    "p95_de": 13.665,
-    "worst_tile": 0.4211
+    "mean_de": 5.602,
+    "p95_de": 13.444,
+    "worst_tile": 0.4227
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 3.576,
-    "p95_de": 8.022,
-    "worst_tile": 0.1716
+    "mean_de": 3.552,
+    "p95_de": 7.629,
+    "worst_tile": 0.1758
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 2.958,
-    "p95_de": 7.722,
-    "worst_tile": 0.0774
+    "mean_de": 2.91,
+    "p95_de": 7.532,
+    "worst_tile": 0.0804
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 3.503,
-    "p95_de": 10.189,
-    "worst_tile": 0.1361
+    "mean_de": 3.436,
+    "p95_de": 9.744,
+    "worst_tile": 0.136
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 3.972,
-    "p95_de": 10.259,
-    "worst_tile": 0.1343
+    "mean_de": 3.564,
+    "p95_de": 9.513,
+    "worst_tile": 0.1565
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 3.972,
-    "p95_de": 7.863,
-    "worst_tile": 0.1947
+    "mean_de": 3.842,
+    "p95_de": 7.118,
+    "worst_tile": 0.1903
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 4.898,
-    "p95_de": 17.082,
-    "worst_tile": 0.8303
+    "mean_de": 4.878,
+    "p95_de": 16.957,
+    "worst_tile": 0.8323
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 4.459,
-    "p95_de": 17.311,
-    "worst_tile": 1.0129
+    "mean_de": 4.428,
+    "p95_de": 17.257,
+    "worst_tile": 1.0141
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 4.57,
+    "mean_de": 4.577,
     "p95_de": 22.247,
-    "worst_tile": 0.3228
+    "worst_tile": 0.3226
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 4.257,
-    "p95_de": 17.311,
-    "worst_tile": 0.4034
+    "mean_de": 4.106,
+    "p95_de": 16.643,
+    "worst_tile": 0.3982
    },
    "map/scene/park/day/studio": {
-    "mean_de": 6.017,
-    "p95_de": 13.936,
-    "worst_tile": 1.0568
+    "mean_de": 5.996,
+    "p95_de": 13.866,
+    "worst_tile": 1.0581
    }
   },
   "pregrade": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 2.181,
-    "p95_de": 6.07,
-    "worst_tile": 0.1876
+    "mean_de": 2.16,
+    "p95_de": 5.966,
+    "worst_tile": 0.1875
    },
    "map/scene/1f/day/eye-180": {
     "mean_de": 0.724,
-    "p95_de": 1.973,
-    "worst_tile": 0.071
+    "p95_de": 1.985,
+    "worst_tile": 0.0733
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 1.395,
-    "p95_de": 4.122,
+    "mean_de": 1.394,
+    "p95_de": 4.088,
     "worst_tile": 0.1021
    },
    "map/scene/1f/day/eye-90": {
     "mean_de": 1.341,
-    "p95_de": 4.292,
-    "worst_tile": 0.1327
+    "p95_de": 4.288,
+    "worst_tile": 0.1328
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 2.047,
-    "p95_de": 5.533,
-    "worst_tile": 0.1706
+    "mean_de": 2.022,
+    "p95_de": 5.393,
+    "worst_tile": 0.1708
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 2.035,
-    "p95_de": 6.726,
+    "mean_de": 1.998,
+    "p95_de": 6.683,
     "worst_tile": 0.1241
    },
    "map/scene/1f/evening/eye-180": {
     "mean_de": 0.724,
-    "p95_de": 1.973,
-    "worst_tile": 0.071
+    "p95_de": 1.985,
+    "worst_tile": 0.0733
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 1.253,
-    "p95_de": 3.1,
-    "worst_tile": 0.2083
+    "mean_de": 1.251,
+    "p95_de": 3.099,
+    "worst_tile": 0.2084
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 1.653,
-    "p95_de": 6.346,
+    "mean_de": 1.652,
+    "p95_de": 6.352,
     "worst_tile": 0.112
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 2.233,
-    "p95_de": 6.569,
+    "mean_de": 2.171,
+    "p95_de": 6.32,
     "worst_tile": 0.0844
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 1.972,
-    "p95_de": 5.464,
+    "mean_de": 1.971,
+    "p95_de": 5.426,
     "worst_tile": 0.1241
    },
    "map/scene/1f/night/eye-180": {
     "mean_de": 0.724,
-    "p95_de": 1.973,
-    "worst_tile": 0.071
+    "p95_de": 1.985,
+    "worst_tile": 0.0733
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 1.262,
-    "p95_de": 3.092,
-    "worst_tile": 0.2083
+    "mean_de": 1.26,
+    "p95_de": 3.09,
+    "worst_tile": 0.2084
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 1.347,
-    "p95_de": 4.242,
-    "worst_tile": 0.1332
+    "mean_de": 1.346,
+    "p95_de": 4.239,
+    "worst_tile": 0.1333
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 1.912,
-    "p95_de": 4.831,
+    "mean_de": 1.897,
+    "p95_de": 4.713,
     "worst_tile": 0.0844
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 3.883,
+    "mean_de": 3.923,
     "p95_de": 9.042,
-    "worst_tile": 0.0613
+    "worst_tile": 0.0614
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 1.83,
-    "p95_de": 4.146,
-    "worst_tile": 0.0518
+    "mean_de": 1.792,
+    "p95_de": 3.924,
+    "worst_tile": 0.0537
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 2.621,
-    "p95_de": 7.915,
+    "mean_de": 2.478,
+    "p95_de": 7.137,
     "worst_tile": 0.1181
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 2.849,
-    "p95_de": 11.112,
-    "worst_tile": 0.116
+    "mean_de": 2.118,
+    "p95_de": 6.61,
+    "worst_tile": 0.1839
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 4.046,
-    "p95_de": 8.975,
-    "worst_tile": 0.2299
+    "mean_de": 4.039,
+    "p95_de": 8.925,
+    "worst_tile": 0.2489
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 3.132,
-    "p95_de": 7.851,
+    "mean_de": 3.072,
+    "p95_de": 7.575,
     "worst_tile": 0.1025
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 1.784,
-    "p95_de": 3.908,
-    "worst_tile": 0.0518
+    "mean_de": 1.754,
+    "p95_de": 3.745,
+    "worst_tile": 0.0537
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 3.87,
-    "p95_de": 12.823,
+    "mean_de": 3.749,
+    "p95_de": 12.642,
     "worst_tile": 0.2263
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 2.353,
-    "p95_de": 6.22,
-    "worst_tile": 0.0754
+    "mean_de": 1.957,
+    "p95_de": 4.291,
+    "worst_tile": 0.0753
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 4.504,
-    "p95_de": 9.15,
-    "worst_tile": 0.2358
+    "mean_de": 4.389,
+    "p95_de": 8.93,
+    "worst_tile": 0.2371
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 2.513,
-    "p95_de": 4.861,
+    "mean_de": 2.511,
+    "p95_de": 4.797,
     "worst_tile": 0.073
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 1.824,
-    "p95_de": 3.853,
-    "worst_tile": 0.0518
+    "mean_de": 1.796,
+    "p95_de": 3.693,
+    "worst_tile": 0.0537
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 2.094,
-    "p95_de": 6.527,
+    "mean_de": 2.057,
+    "p95_de": 6.248,
     "worst_tile": 0.097
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 2.037,
-    "p95_de": 4.833,
+    "mean_de": 1.819,
+    "p95_de": 3.851,
     "worst_tile": 0.2393
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 2.823,
-    "p95_de": 5.047,
-    "worst_tile": 0.1019
+    "mean_de": 2.776,
+    "p95_de": 4.837,
+    "worst_tile": 0.0958
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 3.431,
-    "p95_de": 8.185,
-    "worst_tile": 0.3542
+    "mean_de": 3.419,
+    "p95_de": 8.135,
+    "worst_tile": 0.3553
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 3.002,
-    "p95_de": 8.203,
-    "worst_tile": 0.3245
+    "mean_de": 2.973,
+    "p95_de": 8.07,
+    "worst_tile": 0.322
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 2.727,
-    "p95_de": 8.514,
-    "worst_tile": 0.2988
+    "mean_de": 2.728,
+    "p95_de": 8.491,
+    "worst_tile": 0.2981
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.224,
-    "p95_de": 10.169,
-    "worst_tile": 0.2285
+    "mean_de": 3.123,
+    "p95_de": 9.812,
+    "worst_tile": 0.2256
    },
    "map/scene/park/day/studio": {
-    "mean_de": 4.589,
-    "p95_de": 8.302,
-    "worst_tile": 0.3783
+    "mean_de": 4.576,
+    "p95_de": 8.274,
+    "worst_tile": 0.3784
    }
   }
  },
  "latest+game": {
   "graded": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 3.198,
-    "p95_de": 9.074,
+    "mean_de": 3.168,
+    "p95_de": 8.915,
     "worst_tile": 0.2033
    },
    "map/scene/1f/day/eye-180": {
     "mean_de": 1.073,
-    "p95_de": 3.03,
-    "worst_tile": 0.1018
+    "p95_de": 3.044,
+    "worst_tile": 0.1051
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 2.044,
-    "p95_de": 6.082,
-    "worst_tile": 0.1473
+    "mean_de": 2.041,
+    "p95_de": 6.049,
+    "worst_tile": 0.1472
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 2.022,
-    "p95_de": 7.023,
-    "worst_tile": 0.2005
+    "mean_de": 2.021,
+    "p95_de": 7.008,
+    "worst_tile": 0.2007
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 3.11,
-    "p95_de": 8.877,
+    "mean_de": 3.071,
+    "p95_de": 8.622,
     "worst_tile": 0.1486
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 3.256,
-    "p95_de": 9.346,
+    "mean_de": 3.209,
+    "p95_de": 9.213,
     "worst_tile": 0.2289
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 1.299,
-    "p95_de": 4.251,
-    "worst_tile": 0.1424
+    "mean_de": 1.304,
+    "p95_de": 4.283,
+    "worst_tile": 0.1482
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 2.239,
-    "p95_de": 6.461,
-    "worst_tile": 0.3681
+    "mean_de": 2.236,
+    "p95_de": 6.405,
+    "worst_tile": 0.3683
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 2.985,
-    "p95_de": 10.898,
+    "mean_de": 2.984,
+    "p95_de": 10.899,
     "worst_tile": 0.2887
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 3.109,
-    "p95_de": 9.572,
+    "mean_de": 3.017,
+    "p95_de": 9.204,
     "worst_tile": 0.1664
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 3.196,
-    "p95_de": 9.609,
+    "mean_de": 3.192,
+    "p95_de": 9.608,
     "worst_tile": 0.3419
    },
    "map/scene/1f/night/eye-180": {
-    "mean_de": 1.168,
-    "p95_de": 3.94,
-    "worst_tile": 0.136
+    "mean_de": 1.17,
+    "p95_de": 3.957,
+    "worst_tile": 0.1403
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 2.252,
-    "p95_de": 6.007,
-    "worst_tile": 0.3526
+    "mean_de": 2.249,
+    "p95_de": 5.955,
+    "worst_tile": 0.3528
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 2.4,
-    "p95_de": 8.405,
+    "mean_de": 2.399,
+    "p95_de": 8.401,
     "worst_tile": 0.2983
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 3.152,
-    "p95_de": 8.503,
+    "mean_de": 3.124,
+    "p95_de": 8.367,
     "worst_tile": 0.2117
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 4.673,
-    "p95_de": 11.13,
+    "mean_de": 4.732,
+    "p95_de": 11.213,
     "worst_tile": 0.0881
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 2.953,
-    "p95_de": 8.029,
-    "worst_tile": 0.0757
+    "mean_de": 2.893,
+    "p95_de": 7.75,
+    "worst_tile": 0.0786
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 3.303,
-    "p95_de": 10.219,
+    "mean_de": 3.138,
+    "p95_de": 9.37,
     "worst_tile": 0.1579
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 4.349,
-    "p95_de": 17.186,
-    "worst_tile": 0.2006
+    "mean_de": 3.176,
+    "p95_de": 9.882,
+    "worst_tile": 0.2807
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 4.772,
-    "p95_de": 11.322,
-    "worst_tile": 0.2874
+    "mean_de": 4.766,
+    "p95_de": 11.212,
+    "worst_tile": 0.3128
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 3.479,
-    "p95_de": 10.833,
+    "mean_de": 3.476,
+    "p95_de": 10.77,
     "worst_tile": 0.1773
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 2.521,
-    "p95_de": 6.72,
-    "worst_tile": 0.0899
+    "mean_de": 2.419,
+    "p95_de": 6.21,
+    "worst_tile": 0.0934
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 2.176,
-    "p95_de": 8.148,
-    "worst_tile": 0.1951
+    "mean_de": 2.036,
+    "p95_de": 7.362,
+    "worst_tile": 0.195
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 2.678,
-    "p95_de": 8.327,
-    "worst_tile": 0.1479
+    "mean_de": 2.124,
+    "p95_de": 5.589,
+    "worst_tile": 0.1482
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 3.784,
-    "p95_de": 11.397,
-    "worst_tile": 0.1806
+    "mean_de": 3.721,
+    "p95_de": 11.131,
+    "worst_tile": 0.1811
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 3.326,
-    "p95_de": 8.627,
+    "mean_de": 3.301,
+    "p95_de": 8.431,
     "worst_tile": 0.2322
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 2.321,
-    "p95_de": 5.752,
-    "worst_tile": 0.089
+    "mean_de": 2.276,
+    "p95_de": 5.439,
+    "worst_tile": 0.093
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 2.169,
-    "p95_de": 8.361,
-    "worst_tile": 0.2897
+    "mean_de": 2.116,
+    "p95_de": 7.953,
+    "worst_tile": 0.2896
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 1.743,
-    "p95_de": 5.868,
-    "worst_tile": 0.1481
+    "mean_de": 1.537,
+    "p95_de": 4.69,
+    "worst_tile": 0.1936
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 3.258,
-    "p95_de": 8.045,
-    "worst_tile": 0.2382
+    "mean_de": 3.154,
+    "p95_de": 7.17,
+    "worst_tile": 0.2128
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 3.59,
-    "p95_de": 11.318,
-    "worst_tile": 0.7528
+    "mean_de": 3.581,
+    "p95_de": 11.301,
+    "worst_tile": 0.7541
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 3.385,
-    "p95_de": 11.42,
-    "worst_tile": 0.5895
+    "mean_de": 3.365,
+    "p95_de": 11.357,
+    "worst_tile": 0.5902
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 3.125,
+    "mean_de": 3.129,
     "p95_de": 12.912,
-    "worst_tile": 0.126
+    "worst_tile": 0.1259
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.266,
-    "p95_de": 11.595,
-    "worst_tile": 0.3049
+    "mean_de": 3.161,
+    "p95_de": 10.989,
+    "worst_tile": 0.3015
    },
    "map/scene/park/day/studio": {
-    "mean_de": 4.717,
-    "p95_de": 10.962,
-    "worst_tile": 0.8419
+    "mean_de": 4.704,
+    "p95_de": 10.956,
+    "worst_tile": 0.8437
    }
   },
   "pregrade": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 2.163,
-    "p95_de": 5.951,
-    "worst_tile": 0.1682
+    "mean_de": 2.148,
+    "p95_de": 5.881,
+    "worst_tile": 0.1681
    },
    "map/scene/1f/day/eye-180": {
     "mean_de": 0.71,
-    "p95_de": 1.932,
-    "worst_tile": 0.0696
+    "p95_de": 1.937,
+    "worst_tile": 0.0719
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 1.358,
-    "p95_de": 3.987,
-    "worst_tile": 0.0972
+    "mean_de": 1.356,
+    "p95_de": 3.96,
+    "worst_tile": 0.0971
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 1.302,
-    "p95_de": 4.157,
-    "worst_tile": 0.1349
+    "mean_de": 1.301,
+    "p95_de": 4.153,
+    "worst_tile": 0.135
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 2.011,
-    "p95_de": 5.708,
+    "mean_de": 1.988,
+    "p95_de": 5.621,
     "worst_tile": 0.1527
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 1.99,
-    "p95_de": 6.468,
+    "mean_de": 1.95,
+    "p95_de": 6.397,
     "worst_tile": 0.1216
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 0.724,
-    "p95_de": 1.96,
-    "worst_tile": 0.07
+    "mean_de": 0.723,
+    "p95_de": 1.972,
+    "worst_tile": 0.0723
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 1.231,
+    "mean_de": 1.229,
     "p95_de": 3.027,
-    "worst_tile": 0.2079
+    "worst_tile": 0.208
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 1.615,
-    "p95_de": 6.165,
+    "mean_de": 1.614,
+    "p95_de": 6.168,
     "worst_tile": 0.1088
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 2.158,
-    "p95_de": 6.365,
+    "mean_de": 2.095,
+    "p95_de": 6.139,
     "worst_tile": 0.082
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 2.055,
-    "p95_de": 5.902,
+    "mean_de": 2.052,
+    "p95_de": 5.878,
     "worst_tile": 0.1239
    },
    "map/scene/1f/night/eye-180": {
     "mean_de": 0.73,
-    "p95_de": 1.985,
-    "worst_tile": 0.0711
+    "p95_de": 1.999,
+    "worst_tile": 0.0733
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 1.258,
-    "p95_de": 3.072,
-    "worst_tile": 0.2086
+    "mean_de": 1.256,
+    "p95_de": 3.071,
+    "worst_tile": 0.2087
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 1.343,
-    "p95_de": 4.232,
-    "worst_tile": 0.1334
+    "mean_de": 1.342,
+    "p95_de": 4.228,
+    "worst_tile": 0.1335
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 1.97,
-    "p95_de": 5.168,
+    "mean_de": 1.955,
+    "p95_de": 5.052,
     "worst_tile": 0.0821
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 3.917,
-    "p95_de": 8.945,
-    "worst_tile": 0.0635
+    "mean_de": 3.96,
+    "p95_de": 8.975,
+    "worst_tile": 0.065
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 1.786,
-    "p95_de": 4.021,
-    "worst_tile": 0.0501
+    "mean_de": 1.749,
+    "p95_de": 3.805,
+    "worst_tile": 0.052
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 2.166,
-    "p95_de": 6.883,
-    "worst_tile": 0.0938
+    "mean_de": 2.058,
+    "p95_de": 6.203,
+    "worst_tile": 0.0939
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 2.663,
-    "p95_de": 10.614,
-    "worst_tile": 0.1108
+    "mean_de": 1.976,
+    "p95_de": 6.368,
+    "worst_tile": 0.1756
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 3.93,
-    "p95_de": 8.698,
-    "worst_tile": 0.2329
+    "mean_de": 3.924,
+    "p95_de": 8.695,
+    "worst_tile": 0.2513
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 3.078,
-    "p95_de": 7.734,
+    "mean_de": 3.015,
+    "p95_de": 7.462,
     "worst_tile": 0.0994
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 1.716,
-    "p95_de": 3.793,
-    "worst_tile": 0.0502
+    "mean_de": 1.688,
+    "p95_de": 3.642,
+    "worst_tile": 0.052
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 1.612,
-    "p95_de": 5.576,
+    "mean_de": 1.528,
+    "p95_de": 5.101,
     "worst_tile": 0.0288
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 2.055,
-    "p95_de": 5.726,
-    "worst_tile": 0.0688
+    "mean_de": 1.702,
+    "p95_de": 3.987,
+    "worst_tile": 0.0687
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 3.537,
-    "p95_de": 8.116,
-    "worst_tile": 0.1128
+    "mean_de": 3.414,
+    "p95_de": 7.707,
+    "worst_tile": 0.1185
    },
    "map/scene/ground/night/eye-0": {
     "mean_de": 2.669,
-    "p95_de": 5.894,
+    "p95_de": 5.75,
     "worst_tile": 0.076
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 1.824,
-    "p95_de": 3.824,
-    "worst_tile": 0.0515
+    "mean_de": 1.796,
+    "p95_de": 3.67,
+    "worst_tile": 0.0534
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 1.755,
-    "p95_de": 6.097,
-    "worst_tile": 0.044
+    "mean_de": 1.722,
+    "p95_de": 5.838,
+    "worst_tile": 0.0439
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 1.674,
-    "p95_de": 4.765,
-    "worst_tile": 0.0427
+    "mean_de": 1.46,
+    "p95_de": 3.537,
+    "worst_tile": 0.0705
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 2.79,
-    "p95_de": 5.313,
-    "worst_tile": 0.102
+    "mean_de": 2.748,
+    "p95_de": 5.004,
+    "worst_tile": 0.096
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 3.432,
-    "p95_de": 8.184,
-    "worst_tile": 0.3557
+    "mean_de": 3.42,
+    "p95_de": 8.132,
+    "worst_tile": 0.3568
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 3.017,
-    "p95_de": 8.3,
-    "worst_tile": 0.3248
+    "mean_de": 2.988,
+    "p95_de": 8.174,
+    "worst_tile": 0.3223
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 2.729,
-    "p95_de": 8.514,
-    "worst_tile": 0.2989
+    "mean_de": 2.73,
+    "p95_de": 8.492,
+    "worst_tile": 0.2983
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.222,
-    "p95_de": 10.163,
-    "worst_tile": 0.2284
+    "mean_de": 3.121,
+    "p95_de": 9.807,
+    "worst_tile": 0.2255
    },
    "map/scene/park/day/studio": {
-    "mean_de": 4.634,
-    "p95_de": 8.302,
-    "worst_tile": 0.3785
+    "mean_de": 4.621,
+    "p95_de": 8.275,
+    "worst_tile": 0.3786
    }
   }
  },
  "min": {
   "graded": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 3.568,
-    "p95_de": 11.302,
+    "mean_de": 3.546,
+    "p95_de": 11.188,
     "worst_tile": 0.2135
    },
    "map/scene/1f/day/eye-180": {
-    "mean_de": 1.131,
-    "p95_de": 3.115,
-    "worst_tile": 0.1058
+    "mean_de": 1.13,
+    "p95_de": 3.127,
+    "worst_tile": 0.1087
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 2.054,
-    "p95_de": 6.257,
-    "worst_tile": 0.1529
+    "mean_de": 2.051,
+    "p95_de": 6.224,
+    "worst_tile": 0.1528
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 2.034,
-    "p95_de": 7.216,
+    "mean_de": 2.032,
+    "p95_de": 7.159,
     "worst_tile": 0.2064
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 3.267,
-    "p95_de": 10.554,
+    "mean_de": 3.225,
+    "p95_de": 10.396,
     "worst_tile": 0.1615
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 3.287,
-    "p95_de": 10.109,
+    "mean_de": 3.246,
+    "p95_de": 10.008,
     "worst_tile": 0.2135
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 1.131,
-    "p95_de": 3.115,
-    "worst_tile": 0.1058
+    "mean_de": 1.13,
+    "p95_de": 3.127,
+    "worst_tile": 0.1087
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 1.92,
-    "p95_de": 5.623,
-    "worst_tile": 0.2981
+    "mean_de": 1.916,
+    "p95_de": 5.594,
+    "worst_tile": 0.2978
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 2.403,
-    "p95_de": 9.127,
+    "mean_de": 2.401,
+    "p95_de": 9.114,
     "worst_tile": 0.2029
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 3.445,
-    "p95_de": 10.643,
+    "mean_de": 3.343,
+    "p95_de": 10.048,
     "worst_tile": 0.1615
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 2.992,
-    "p95_de": 8.012,
+    "mean_de": 2.99,
+    "p95_de": 8.011,
     "worst_tile": 0.2135
    },
    "map/scene/1f/night/eye-180": {
-    "mean_de": 1.131,
-    "p95_de": 3.115,
-    "worst_tile": 0.1058
+    "mean_de": 1.13,
+    "p95_de": 3.127,
+    "worst_tile": 0.1087
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 1.945,
-    "p95_de": 5.592,
-    "worst_tile": 0.2981
+    "mean_de": 1.942,
+    "p95_de": 5.567,
+    "worst_tile": 0.2978
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 2.051,
-    "p95_de": 7.164,
+    "mean_de": 2.048,
+    "p95_de": 7.101,
     "worst_tile": 0.2076
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 2.933,
-    "p95_de": 7.97,
+    "mean_de": 2.905,
+    "p95_de": 7.79,
     "worst_tile": 0.1615
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 4.707,
-    "p95_de": 11.407,
+    "mean_de": 4.763,
+    "p95_de": 11.377,
     "worst_tile": 0.1466
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 3.081,
-    "p95_de": 8.499,
-    "worst_tile": 0.0808
+    "mean_de": 3.01,
+    "p95_de": 8.173,
+    "worst_tile": 0.0841
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 4.205,
-    "p95_de": 12.918,
-    "worst_tile": 0.1846
+    "mean_de": 3.992,
+    "p95_de": 12.111,
+    "worst_tile": 0.1847
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 4.782,
-    "p95_de": 18.806,
-    "worst_tile": 0.2112
+    "mean_de": 3.501,
+    "p95_de": 10.862,
+    "worst_tile": 0.2903
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 4.933,
-    "p95_de": 11.64,
-    "worst_tile": 0.2788
+    "mean_de": 4.91,
+    "p95_de": 11.42,
+    "worst_tile": 0.3066
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 4.116,
-    "p95_de": 10.685,
-    "worst_tile": 0.1547
+    "mean_de": 4.057,
+    "p95_de": 10.37,
+    "worst_tile": 0.1543
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 3.004,
-    "p95_de": 8.173,
-    "worst_tile": 0.0808
+    "mean_de": 2.946,
+    "p95_de": 7.936,
+    "worst_tile": 0.0841
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 5.981,
-    "p95_de": 17.669,
+    "mean_de": 5.782,
+    "p95_de": 17.492,
     "worst_tile": 0.3513
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 3.774,
-    "p95_de": 10.515,
+    "mean_de": 3.119,
+    "p95_de": 7.18,
     "worst_tile": 0.1533
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 5.782,
-    "p95_de": 13.706,
-    "worst_tile": 0.4212
+    "mean_de": 5.643,
+    "p95_de": 13.504,
+    "worst_tile": 0.4229
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 3.643,
-    "p95_de": 8.394,
+    "mean_de": 3.602,
+    "p95_de": 7.882,
     "worst_tile": 0.1841
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 3.026,
-    "p95_de": 8.005,
-    "worst_tile": 0.0808
+    "mean_de": 2.969,
+    "p95_de": 7.754,
+    "worst_tile": 0.0841
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 3.641,
-    "p95_de": 10.891,
+    "mean_de": 3.574,
+    "p95_de": 10.435,
     "worst_tile": 0.1507
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 4.105,
-    "p95_de": 10.551,
-    "worst_tile": 0.136
+    "mean_de": 3.665,
+    "p95_de": 9.779,
+    "worst_tile": 0.1563
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 4.047,
-    "p95_de": 8.213,
-    "worst_tile": 0.1945
+    "mean_de": 3.891,
+    "p95_de": 7.259,
+    "worst_tile": 0.1913
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 4.936,
-    "p95_de": 17.286,
-    "worst_tile": 0.83
+    "mean_de": 4.914,
+    "p95_de": 17.177,
+    "worst_tile": 0.8322
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 4.48,
-    "p95_de": 17.423,
-    "worst_tile": 1.0137
+    "mean_de": 4.447,
+    "p95_de": 17.311,
+    "worst_tile": 1.0149
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 4.606,
+    "mean_de": 4.613,
     "p95_de": 22.247,
-    "worst_tile": 0.3226
+    "worst_tile": 0.3224
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 4.339,
-    "p95_de": 17.795,
-    "worst_tile": 0.4024
+    "mean_de": 4.19,
+    "p95_de": 17.081,
+    "worst_tile": 0.3969
    },
    "map/scene/park/day/studio": {
-    "mean_de": 6.04,
-    "p95_de": 14.0,
-    "worst_tile": 1.058
+    "mean_de": 6.019,
+    "p95_de": 13.923,
+    "worst_tile": 1.0594
    }
   },
   "pregrade": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 2.195,
-    "p95_de": 6.136,
-    "worst_tile": 0.1868
+    "mean_de": 2.171,
+    "p95_de": 6.01,
+    "worst_tile": 0.1869
    },
    "map/scene/1f/day/eye-180": {
-    "mean_de": 0.725,
-    "p95_de": 1.985,
-    "worst_tile": 0.0705
+    "mean_de": 0.724,
+    "p95_de": 2.009,
+    "worst_tile": 0.0724
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 1.388,
-    "p95_de": 4.075,
+    "mean_de": 1.386,
+    "p95_de": 4.036,
     "worst_tile": 0.1014
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 1.342,
-    "p95_de": 4.314,
-    "worst_tile": 0.1317
+    "mean_de": 1.341,
+    "p95_de": 4.292,
+    "worst_tile": 0.1319
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 2.054,
-    "p95_de": 5.585,
-    "worst_tile": 0.1698
+    "mean_de": 2.026,
+    "p95_de": 5.421,
+    "worst_tile": 0.1701
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 2.044,
-    "p95_de": 6.74,
+    "mean_de": 2.003,
+    "p95_de": 6.681,
     "worst_tile": 0.1246
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 0.725,
-    "p95_de": 1.985,
-    "worst_tile": 0.0705
+    "mean_de": 0.724,
+    "p95_de": 2.009,
+    "worst_tile": 0.0724
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 1.252,
-    "p95_de": 3.089,
-    "worst_tile": 0.2078
+    "mean_de": 1.25,
+    "p95_de": 3.079,
+    "worst_tile": 0.2076
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 1.648,
-    "p95_de": 6.309,
+    "mean_de": 1.647,
+    "p95_de": 6.305,
     "worst_tile": 0.1131
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 2.248,
-    "p95_de": 6.631,
+    "mean_de": 2.175,
+    "p95_de": 6.324,
     "worst_tile": 0.0843
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 1.981,
-    "p95_de": 5.488,
+    "mean_de": 1.979,
+    "p95_de": 5.449,
     "worst_tile": 0.1246
    },
    "map/scene/1f/night/eye-180": {
-    "mean_de": 0.725,
-    "p95_de": 1.985,
-    "worst_tile": 0.0705
+    "mean_de": 0.724,
+    "p95_de": 2.009,
+    "worst_tile": 0.0724
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 1.261,
-    "p95_de": 3.084,
-    "worst_tile": 0.2077
+    "mean_de": 1.258,
+    "p95_de": 3.071,
+    "worst_tile": 0.2075
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 1.347,
-    "p95_de": 4.267,
-    "worst_tile": 0.1321
+    "mean_de": 1.346,
+    "p95_de": 4.244,
+    "worst_tile": 0.1323
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 1.915,
-    "p95_de": 4.856,
+    "mean_de": 1.899,
+    "p95_de": 4.74,
     "worst_tile": 0.0843
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 3.907,
+    "mean_de": 3.949,
     "p95_de": 9.042,
-    "worst_tile": 0.0613
+    "worst_tile": 0.0611
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 1.876,
-    "p95_de": 4.363,
-    "worst_tile": 0.0541
+    "mean_de": 1.833,
+    "p95_de": 4.103,
+    "worst_tile": 0.0562
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 2.732,
-    "p95_de": 8.439,
+    "mean_de": 2.577,
+    "p95_de": 7.685,
     "worst_tile": 0.1179
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 2.958,
-    "p95_de": 11.487,
-    "worst_tile": 0.1134
+    "mean_de": 2.198,
+    "p95_de": 6.92,
+    "worst_tile": 0.1797
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 4.068,
-    "p95_de": 9.023,
-    "worst_tile": 0.2276
+    "mean_de": 4.054,
+    "p95_de": 8.925,
+    "worst_tile": 0.2482
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 3.203,
-    "p95_de": 8.038,
-    "worst_tile": 0.1021
+    "mean_de": 3.126,
+    "p95_de": 7.735,
+    "worst_tile": 0.1022
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 1.829,
-    "p95_de": 4.106,
-    "worst_tile": 0.0541
+    "mean_de": 1.796,
+    "p95_de": 3.911,
+    "worst_tile": 0.0562
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 3.974,
-    "p95_de": 12.84,
+    "mean_de": 3.849,
+    "p95_de": 12.667,
     "worst_tile": 0.2264
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 2.447,
-    "p95_de": 6.678,
-    "worst_tile": 0.0746
+    "mean_de": 2.041,
+    "p95_de": 4.616,
+    "worst_tile": 0.0745
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 4.57,
-    "p95_de": 9.212,
-    "worst_tile": 0.2359
+    "mean_de": 4.431,
+    "p95_de": 8.97,
+    "worst_tile": 0.2373
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 2.562,
-    "p95_de": 4.997,
+    "mean_de": 2.554,
+    "p95_de": 4.897,
     "worst_tile": 0.0717
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 1.868,
-    "p95_de": 4.048,
-    "worst_tile": 0.0541
+    "mean_de": 1.836,
+    "p95_de": 3.851,
+    "worst_tile": 0.0562
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 2.187,
-    "p95_de": 7.085,
+    "mean_de": 2.15,
+    "p95_de": 6.815,
     "worst_tile": 0.0969
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 2.115,
-    "p95_de": 5.16,
+    "mean_de": 1.879,
+    "p95_de": 4.043,
     "worst_tile": 0.2395
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 2.865,
-    "p95_de": 5.157,
-    "worst_tile": 0.1026
+    "mean_de": 2.805,
+    "p95_de": 4.891,
+    "worst_tile": 0.097
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 3.495,
-    "p95_de": 8.513,
-    "worst_tile": 0.3545
+    "mean_de": 3.481,
+    "p95_de": 8.442,
+    "worst_tile": 0.3556
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 3.034,
-    "p95_de": 8.405,
-    "worst_tile": 0.3228
+    "mean_de": 3.005,
+    "p95_de": 8.249,
+    "worst_tile": 0.3203
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 2.774,
-    "p95_de": 8.64,
-    "worst_tile": 0.2983
+    "mean_de": 2.775,
+    "p95_de": 8.617,
+    "worst_tile": 0.2978
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.309,
-    "p95_de": 10.497,
-    "worst_tile": 0.2282
+    "mean_de": 3.209,
+    "p95_de": 10.11,
+    "worst_tile": 0.2252
    },
    "map/scene/park/day/studio": {
-    "mean_de": 4.618,
-    "p95_de": 8.329,
-    "worst_tile": 0.378
+    "mean_de": 4.604,
+    "p95_de": 8.302,
+    "worst_tile": 0.3781
    }
   }
  },
  "min+game": {
   "graded": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 3.204,
-    "p95_de": 9.134,
+    "mean_de": 3.171,
+    "p95_de": 8.962,
     "worst_tile": 0.2039
    },
    "map/scene/1f/day/eye-180": {
     "mean_de": 1.073,
-    "p95_de": 3.038,
-    "worst_tile": 0.1005
+    "p95_de": 3.056,
+    "worst_tile": 0.1033
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 2.034,
-    "p95_de": 6.044,
-    "worst_tile": 0.1464
+    "mean_de": 2.031,
+    "p95_de": 6.012,
+    "worst_tile": 0.1463
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 2.025,
-    "p95_de": 7.067,
-    "worst_tile": 0.1992
+    "mean_de": 2.023,
+    "p95_de": 7.02,
+    "worst_tile": 0.1995
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 3.118,
-    "p95_de": 8.965,
+    "mean_de": 3.074,
+    "p95_de": 8.679,
     "worst_tile": 0.1485
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 3.265,
-    "p95_de": 9.378,
+    "mean_de": 3.218,
+    "p95_de": 9.267,
     "worst_tile": 0.2296
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 1.301,
-    "p95_de": 4.253,
-    "worst_tile": 0.14
+    "mean_de": 1.304,
+    "p95_de": 4.302,
+    "worst_tile": 0.1447
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 2.237,
-    "p95_de": 6.46,
-    "worst_tile": 0.3673
+    "mean_de": 2.234,
+    "p95_de": 6.408,
+    "worst_tile": 0.367
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 2.976,
-    "p95_de": 10.818,
+    "mean_de": 2.975,
+    "p95_de": 10.819,
     "worst_tile": 0.2907
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 3.134,
-    "p95_de": 9.707,
+    "mean_de": 3.025,
+    "p95_de": 9.254,
     "worst_tile": 0.1663
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 3.206,
-    "p95_de": 9.734,
+    "mean_de": 3.202,
+    "p95_de": 9.73,
     "worst_tile": 0.3429
    },
    "map/scene/1f/night/eye-180": {
-    "mean_de": 1.169,
-    "p95_de": 3.944,
-    "worst_tile": 0.1341
+    "mean_de": 1.17,
+    "p95_de": 3.96,
+    "worst_tile": 0.1378
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 2.251,
-    "p95_de": 6.06,
-    "worst_tile": 0.3518
+    "mean_de": 2.248,
+    "p95_de": 5.975,
+    "worst_tile": 0.3515
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 2.402,
-    "p95_de": 8.427,
+    "mean_de": 2.401,
+    "p95_de": 8.417,
     "worst_tile": 0.2989
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 3.154,
-    "p95_de": 8.557,
+    "mean_de": 3.123,
+    "p95_de": 8.393,
     "worst_tile": 0.2116
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 4.698,
-    "p95_de": 11.199,
+    "mean_de": 4.76,
+    "p95_de": 11.234,
     "worst_tile": 0.0995
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 3.025,
-    "p95_de": 8.296,
-    "worst_tile": 0.0789
+    "mean_de": 2.957,
+    "p95_de": 7.994,
+    "worst_tile": 0.0822
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 3.439,
-    "p95_de": 10.84,
+    "mean_de": 3.263,
+    "p95_de": 9.995,
     "worst_tile": 0.1577
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 4.515,
-    "p95_de": 17.877,
-    "worst_tile": 0.1984
+    "mean_de": 3.298,
+    "p95_de": 10.312,
+    "worst_tile": 0.2759
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 4.8,
-    "p95_de": 11.399,
-    "worst_tile": 0.2842
+    "mean_de": 4.781,
+    "p95_de": 11.218,
+    "worst_tile": 0.3115
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 3.523,
-    "p95_de": 10.894,
+    "mean_de": 3.497,
+    "p95_de": 10.751,
     "worst_tile": 0.1776
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 2.607,
-    "p95_de": 7.241,
-    "worst_tile": 0.0927
+    "mean_de": 2.491,
+    "p95_de": 6.595,
+    "worst_tile": 0.0973
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 2.288,
-    "p95_de": 8.571,
-    "worst_tile": 0.2179
+    "mean_de": 2.144,
+    "p95_de": 7.819,
+    "worst_tile": 0.2178
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 2.808,
-    "p95_de": 8.902,
-    "worst_tile": 0.1469
+    "mean_de": 2.241,
+    "p95_de": 6.006,
+    "worst_tile": 0.1471
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 3.838,
-    "p95_de": 11.541,
-    "worst_tile": 0.1784
+    "mean_de": 3.731,
+    "p95_de": 11.079,
+    "worst_tile": 0.1829
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 3.388,
-    "p95_de": 8.891,
+    "mean_de": 3.35,
+    "p95_de": 8.615,
     "worst_tile": 0.2573
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 2.376,
-    "p95_de": 6.084,
-    "worst_tile": 0.0925
+    "mean_de": 2.325,
+    "p95_de": 5.676,
+    "worst_tile": 0.097
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 2.277,
-    "p95_de": 8.866,
+    "mean_de": 2.224,
+    "p95_de": 8.448,
     "worst_tile": 0.314
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 1.858,
-    "p95_de": 6.301,
-    "worst_tile": 0.1518
+    "mean_de": 1.619,
+    "p95_de": 5.01,
+    "worst_tile": 0.1943
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 3.315,
-    "p95_de": 8.304,
-    "worst_tile": 0.24
+    "mean_de": 3.191,
+    "p95_de": 7.325,
+    "worst_tile": 0.2169
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 3.626,
-    "p95_de": 11.442,
-    "worst_tile": 0.7563
+    "mean_de": 3.615,
+    "p95_de": 11.427,
+    "worst_tile": 0.7577
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 3.404,
-    "p95_de": 11.506,
-    "worst_tile": 0.5899
+    "mean_de": 3.384,
+    "p95_de": 11.443,
+    "worst_tile": 0.5907
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 3.158,
-    "p95_de": 12.969,
-    "worst_tile": 0.1259
+    "mean_de": 3.162,
+    "p95_de": 12.968,
+    "worst_tile": 0.1258
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.335,
-    "p95_de": 11.984,
-    "worst_tile": 0.3046
+    "mean_de": 3.232,
+    "p95_de": 11.383,
+    "worst_tile": 0.3009
    },
    "map/scene/park/day/studio": {
-    "mean_de": 4.733,
-    "p95_de": 10.977,
-    "worst_tile": 0.8431
+    "mean_de": 4.718,
+    "p95_de": 10.971,
+    "worst_tile": 0.8451
    }
   },
   "pregrade": {
    "map/scene/1f/day/eye-0": {
-    "mean_de": 2.171,
-    "p95_de": 6.011,
-    "worst_tile": 0.168
+    "mean_de": 2.153,
+    "p95_de": 5.92,
+    "worst_tile": 0.1679
    },
    "map/scene/1f/day/eye-180": {
-    "mean_de": 0.711,
-    "p95_de": 1.938,
-    "worst_tile": 0.0691
+    "mean_de": 0.71,
+    "p95_de": 1.952,
+    "worst_tile": 0.071
    },
    "map/scene/1f/day/eye-270": {
-    "mean_de": 1.351,
-    "p95_de": 3.948,
+    "mean_de": 1.349,
+    "p95_de": 3.915,
     "worst_tile": 0.0964
    },
    "map/scene/1f/day/eye-90": {
-    "mean_de": 1.303,
-    "p95_de": 4.187,
-    "worst_tile": 0.1339
+    "mean_de": 1.301,
+    "p95_de": 4.161,
+    "worst_tile": 0.1341
    },
    "map/scene/1f/day/studio": {
-    "mean_de": 2.016,
-    "p95_de": 5.766,
-    "worst_tile": 0.1524
+    "mean_de": 1.99,
+    "p95_de": 5.661,
+    "worst_tile": 0.1525
    },
    "map/scene/1f/evening/eye-0": {
-    "mean_de": 2.0,
-    "p95_de": 6.515,
+    "mean_de": 1.955,
+    "p95_de": 6.411,
     "worst_tile": 0.1221
    },
    "map/scene/1f/evening/eye-180": {
-    "mean_de": 0.724,
-    "p95_de": 1.971,
-    "worst_tile": 0.0695
+    "mean_de": 0.723,
+    "p95_de": 1.997,
+    "worst_tile": 0.0714
    },
    "map/scene/1f/evening/eye-270": {
-    "mean_de": 1.23,
-    "p95_de": 3.02,
-    "worst_tile": 0.2074
+    "mean_de": 1.228,
+    "p95_de": 3.012,
+    "worst_tile": 0.2072
    },
    "map/scene/1f/evening/eye-90": {
-    "mean_de": 1.61,
-    "p95_de": 6.138,
+    "mean_de": 1.608,
+    "p95_de": 6.135,
     "worst_tile": 0.1099
    },
    "map/scene/1f/evening/studio": {
-    "mean_de": 2.172,
-    "p95_de": 6.426,
+    "mean_de": 2.099,
+    "p95_de": 6.143,
     "worst_tile": 0.0819
    },
    "map/scene/1f/night/eye-0": {
-    "mean_de": 2.063,
-    "p95_de": 5.918,
+    "mean_de": 2.06,
+    "p95_de": 5.893,
     "worst_tile": 0.1244
    },
    "map/scene/1f/night/eye-180": {
-    "mean_de": 0.731,
-    "p95_de": 1.995,
-    "worst_tile": 0.0705
+    "mean_de": 0.73,
+    "p95_de": 2.017,
+    "worst_tile": 0.0725
    },
    "map/scene/1f/night/eye-270": {
-    "mean_de": 1.256,
-    "p95_de": 3.061,
-    "worst_tile": 0.208
+    "mean_de": 1.254,
+    "p95_de": 3.051,
+    "worst_tile": 0.2078
    },
    "map/scene/1f/night/eye-90": {
-    "mean_de": 1.343,
-    "p95_de": 4.267,
-    "worst_tile": 0.1323
+    "mean_de": 1.342,
+    "p95_de": 4.235,
+    "worst_tile": 0.1325
    },
    "map/scene/1f/night/studio": {
-    "mean_de": 1.973,
-    "p95_de": 5.2,
+    "mean_de": 1.956,
+    "p95_de": 5.078,
     "worst_tile": 0.0819
    },
    "map/scene/ground/day/eye-0": {
-    "mean_de": 3.94,
+    "mean_de": 3.985,
     "p95_de": 8.975,
-    "worst_tile": 0.0608
+    "worst_tile": 0.0624
    },
    "map/scene/ground/day/eye-180": {
-    "mean_de": 1.83,
-    "p95_de": 4.24,
-    "worst_tile": 0.0523
+    "mean_de": 1.79,
+    "p95_de": 3.984,
+    "worst_tile": 0.0544
    },
    "map/scene/ground/day/eye-270": {
-    "mean_de": 2.258,
-    "p95_de": 7.367,
+    "mean_de": 2.141,
+    "p95_de": 6.681,
     "worst_tile": 0.0935
    },
    "map/scene/ground/day/eye-90": {
-    "mean_de": 2.765,
-    "p95_de": 10.956,
-    "worst_tile": 0.1084
+    "mean_de": 2.051,
+    "p95_de": 6.66,
+    "worst_tile": 0.1716
    },
    "map/scene/ground/day/studio": {
-    "mean_de": 3.951,
+    "mean_de": 3.938,
     "p95_de": 8.698,
-    "worst_tile": 0.2306
+    "worst_tile": 0.2507
    },
    "map/scene/ground/evening/eye-0": {
-    "mean_de": 3.149,
-    "p95_de": 7.929,
+    "mean_de": 3.069,
+    "p95_de": 7.613,
     "worst_tile": 0.0992
    },
    "map/scene/ground/evening/eye-180": {
-    "mean_de": 1.76,
-    "p95_de": 3.989,
-    "worst_tile": 0.0524
+    "mean_de": 1.728,
+    "p95_de": 3.797,
+    "worst_tile": 0.0545
    },
    "map/scene/ground/evening/eye-270": {
-    "mean_de": 1.697,
-    "p95_de": 6.033,
+    "mean_de": 1.609,
+    "p95_de": 5.567,
     "worst_tile": 0.0333
    },
    "map/scene/ground/evening/eye-90": {
-    "mean_de": 2.143,
-    "p95_de": 6.161,
-    "worst_tile": 0.0681
+    "mean_de": 1.78,
+    "p95_de": 4.289,
+    "worst_tile": 0.068
    },
    "map/scene/ground/evening/studio": {
-    "mean_de": 3.605,
-    "p95_de": 8.308,
-    "worst_tile": 0.1115
+    "mean_de": 3.458,
+    "p95_de": 7.845,
+    "worst_tile": 0.119
    },
    "map/scene/ground/night/eye-0": {
-    "mean_de": 2.717,
-    "p95_de": 6.116,
+    "mean_de": 2.71,
+    "p95_de": 5.921,
     "worst_tile": 0.0731
    },
    "map/scene/ground/night/eye-180": {
-    "mean_de": 1.867,
-    "p95_de": 4.022,
-    "worst_tile": 0.0538
+    "mean_de": 1.835,
+    "p95_de": 3.823,
+    "worst_tile": 0.0559
    },
    "map/scene/ground/night/eye-270": {
-    "mean_de": 1.842,
-    "p95_de": 6.614,
-    "worst_tile": 0.0439
+    "mean_de": 1.81,
+    "p95_de": 6.382,
+    "worst_tile": 0.0438
    },
    "map/scene/ground/night/eye-90": {
-    "mean_de": 1.752,
-    "p95_de": 5.1,
-    "worst_tile": 0.0432
+    "mean_de": 1.519,
+    "p95_de": 3.782,
+    "worst_tile": 0.0672
    },
    "map/scene/ground/night/studio": {
-    "mean_de": 2.831,
-    "p95_de": 5.442,
-    "worst_tile": 0.1028
+    "mean_de": 2.777,
+    "p95_de": 5.074,
+    "worst_tile": 0.0972
    },
    "map/scene/park/day/eye-0": {
-    "mean_de": 3.496,
-    "p95_de": 8.517,
-    "worst_tile": 0.356
+    "mean_de": 3.482,
+    "p95_de": 8.443,
+    "worst_tile": 0.3571
    },
    "map/scene/park/day/eye-180": {
-    "mean_de": 3.049,
-    "p95_de": 8.493,
-    "worst_tile": 0.3232
+    "mean_de": 3.02,
+    "p95_de": 8.344,
+    "worst_tile": 0.3206
    },
    "map/scene/park/day/eye-270": {
-    "mean_de": 2.776,
-    "p95_de": 8.64,
-    "worst_tile": 0.2985
+    "mean_de": 2.777,
+    "p95_de": 8.617,
+    "worst_tile": 0.2979
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.307,
-    "p95_de": 10.494,
-    "worst_tile": 0.2281
+    "mean_de": 3.208,
+    "p95_de": 10.11,
+    "worst_tile": 0.2251
    },
    "map/scene/park/day/studio": {
-    "mean_de": 4.663,
-    "p95_de": 8.327,
-    "worst_tile": 0.3782
+    "mean_de": 4.649,
+    "p95_de": 8.301,
+    "worst_tile": 0.3783
    }
   }
  }

@@ -568,11 +568,16 @@ def _water(g: Graph, out, bundle, m, tier, images, depth=None):
 
 
 def _tangent_normal(g, tex, scale):
-    """A standard tangent-space normal map's vector, its x and y scaled (UnpackScaleNormal)."""
+    """A standard tangent-space normal map's vector as UnpackScaleNormal makes it: x and y scaled, then z
+    rebuilt from them, so a small scale flattens the normal (the stored z would keep it tilted)."""
     if tex is None:
         return (0.0, 0.0, 1.0)
-    v = g.vmath("MULTIPLY_ADD", (tex, "Color"), (2.0, 2.0, 2.0), (-1.0, -1.0, -1.0))
-    return g.vmath("MULTIPLY", v, (scale, scale, 1.0))
+    ch = g.node("ShaderNodeSeparateColor", Color=(tex, "Color"))
+    x = g.math("MULTIPLY", g.math("MULTIPLY_ADD", (ch, "Red"), 2.0, -1.0), scale)
+    y = g.math("MULTIPLY", g.math("MULTIPLY_ADD", (ch, "Green"), 2.0, -1.0), scale)
+    z = g.math("SQRT", g.math("MAXIMUM", g.math("SUBTRACT", 1.0, g.math("ADD", g.math("MULTIPLY", x, x),
+                                                                          g.math("MULTIPLY", y, y))), 0.0))
+    return (g.node("ShaderNodeCombineXYZ", X=x, Y=y, Z=z), "Vector")
 
 
 def _blend_normals(g, a, b):

@@ -456,8 +456,8 @@ GRAZING = 0.05                      # the least |N·V| the depth along the view 
 
 
 # Sea foam where the water is shallow: the band of vertical depth it fades out over, and its
-# colour, which the captures show near white. Fitted on hoteloutside's captures.
-FOAM_BAND = 0.5
+# colour, which the captures show near white. Fitted on hoteloutside's captures (0.5, 1 and 2 m tried).
+FOAM_BAND = 1.0
 FOAM_ALBEDO = 0.8
 
 
@@ -482,7 +482,7 @@ def _water_waves(g: Graph, bundle, m, images, gain: float = 1.0):
 
 def _lux_waves(g: Graph, bundle, m, images):
     """Lux Water's waves: its normal map sampled in three layers, each laid out in world space at
-    _BumpTiling[k] per metre, turned by _BumpRotation[k] degrees and scaled by _BumpScale[k], their x and y
+    _BumpTiling[k] · _BumpTiling.w per metre, turned by _BumpRotation[k] degrees and scaled by _BumpScale[k], their x and y
     added, as a world normal of water lying flat; None without one."""
     slot = _texture(bundle, m, "_BumpMap")
     vec = m.get("vectors", {})
@@ -491,12 +491,13 @@ def _lux_waves(g: Graph, bundle, m, images):
     img = images.get(bundle, slot["texture"])
     tiling, scale, turn = vec["_BumpTiling"], vec.get("_BumpScale", [1.0, 1.0, 1.0]), vec.get("_BumpRotation", [0.0] * 3)
     pos = (g.node("ShaderNodeNewGeometry"), "Position")
+    overall = tiling[3] if len(tiling) > 3 else 1.0   # _BumpTiling.w scales all three, as _BumpSpeed.w their speeds
     xs, ys = [], []
     for layer in range(3):
         if not scale[layer]:
             continue
         a = math.radians(turn[layer])
-        t = tiling[layer]
+        t = tiling[layer] * overall
         uv = g.node("ShaderNodeVectorRotate", rotation_type="Z_AXIS", Angle=a,
                     Vector=g.vmath("MULTIPLY", pos, (t, t, 0.0)))
         tex = g.node("ShaderNodeTexImage", image=img, interpolation="Linear", extension="REPEAT", Vector=(uv, "Vector"))

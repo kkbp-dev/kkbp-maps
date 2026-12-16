@@ -29,6 +29,7 @@ class Tier:
     alpha: float = 1.0           # the water model's opacity
     density: str | None = None   # the water model's density property, which sets its opacity instead
     depth_model: str | None = None   # how the water's depth shades it: "absorb" (Lux) or "river" (NatureManufacture)
+    casts_shadows: bool = True   # False where the shader has no ShadowCaster pass and no fallback (ADR 0041)
 
 
 def _standard(level=REBUILT, reason="", double_sided=False, vertex_color=False):
@@ -39,7 +40,7 @@ def _water(color, alpha=0.6, density=None, depth_model=None, reason="water drawn
     """Water (Lux Water, NatureManufacture's rivers): its textures are foam, caustics and flow, not its
     colour; drawn as a smooth, partly see-through surface of one colour property (a first guess)."""
     return Tier("water", APPROXIMATED, reason, double_sided=True, blend="alpha", color=color, alpha=alpha,
-                density=density, depth_model=depth_model)
+                density=density, depth_model=depth_model, casts_shadows=False)
 
 
 def blend_mode(material: dict) -> str:
@@ -117,3 +118,10 @@ UNKNOWN = _skip("no Shader Tier for this shader")
 
 def tier(shader: str) -> Tier:
     return TIERS.get(shader, UNKNOWN)
+
+
+def casts_shadows(shadows: str, tiers) -> bool:
+    """Whether a renderer casts shadows: its shadow mode allows it and one of its drawn shaders can. Unity
+    draws a shadow only through a shader's ShadowCaster pass, which Lux Water and NatureManufacture's
+    rivers don't have, whatever the renderer's mode (ADR 0041)."""
+    return shadows != "off" and any(t.level != SKIPPED and t.casts_shadows for t in tiers)

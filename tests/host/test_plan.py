@@ -247,3 +247,13 @@ def test_koikano_tint_follows_the_brightest_directional_light():
     assert koikano_tint("KKS", {"lights": [bright]}) == (1.0, 1.0, 1.0)     # saturated; the ramp corner is 0
     assert koikano_tint("KKS", {"lights": []}) == pytest.approx((0.4, 0.4, 0.4))
     assert koikano_tint("KK", {"lights": [sun]}) == (1.0, 1.0, 1.0)         # no Koikano in KK
+
+
+def test_water_casts_no_shadow_whatever_its_renderer_says():
+    from kkbp_maps.builder import shaders
+    lux, standard = shaders.tier("Lux Water/WaterSurface"), shaders.tier("Standard")
+    assert not shaders.casts_shadows("on", [lux])
+    assert shaders.casts_shadows("on", [lux, standard])
+    assert not shaders.casts_shadows("off", [standard])
+    assert shaders.casts_shadows("two_sided", [standard])
+    assert not shaders.casts_shadows("on", [shaders.UNKNOWN])

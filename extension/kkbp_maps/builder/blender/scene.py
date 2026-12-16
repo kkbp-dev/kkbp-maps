@@ -161,7 +161,7 @@ class FileBuilder:
                     else mats.left_out_material()
                 if r["shadows"] == "two_sided":
                     slot.material = self.two_sided(slot.material)
-            target.visible_shadow = r["shadows"] != "off" and k == 0
+            target.visible_shadow = k == 0 and shaders.casts_shadows(r["shadows"], tiers)
             if r["shadows"] == "shadows_only":   # a hidden caster (ADR 0024)
                 target.visible_camera = target.visible_diffuse = target.visible_glossy = False
                 target.visible_transmission = target.visible_volume_scatter = False

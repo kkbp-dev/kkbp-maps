@@ -457,7 +457,7 @@
       "fedf4997a40c8e2363e98490df0e9ce3",
       "ffe008a83e73899b12998b41b8434ced"
      ],
-     "no_shadow": 32,
+     "no_shadow": 33,
      "objects": {
       "EMPTY": 49,
       "LIGHT": 4,
@@ -474,7 +474,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "MESH": 1
      },
@@ -5258,7 +5258,7 @@
       "fc6558e88223d3a62a6ad4ddb086848a",
       "fd7ec304baa20bef2de7533805963ab8"
      ],
-     "no_shadow": 1,
+     "no_shadow": 2,
      "objects": {
       "EMPTY": 277,
       "LIGHT": 5,
@@ -5275,7 +5275,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "MESH": 1
      },
@@ -5598,7 +5598,7 @@
       "fc6558e88223d3a62a6ad4ddb086848a",
       "fd7ec304baa20bef2de7533805963ab8"
      ],
-     "no_shadow": 1,
+     "no_shadow": 2,
      "objects": {
       "EMPTY": 277,
       "LIGHT": 5,
@@ -5615,7 +5615,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "MESH": 1
      },
@@ -5938,7 +5938,7 @@
       "fc6558e88223d3a62a6ad4ddb086848a",
       "fd7ec304baa20bef2de7533805963ab8"
      ],
-     "no_shadow": 1,
+     "no_shadow": 2,
      "objects": {
       "EMPTY": 277,
       "LIGHT": 5,
@@ -5955,7 +5955,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "MESH": 1
      },
@@ -6279,7 +6279,7 @@
       "fc6558e88223d3a62a6ad4ddb086848a",
       "fd7ec304baa20bef2de7533805963ab8"
      ],
-     "no_shadow": 1,
+     "no_shadow": 2,
      "objects": {
       "EMPTY": 282,
       "LIGHT": 2,
@@ -6296,7 +6296,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "MESH": 1
      },
@@ -14942,7 +14942,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "EMPTY": 1,
       "MESH": 1
@@ -15564,7 +15564,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "EMPTY": 1,
       "MESH": 1
@@ -15580,7 +15580,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "EMPTY": 1,
       "MESH": 1
@@ -15596,7 +15596,7 @@
      "meshes": [
       "fbb2e316d8efdc82ad30b0d927905b9c"
      ],
-     "no_shadow": 0,
+     "no_shadow": 1,
      "objects": {
       "EMPTY": 1,
       "MESH": 1

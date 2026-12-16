@@ -142,8 +142,11 @@ def _bake(surface, w_lo, w_hi, ground, ground_bounds, fb, folder):
             hit, _, _, _ = surface.ray_cast(Vector((x, y, above)), down)
             if hit is None:
                 continue
-            below, _, _, _ = ground.ray_cast(hit + Vector((0.0, 0.0, -1e-4)), down)
-            d = DEEP if below is None else hit.z - below.z
+            if _under_land(ground, hit):
+                d = 0.0
+            else:
+                below, _, _, _ = ground.ray_cast(hit + Vector((0.0, 0.0, -1e-4)), down)
+                d = DEEP if below is None else hit.z - below.z
             pixels[row, col] = (d, d, d, 1.0)
     key = hashlib.sha256(np.array(rect, np.float64).tobytes() + pixels.tobytes()).hexdigest()[:16]
     cache = fb.__dict__.setdefault("water_depths", {})
@@ -163,6 +166,15 @@ def _bake(surface, w_lo, w_hi, ground, ground_bounds, fb, folder):
         img.alpha_mode = "CHANNEL_PACKED"
         cache[key] = img
     return cache[key], rect
+
+
+def _under_land(ground, point) -> bool:
+    """Whether a point of the water's surface lies under dry ground: the first ground above it faces up,
+    as a shore's does where it rises out of the water. Its depth is 0, not whatever lies far below the
+    land, so the depth falls to 0 at the waterline between texels. A pier or a pool's coping is met
+    from below by its underside, which faces down, and leaves the water under it its measured depth."""
+    up, normal, _, _ = ground.ray_cast(point + Vector((0.0, 0.0, 1e-4)), Vector((0.0, 0.0, 1.0)))
+    return up is not None and normal.z > 0.0
 
 
 def _hooked(mat, image, rect, fb, open_water: bool = False):

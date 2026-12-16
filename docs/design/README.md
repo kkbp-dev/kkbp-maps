@@ -89,3 +89,4 @@ Numbered so code and reviews can point at them. Each says what holds now.
 - [0037 A skybox reflection that was never baked reflects the ambient light](../adr/0037-an-unbaked-skybox-reflection-reflects-the-ambient-light.md)
 - [0038 A point or spot light is matched where it reaches](../adr/0038-a-point-or-spot-light-is-matched-where-it-reaches.md)
 - [0039 A light the game measurably doesn't use is left out by name](../adr/0039-a-light-the-game-measurably-doesnt-use-is-left-out-by-name.md)
+- [0040 The sea is as deep as the line of sight finds it](../adr/0040-the-sea-is-as-deep-as-the-line-of-sight-finds-it.md)

@@ -28,6 +28,7 @@ TINT_OUTPUT = "Water Transmission Tint"
 REFRACT_OUTPUT = "Water Refraction Normal"
 WATER_IOR = 1.33       # what the see-through part refracts by, through the water's normal
 REFRACTION_THICKNESS = 1.0   # metres: EEVEE's slab thickness for the refracted ray
+SIGHT_STEPS = (0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0)   # metres out the line of sight is marched
 FACING_UP = 0.9        # the least share of a water surface's area that faces up for its depth to be measured
 _DRAWN_OPAQUE = ("opaque", "cutout")
 
@@ -109,11 +110,12 @@ def bake_variant(b, world, shown: set[int], draws: dict, made: dict, fb, folder)
     for i in waters:
         surface_tree, (w_lo, w_hi) = _tree([water_parts[i]])
         image, rect = _bake(surface_tree, w_lo, w_hi, ground_tree, ground_bounds, fb, folder)
+        open_water = any(t.depth_model == "absorb" for t in draws.get(i, ()))   # Lux's sea, not a walled pool
         for o in made[i]:
             if o.type == "MESH":
                 for slot in o.material_slots:
                     if slot.material is not None:
-                        slot.material = _hooked(slot.material, image, rect, fb)
+                        slot.material = _hooked(slot.material, image, rect, fb, open_water)
 
 
 def _bake(surface, w_lo, w_hi, ground, ground_bounds, fb, folder):
@@ -163,14 +165,14 @@ def _bake(surface, w_lo, w_hi, ground, ground_bounds, fb, folder):
     return cache[key], rect
 
 
-def _hooked(mat, image, rect, fb):
+def _hooked(mat, image, rect, fb, open_water: bool = False):
     """The material with the depth image feeding its Base Material's depth input; a copy where the
     material already takes another depth image."""
     group = next((n for n in mat.node_tree.nodes if n.type == "GROUP" and n.node_tree is not None
                   and DEPTH_INPUT in n.inputs), None)
     if group is None:
         return mat
-    key = image.name if image is not None else "deep"
+    key = (image.name if image is not None else "deep") + (" sight" if open_water else "")
     hooked = fb.__dict__.setdefault("water_hooked", {})
     if mat.name in hooked:
         if hooked[mat.name] == key:
@@ -187,11 +189,50 @@ def _hooked(mat, image, rect, fb):
     x0, y0, w, h = rect
     pos = (g.node("ShaderNodeNewGeometry"), "Position")
     uv = g.vmath("MULTIPLY_ADD", pos, (1.0 / w, 1.0 / h, 0.0), (-x0 / w, -y0 / h, 0.0))
-    tex = g.node("ShaderNodeTexImage", image=image, interpolation="Linear", extension="CLIP", Vector=uv)
-    depth = g.mix((tex, "Alpha"), DEEP, (g.node("ShaderNodeSeparateColor", Color=(tex, "Color")), "Red"),
-                  data_type="FLOAT")
+    depth = _sample(g, image, uv)
+    if open_water:
+        # Lux's sea takes its depth from the depth buffer, along the view: over a floor that falls away
+        # faster than the line of sight, or ends, it is deep where straight down it is shallow
+        depth = _sight_depth(g, image, pos, depth, rect)
     g.link(depth, (group, DEPTH_INPUT))
     return mat
+
+
+def _sight_depth(g, image, pos, depth, rect):
+    """The depth of the floor where the line of sight, carried on straight under the surface, first meets
+    it, marched through the measured depths at SIGHT_STEPS metres out (interpolated between the last step
+    above the floor and the first below it); DEEP where it meets none within the last step. Over a floor
+    that falls away faster than the sight, or ends, the water is as deep as the game's depth buffer finds
+    it, which straight down it isn't."""
+    x0, y0, w, h = rect
+    inc = (g.node("ShaderNodeNewGeometry"), "Incoming")
+    xyz = g.node("ShaderNodeSeparateXYZ", Vector=inc)
+    flat = g.node("ShaderNodeCombineXYZ", X=(xyz, "X"), Y=(xyz, "Y"), Z=0.0)
+    across = g.math("MAXIMUM", g.vmath("LENGTH", (flat, "Vector")), 1e-3)
+    away = g.vmath("SCALE", (flat, "Vector"), scale=g.math("DIVIDE", -1.0, across))   # the sight's way, level
+    slope = g.math("DIVIDE", g.math("MAXIMUM", (xyz, "Z"), 0.0), across)   # metres down per metre out
+    alive, found = 1.0, 0.0
+    last_s, last_gap = 0.0, depth          # at the surface the sight is `depth` above the floor
+    for step in SIGHT_STEPS:
+        where = g.vmath("ADD", pos, g.vmath("SCALE", away, scale=step))
+        floor = _sample(g, image, g.vmath("MULTIPLY_ADD", where, (1.0 / w, 1.0 / h, 0.0), (-x0 / w, -y0 / h, 0.0)))
+        sight = g.math("MULTIPLY", slope, step)
+        gap = g.math("SUBTRACT", floor, sight)                       # > 0 while the sight is above the floor
+        above = g.math("GREATER_THAN", gap, 0.0)
+        now_alive = g.math("MULTIPLY", alive, above)
+        first = g.math("SUBTRACT", alive, now_alive)                 # 1 at the step where it first meets it
+        t = g.math("DIVIDE", last_gap, g.math("MAXIMUM", g.math("SUBTRACT", last_gap, gap), 1e-4))
+        met = g.math("MULTIPLY", slope, g.math("ADD", last_s, g.math("MULTIPLY", t, step - last_s)))
+        found = g.math("MULTIPLY_ADD", first, met, found)
+        alive, last_s, last_gap = now_alive, step, gap
+    return g.math("MULTIPLY_ADD", alive, DEEP, found)
+
+
+def _sample(g, image, uv):
+    """The measured depth at a point of the image's rectangle: DEEP outside it."""
+    tex = g.node("ShaderNodeTexImage", image=image, interpolation="Linear", extension="CLIP", Vector=uv)
+    return g.mix((tex, "Alpha"), DEEP, (g.node("ShaderNodeSeparateColor", Color=(tex, "Color")), "Red"),
+                 data_type="FLOAT")
 
 
 def _refract(mat, group):

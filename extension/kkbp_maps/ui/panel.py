@@ -112,7 +112,7 @@ class KKBPMAPS_PT_maps(Base, bpy.types.Panel):
         row.operator("kkbp_maps.select", text="All").select = True
         row.operator("kkbp_maps.select", text="None").select = False
         chosen = [m for m in settings.maps if m.selected]
-        disk, seconds = driver.estimate([int(m.megabytes * 2**20) for m in chosen])
+        disk, seconds = driver.estimate(session().install.game.id, [int(m.megabytes * 2**20) for m in chosen])
         layout.label(text=f"{len(chosen)} of {len(settings.maps)} Maps: about {disk / 2**30:.1f} GB, "
                           f"{_duration(seconds)}", icon="TIME")
 

@@ -27,6 +27,11 @@ def test_the_manifest_names_the_three_platforms_and_blender_5_2():
     assert "network" not in m.get("permissions", {})
 
 
+def test_the_tagline_fits_blender_s_limit():
+    # Blender refuses to build or install an extension whose tagline is over 64 characters.
+    assert len(manifest()["tagline"]) <= 64
+
+
 def test_the_package_imports_without_bpy():
     probe = (f"import sys; sys.path.insert(0, {str(EXTENSION)!r}); import kkbp_maps, kkbp_maps.extractor.extract, "
              "kkbp_maps.builder.plan; print('bpy' in sys.modules)")

@@ -74,7 +74,8 @@ def build_step(plan: LibraryPlan, library, step: str, *, previews_on: bool = Tru
                not_built: dict[str, str] | None = None) -> dict:
     """Runs one step. `not_built` names the Maps the Build left out, with why, for the Build Report."""
     compat.require()
-    library = Path(library)
+    # Absolute while building: Blender can't make a relative image path relative to the saved file.
+    library = Path(library).resolve()
     library.mkdir(parents=True, exist_ok=True)
     state = _state(library, options(plan, previews_on))
     if step.startswith("map:"):

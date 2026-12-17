@@ -127,6 +127,11 @@ def file_browser_folders() -> int:
                if space.type == "FILE_BROWSER" and space.params is not None and space.params.directory)
 
 
+def _found(filepath: str) -> bool:
+    """Whether an image's file is where its saved path, read from the saved .blend, points."""
+    return Path(bpy.path.abspath(filepath)).is_file()
+
+
 def summarize(cats: dict) -> dict:
     trees = list(bpy.data.node_groups)  # fingerprint() adds and removes a scratch group as it goes
     groups = {g.name: fingerprint(g) for g in trees if not g.get(PREFIX + "hash")}
@@ -136,10 +141,13 @@ def summarize(cats: dict) -> dict:
     for i in bpy.data.images:
         if i.source == "TILED":
             images.append({"name": i.name, "colorspace": i.colorspace_settings.name,
-                           "tiles": [[t.number, list(t.size)] for t in i.tiles]})
+                           "tiles": [[t.number, list(t.size)] for t in i.tiles],
+                           "relative": i.filepath.startswith("//"),
+                           "found": all(_found(i.filepath.replace("<UDIM>", str(t.number))) for t in i.tiles)})
         else:
             images.append({"name": i.get(PREFIX + "hash", i.name), "colorspace": i.colorspace_settings.name,
-                           "relative": i.filepath.startswith("//")})
+                           "relative": i.filepath.startswith("//"),
+                           "found": _found(i.filepath) if i.source == "FILE" else None})
     return {
         "scene": {"engine": bpy.context.scene.render.engine, "view_transform": bpy.context.scene.view_settings.view_transform,
                   "world": bpy.context.scene.world.name if bpy.context.scene.world else None,

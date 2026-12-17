@@ -18350,6 +18350,7 @@
       "shader": "Nature/SpeedTree"
      }
     ],
+    "twins": [],
     "variant_notes": [],
     "variants": [
      "Aquarium Reception"
@@ -18427,6 +18428,7 @@
       "shader": "NatureManufacture Shaders/Water/Water River Mobile"
      }
     ],
+    "twins": [],
     "variant_notes": [
      {
       "note": "SkyStudio sky approximated: stars, the moon's texture not drawn",
@@ -18470,6 +18472,7 @@
       "shader": "Nature/SpeedTree"
      }
     ],
+    "twins": [],
     "variant_notes": [],
     "variants": [
      "Guesthouse Dining Room, Morning",
@@ -18506,6 +18509,7 @@
       "shader": "Nature/SpeedTree"
      }
     ],
+    "twins": [],
     "variant_notes": [],
     "variants": [
      "Guesthouse Dining Room (Studio), Morning",

@@ -7,7 +7,7 @@ import pytest
 
 from bundle_builder import MapBundleBuilder, edit_json, refresh_manifest
 from kkbp_maps.bundle import read
-from kkbp_maps.builder.catalogs import catalog_file, catalog_uuid
+from kkbp_maps.builder.catalogs import catalog_file, catalog_uuid, full_catalogs
 from kkbp_maps.builder.names import NameTables
 from kkbp_maps.builder.plan import asset_nodes, passes, plan_library, safe_file_name
 from kkbp_maps.builder.report import build_report, markdown
@@ -123,12 +123,23 @@ def test_asset_nodes_leave_out_nested_placements(tmp_path):
 def test_catalogs_are_seeded_by_game(tmp_path):
     p = plan_library([bundle(tmp_path)], TABLES)
     cats = p.catalogs()
-    assert set(cats) == {"Maps", "Maps/School", "Props", "Props/Furniture", "Props/Other", "Structures",
-                         "Structures/School"}
-    assert cats["Props"] == catalog_uuid("KK", "Props") != catalog_uuid("KKS", "Props")
-    uuid.UUID(cats["Props"])
+    root = "KKBP Maps/KK"
+    assert set(cats) == {"KKBP Maps", root} | {f"{root}/{c}" for c in (
+        "Maps", "Maps/School", "Props", "Props/Furniture", "Props/Other", "Structures", "Structures/School")}
+    # Below the Game, a catalog keeps the UUID of its path there, as v0.1.0 gave it.
+    assert cats[f"{root}/Props"] == p.catalog_id("Props") == catalog_uuid("KK", "Props") != catalog_uuid("KKS", "Props")
+    uuid.UUID(cats["KKBP Maps"])
+    assert len(set(cats.values())) == len(cats)
     text = catalog_file(cats)
-    assert "VERSION 1" in text and f"{cats['Props/Furniture']}:Props/Furniture:Props-Furniture" in text
+    assert "VERSION 1" in text
+    assert f"{cats[root + '/Props/Furniture']}:{root}/Props/Furniture:KKBP Maps-KK-Props-Furniture" in text
+
+
+def test_every_game_shares_the_top_catalog(tmp_path):
+    kk = plan_library([bundle(tmp_path)], TABLES).catalogs()
+    kks = full_catalogs("KKS", ["Props"])
+    assert kk["KKBP Maps"] == kks["KKBP Maps"]
+    assert kk["KKBP Maps/KK"] != kks["KKBP Maps/KKS"]
 
 
 def test_grades_are_listed_once(tmp_path):

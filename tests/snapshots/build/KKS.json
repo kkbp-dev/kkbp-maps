@@ -3,7 +3,7 @@
   "Maps/Aquarium Reception.blend": {
    "assets": {
     "Collection Aquarium Reception": {
-     "catalog": "Maps/Aquarium",
+     "catalog": "KKBP Maps/KKS/Maps/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -17,7 +17,7 @@
      "type": "Collection"
     },
     "World Aquarium Reception": {
-     "catalog": "Maps/Aquarium",
+     "catalog": "KKBP Maps/KKS/Maps/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -1504,7 +1504,7 @@
   "Maps/Guesthouse Dining Room (Studio).blend": {
    "assets": {
     "Collection Guesthouse Dining Room (Studio), Day": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1515,7 +1515,7 @@
      "type": "Collection"
     },
     "Collection Guesthouse Dining Room (Studio), Evening": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1526,7 +1526,7 @@
      "type": "Collection"
     },
     "Collection Guesthouse Dining Room (Studio), Morning": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1537,7 +1537,7 @@
      "type": "Collection"
     },
     "Collection Guesthouse Dining Room (Studio), Night": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1548,7 +1548,7 @@
      "type": "Collection"
     },
     "World Guesthouse Dining Room (Studio), Day": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1559,7 +1559,7 @@
      "type": "World"
     },
     "World Guesthouse Dining Room (Studio), Evening": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1570,7 +1570,7 @@
      "type": "World"
     },
     "World Guesthouse Dining Room (Studio), Morning": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -1581,7 +1581,7 @@
      "type": "World"
     },
     "World Guesthouse Dining Room (Studio), Night": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": false,
      "tags": [
       "KKS",
@@ -3092,7 +3092,7 @@
   "Maps/Guesthouse Dining Room.blend": {
    "assets": {
     "Collection Guesthouse Dining Room, Day": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3103,7 +3103,7 @@
      "type": "Collection"
     },
     "Collection Guesthouse Dining Room, Evening": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3114,7 +3114,7 @@
      "type": "Collection"
     },
     "Collection Guesthouse Dining Room, Morning": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3125,7 +3125,7 @@
      "type": "Collection"
     },
     "Collection Guesthouse Dining Room, Night": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3136,7 +3136,7 @@
      "type": "Collection"
     },
     "World Guesthouse Dining Room, Day": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3147,7 +3147,7 @@
      "type": "World"
     },
     "World Guesthouse Dining Room, Evening": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3158,7 +3158,7 @@
      "type": "World"
     },
     "World Guesthouse Dining Room, Morning": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -3169,7 +3169,7 @@
      "type": "World"
     },
     "World Guesthouse Dining Room, Night": {
-     "catalog": "Maps/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -4761,7 +4761,7 @@
   "Maps/Hotel.blend": {
    "assets": {
     "Collection Hotel, Day": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4772,7 +4772,7 @@
      "type": "Collection"
     },
     "Collection Hotel, Evening": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4783,7 +4783,7 @@
      "type": "Collection"
     },
     "Collection Hotel, Morning": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4794,7 +4794,7 @@
      "type": "Collection"
     },
     "Collection Hotel, Night": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4805,7 +4805,7 @@
      "type": "Collection"
     },
     "World Hotel, Day": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4816,7 +4816,7 @@
      "type": "World"
     },
     "World Hotel, Evening": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4827,7 +4827,7 @@
      "type": "World"
     },
     "World Hotel, Morning": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -4838,7 +4838,7 @@
      "type": "World"
     },
     "World Hotel, Night": {
-     "catalog": "Maps/Hotel",
+     "catalog": "KKBP Maps/KKS/Maps/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -8279,7 +8279,7 @@
   "Props.blend": {
    "assets": {
     "Collection Accessory Shoulder 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8290,7 +8290,7 @@
      "type": "Collection"
     },
     "Collection Accessory Shoulder 02 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8302,7 +8302,7 @@
      "type": "Collection"
     },
     "Collection Accessory Shoulder 02 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8315,7 +8315,7 @@
      "type": "Collection"
     },
     "Collection Ball 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8326,7 +8326,7 @@
      "type": "Collection"
     },
     "Collection Ball 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8337,7 +8337,7 @@
      "type": "Collection"
     },
     "Collection Bench 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8348,7 +8348,7 @@
      "type": "Collection"
     },
     "Collection Bike 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8359,7 +8359,7 @@
      "type": "Collection"
     },
     "Collection Bisan 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8370,7 +8370,7 @@
      "type": "Collection"
     },
     "Collection Bisan 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8381,7 +8381,7 @@
      "type": "Collection"
     },
     "Collection Bucket 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8392,7 +8392,7 @@
      "type": "Collection"
     },
     "Collection Bush 00 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8403,7 +8403,7 @@
      "type": "Collection"
     },
     "Collection Candle 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8414,7 +8414,7 @@
      "type": "Collection"
     },
     "Collection Chair 00": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -8425,7 +8425,7 @@
      "type": "Collection"
     },
     "Collection Chair 00 (2)": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -8437,7 +8437,7 @@
      "type": "Collection"
     },
     "Collection Chair 00 00": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -8448,7 +8448,7 @@
      "type": "Collection"
     },
     "Collection Chinsuko": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8459,7 +8459,7 @@
      "type": "Collection"
     },
     "Collection Cliff 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8470,7 +8470,7 @@
      "type": "Collection"
     },
     "Collection Cliff 03 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8481,7 +8481,7 @@
      "type": "Collection"
     },
     "Collection Cloth 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8493,7 +8493,7 @@
      "type": "Collection"
     },
     "Collection Cloth 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8505,7 +8505,7 @@
      "type": "Collection"
     },
     "Collection Cloth 02": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8517,7 +8517,7 @@
      "type": "Collection"
     },
     "Collection Cloth 03": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8529,7 +8529,7 @@
      "type": "Collection"
     },
     "Collection Coral 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8540,7 +8540,7 @@
      "type": "Collection"
     },
     "Collection Counter 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8551,7 +8551,7 @@
      "type": "Collection"
     },
     "Collection Esthetic 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8562,7 +8562,7 @@
      "type": "Collection"
     },
     "Collection Farm 00 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8573,7 +8573,7 @@
      "type": "Collection"
     },
     "Collection Farm 01 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8584,7 +8584,7 @@
      "type": "Collection"
     },
     "Collection Farm 02 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8595,7 +8595,7 @@
      "type": "Collection"
     },
     "Collection Gate 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8606,7 +8606,7 @@
      "type": "Collection"
     },
     "Collection Grass 00 02": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8617,7 +8617,7 @@
      "type": "Collection"
     },
     "Collection Grass 00 03": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8628,7 +8628,7 @@
      "type": "Collection"
     },
     "Collection Inside 00 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -8639,7 +8639,7 @@
      "type": "Collection"
     },
     "Collection Light 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8650,7 +8650,7 @@
      "type": "Collection"
     },
     "Collection Light 00 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8661,7 +8661,7 @@
      "type": "Collection"
     },
     "Collection Mat 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8672,7 +8672,7 @@
      "type": "Collection"
     },
     "Collection Outside View 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8684,7 +8684,7 @@
      "type": "Collection"
     },
     "Collection Outside View 00 Evening": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8696,7 +8696,7 @@
      "type": "Collection"
     },
     "Collection Outside View 00 Night": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8708,7 +8708,7 @@
      "type": "Collection"
     },
     "Collection Parasol 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8719,7 +8719,7 @@
      "type": "Collection"
     },
     "Collection Partition 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8732,7 +8732,7 @@
      "type": "Collection"
     },
     "Collection Partition 00 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8743,7 +8743,7 @@
      "type": "Collection"
     },
     "Collection Partition 00 02": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8754,7 +8754,7 @@
      "type": "Collection"
     },
     "Collection Partition 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8765,7 +8765,7 @@
      "type": "Collection"
     },
     "Collection Pen 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8778,7 +8778,7 @@
      "type": "Collection"
     },
     "Collection Pen 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8789,7 +8789,7 @@
      "type": "Collection"
     },
     "Collection Pen 00 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8800,7 +8800,7 @@
      "type": "Collection"
     },
     "Collection Pen 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8811,7 +8811,7 @@
      "type": "Collection"
     },
     "Collection Pen 01 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8822,7 +8822,7 @@
      "type": "Collection"
     },
     "Collection Phone 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8833,7 +8833,7 @@
      "type": "Collection"
     },
     "Collection Planter 00 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8845,7 +8845,7 @@
      "type": "Collection"
     },
     "Collection Plate 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8856,7 +8856,7 @@
      "type": "Collection"
     },
     "Collection Plush Toy 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8869,7 +8869,7 @@
      "type": "Collection"
     },
     "Collection Plush Toy 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8882,7 +8882,7 @@
      "type": "Collection"
     },
     "Collection Plush Toy 02": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8895,7 +8895,7 @@
      "type": "Collection"
     },
     "Collection Price Tag 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8906,7 +8906,7 @@
      "type": "Collection"
     },
     "Collection Rack 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8917,7 +8917,7 @@
      "type": "Collection"
     },
     "Collection Register 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8929,7 +8929,7 @@
      "type": "Collection"
     },
     "Collection Register 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8940,7 +8940,7 @@
      "type": "Collection"
     },
     "Collection Road 03 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8951,7 +8951,7 @@
      "type": "Collection"
     },
     "Collection Rock 04 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8962,7 +8962,7 @@
      "type": "Collection"
     },
     "Collection Rock 06 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8973,7 +8973,7 @@
      "type": "Collection"
     },
     "Collection Rock 07 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8984,7 +8984,7 @@
      "type": "Collection"
     },
     "Collection Roof 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -8995,7 +8995,7 @@
      "type": "Collection"
     },
     "Collection Sanshin 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9007,7 +9007,7 @@
      "type": "Collection"
     },
     "Collection Sanshin 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9019,7 +9019,7 @@
      "type": "Collection"
     },
     "Collection Sanshin Plectrum 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9031,7 +9031,7 @@
      "type": "Collection"
     },
     "Collection Seasoning 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9043,7 +9043,7 @@
      "type": "Collection"
     },
     "Collection Seat 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9054,7 +9054,7 @@
      "type": "Collection"
     },
     "Collection Sheet Music 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9066,7 +9066,7 @@
      "type": "Collection"
     },
     "Collection Shisa 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9079,7 +9079,7 @@
      "type": "Collection"
     },
     "Collection Shisa 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9090,7 +9090,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9101,7 +9101,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00 (2)": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9112,7 +9112,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00 (3)": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9123,7 +9123,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00 (4)": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9134,7 +9134,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00 (5)": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9145,7 +9145,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00 (6)": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9156,7 +9156,7 @@
      "type": "Collection"
     },
     "Collection Shrubs 01 00 (7)": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9167,7 +9167,7 @@
      "type": "Collection"
     },
     "Collection Sign 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9180,7 +9180,7 @@
      "type": "Collection"
     },
     "Collection Sign 00 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9191,7 +9191,7 @@
      "type": "Collection"
     },
     "Collection Signboard 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9202,7 +9202,7 @@
      "type": "Collection"
     },
     "Collection Signboard 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9213,7 +9213,7 @@
      "type": "Collection"
     },
     "Collection Sound Shellfb": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9224,7 +9224,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9235,7 +9235,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9248,7 +9248,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 00 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9261,7 +9261,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 00 Tumi": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9273,7 +9273,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9284,7 +9284,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 01 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9295,7 +9295,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9308,7 +9308,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 01 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9320,7 +9320,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 01 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9333,7 +9333,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 02": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9346,7 +9346,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 02 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9358,7 +9358,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 03": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9371,7 +9371,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 03 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9382,7 +9382,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 04": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9393,7 +9393,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 05": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9404,7 +9404,7 @@
      "type": "Collection"
     },
     "Collection Souvenir 06": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9416,7 +9416,7 @@
      "type": "Collection"
     },
     "Collection Spot 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9427,7 +9427,7 @@
      "type": "Collection"
     },
     "Collection Stand 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9438,7 +9438,7 @@
      "type": "Collection"
     },
     "Collection Starfish 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9449,7 +9449,7 @@
      "type": "Collection"
     },
     "Collection Starfish 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9460,7 +9460,7 @@
      "type": "Collection"
     },
     "Collection Starfish 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9471,7 +9471,7 @@
      "type": "Collection"
     },
     "Collection Street Lamp 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9482,7 +9482,7 @@
      "type": "Collection"
     },
     "Collection Street Lamp 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9493,7 +9493,7 @@
      "type": "Collection"
     },
     "Collection Syako 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9504,7 +9504,7 @@
      "type": "Collection"
     },
     "Collection Table 00": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -9515,7 +9515,7 @@
      "type": "Collection"
     },
     "Collection Table 00 (2)": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -9527,7 +9527,7 @@
      "type": "Collection"
     },
     "Collection Table 01": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -9539,7 +9539,7 @@
      "type": "Collection"
     },
     "Collection Table 02 00": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -9550,7 +9550,7 @@
      "type": "Collection"
     },
     "Collection Table 03 00": {
-     "catalog": "Props/Furniture",
+     "catalog": "KKBP Maps/KKS/Props/Furniture",
      "preview": true,
      "tags": [
       "KKS",
@@ -9561,7 +9561,7 @@
      "type": "Collection"
     },
     "Collection Tableware 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9572,7 +9572,7 @@
      "type": "Collection"
     },
     "Collection Tableware 00 (2)": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9583,7 +9583,7 @@
      "type": "Collection"
     },
     "Collection Tora 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9594,7 +9594,7 @@
      "type": "Collection"
     },
     "Collection Tree 00 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9605,7 +9605,7 @@
      "type": "Collection"
     },
     "Collection Tree 00 01": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9616,7 +9616,7 @@
      "type": "Collection"
     },
     "Collection Tropical 03 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9627,7 +9627,7 @@
      "type": "Collection"
     },
     "Collection Tropical 04 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9638,7 +9638,7 @@
      "type": "Collection"
     },
     "Collection Tropical 05 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9649,7 +9649,7 @@
      "type": "Collection"
     },
     "Collection Tropical 06 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9660,7 +9660,7 @@
      "type": "Collection"
     },
     "Collection Tropical 07 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9671,7 +9671,7 @@
      "type": "Collection"
     },
     "Collection Tropical 08 00": {
-     "catalog": "Props/Plants",
+     "catalog": "KKBP Maps/KKS/Props/Plants",
      "preview": true,
      "tags": [
       "KKS",
@@ -9682,7 +9682,7 @@
      "type": "Collection"
     },
     "Collection Tshirt 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9695,7 +9695,7 @@
      "type": "Collection"
     },
     "Collection Tshirt 01": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9707,7 +9707,7 @@
      "type": "Collection"
     },
     "Collection Tshirt 02": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9718,7 +9718,7 @@
      "type": "Collection"
     },
     "Collection Ukiwa 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9729,7 +9729,7 @@
      "type": "Collection"
     },
     "Collection Ukiwa 01 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9740,7 +9740,7 @@
      "type": "Collection"
     },
     "Collection Ukiwa 02 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -9751,7 +9751,7 @@
      "type": "Collection"
     },
     "Collection Utility Pole 00 00": {
-     "catalog": "Props/Other",
+     "catalog": "KKBP Maps/KKS/Props/Other",
      "preview": true,
      "tags": [
       "KKS",
@@ -13835,7 +13835,7 @@
   "Structures.blend": {
    "assets": {
     "Collection Ceiling 00": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -13847,7 +13847,7 @@
      "type": "Collection"
     },
     "Collection Ceiling 00 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13858,7 +13858,7 @@
      "type": "Collection"
     },
     "Collection Ceiling 01 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13869,7 +13869,7 @@
      "type": "Collection"
     },
     "Collection Ceiling 04 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13880,7 +13880,7 @@
      "type": "Collection"
     },
     "Collection Ceiling 05 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13891,7 +13891,7 @@
      "type": "Collection"
     },
     "Collection Counter 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13902,7 +13902,7 @@
      "type": "Collection"
     },
     "Collection Counter 00 (2)": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -13914,7 +13914,7 @@
      "type": "Collection"
     },
     "Collection Floor 00": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -13926,7 +13926,7 @@
      "type": "Collection"
     },
     "Collection Floor 00 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13937,7 +13937,7 @@
      "type": "Collection"
     },
     "Collection Floor 00 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -13947,7 +13947,7 @@
      "type": "Collection"
     },
     "Collection Floor 01 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -13957,7 +13957,7 @@
      "type": "Collection"
     },
     "Collection Floor 02 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13968,7 +13968,7 @@
      "type": "Collection"
     },
     "Collection Floor 02 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -13978,7 +13978,7 @@
      "type": "Collection"
     },
     "Collection Glass Suimen": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -13989,7 +13989,7 @@
      "type": "Collection"
     },
     "Collection House 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -13999,7 +13999,7 @@
      "type": "Collection"
     },
     "Collection House 00 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14009,7 +14009,7 @@
      "type": "Collection"
     },
     "Collection House 00 00 (3)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14019,7 +14019,7 @@
      "type": "Collection"
     },
     "Collection House 00 B 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14029,7 +14029,7 @@
      "type": "Collection"
     },
     "Collection House 01 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14039,7 +14039,7 @@
      "type": "Collection"
     },
     "Collection House 01 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14049,7 +14049,7 @@
      "type": "Collection"
     },
     "Collection House 02 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14059,7 +14059,7 @@
      "type": "Collection"
     },
     "Collection House 03 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14069,7 +14069,7 @@
      "type": "Collection"
     },
     "Collection Light 00": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14081,7 +14081,7 @@
      "type": "Collection"
     },
     "Collection Light 01": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14093,7 +14093,7 @@
      "type": "Collection"
     },
     "Collection Light 02": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14105,7 +14105,7 @@
      "type": "Collection"
     },
     "Collection Outside 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14115,7 +14115,7 @@
      "type": "Collection"
     },
     "Collection Outside 01 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14125,7 +14125,7 @@
      "type": "Collection"
     },
     "Collection Outside 02 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14135,7 +14135,7 @@
      "type": "Collection"
     },
     "Collection Outside 03 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14145,7 +14145,7 @@
      "type": "Collection"
     },
     "Collection Over 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14155,7 +14155,7 @@
      "type": "Collection"
     },
     "Collection Partition 00": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14167,7 +14167,7 @@
      "type": "Collection"
     },
     "Collection Partition 01": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14179,7 +14179,7 @@
      "type": "Collection"
     },
     "Collection Partition 02": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14191,7 +14191,7 @@
      "type": "Collection"
     },
     "Collection Pillar 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14201,7 +14201,7 @@
      "type": "Collection"
     },
     "Collection Pillar 01 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14211,7 +14211,7 @@
      "type": "Collection"
     },
     "Collection Pillar 02 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14221,7 +14221,7 @@
      "type": "Collection"
     },
     "Collection Pillar 03 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14231,7 +14231,7 @@
      "type": "Collection"
     },
     "Collection Plane": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14241,7 +14241,7 @@
      "type": "Collection"
     },
     "Collection Plane (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14251,7 +14251,7 @@
      "type": "Collection"
     },
     "Collection Pool 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14261,7 +14261,7 @@
      "type": "Collection"
     },
     "Collection Pool 01 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14271,7 +14271,7 @@
      "type": "Collection"
     },
     "Collection Pool 02 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14281,7 +14281,7 @@
      "type": "Collection"
     },
     "Collection Pool 03 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14291,7 +14291,7 @@
      "type": "Collection"
     },
     "Collection Pool 04 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14301,7 +14301,7 @@
      "type": "Collection"
     },
     "Collection Rack 01": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14313,7 +14313,7 @@
      "type": "Collection"
     },
     "Collection Rack 02": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14325,7 +14325,7 @@
      "type": "Collection"
     },
     "Collection Ramspline": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14335,7 +14335,7 @@
      "type": "Collection"
     },
     "Collection Road 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14345,7 +14345,7 @@
      "type": "Collection"
     },
     "Collection Roof 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14355,7 +14355,7 @@
      "type": "Collection"
     },
     "Collection Shop 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14365,7 +14365,7 @@
      "type": "Collection"
     },
     "Collection Stone Wall 00 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14375,7 +14375,7 @@
      "type": "Collection"
     },
     "Collection Stone Wall 01 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14385,7 +14385,7 @@
      "type": "Collection"
     },
     "Collection Stone Wall 02 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14395,7 +14395,7 @@
      "type": "Collection"
     },
     "Collection Stone Wall 03 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14405,7 +14405,7 @@
      "type": "Collection"
     },
     "Collection Umi": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14415,7 +14415,7 @@
      "type": "Collection"
     },
     "Collection Umi (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14425,7 +14425,7 @@
      "type": "Collection"
     },
     "Collection Umi (3)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14435,7 +14435,7 @@
      "type": "Collection"
     },
     "Collection Utility Pole 00 A 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14445,7 +14445,7 @@
      "type": "Collection"
     },
     "Collection Utility Pole 00 A 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14455,7 +14455,7 @@
      "type": "Collection"
     },
     "Collection Wall 00": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14467,7 +14467,7 @@
      "type": "Collection"
     },
     "Collection Wall 00 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14478,7 +14478,7 @@
      "type": "Collection"
     },
     "Collection Wall 00 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14488,7 +14488,7 @@
      "type": "Collection"
     },
     "Collection Wall 00 00 Shadow": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14499,7 +14499,7 @@
      "type": "Collection"
     },
     "Collection Wall 01": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14511,7 +14511,7 @@
      "type": "Collection"
     },
     "Collection Wall 01 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14522,7 +14522,7 @@
      "type": "Collection"
     },
     "Collection Wall 01 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14532,7 +14532,7 @@
      "type": "Collection"
     },
     "Collection Wall 02": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14544,7 +14544,7 @@
      "type": "Collection"
     },
     "Collection Wall 02 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14555,7 +14555,7 @@
      "type": "Collection"
     },
     "Collection Wall 02 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14565,7 +14565,7 @@
      "type": "Collection"
     },
     "Collection Wall 03": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14577,7 +14577,7 @@
      "type": "Collection"
     },
     "Collection Wall 03 00": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14587,7 +14587,7 @@
      "type": "Collection"
     },
     "Collection Wall 04": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14599,7 +14599,7 @@
      "type": "Collection"
     },
     "Collection Wall 04 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14610,7 +14610,7 @@
      "type": "Collection"
     },
     "Collection Wall 04 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14620,7 +14620,7 @@
      "type": "Collection"
     },
     "Collection Wall 05": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14632,7 +14632,7 @@
      "type": "Collection"
     },
     "Collection Wall 05 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14643,7 +14643,7 @@
      "type": "Collection"
     },
     "Collection Wall 05 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14653,7 +14653,7 @@
      "type": "Collection"
     },
     "Collection Wall 06 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14664,7 +14664,7 @@
      "type": "Collection"
     },
     "Collection Wall 06 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14674,7 +14674,7 @@
      "type": "Collection"
     },
     "Collection Wall 07": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14686,7 +14686,7 @@
      "type": "Collection"
     },
     "Collection Wall 07 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14697,7 +14697,7 @@
      "type": "Collection"
     },
     "Collection Wall 07 00 (2)": {
-     "catalog": "Structures/Hotel",
+     "catalog": "KKBP Maps/KKS/Structures/Hotel",
      "preview": true,
      "tags": [
       "KKS",
@@ -14707,7 +14707,7 @@
      "type": "Collection"
     },
     "Collection Wall 08": {
-     "catalog": "Structures/Guesthouse",
+     "catalog": "KKBP Maps/KKS/Structures/Guesthouse",
      "preview": true,
      "tags": [
       "KKS",
@@ -14719,7 +14719,7 @@
      "type": "Collection"
     },
     "Collection Wall 09 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14730,7 +14730,7 @@
      "type": "Collection"
     },
     "Collection Wall 10 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14741,7 +14741,7 @@
      "type": "Collection"
     },
     "Collection Wall 11 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14752,7 +14752,7 @@
      "type": "Collection"
     },
     "Collection Wall 12 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14763,7 +14763,7 @@
      "type": "Collection"
     },
     "Collection Wall 13 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14774,7 +14774,7 @@
      "type": "Collection"
     },
     "Collection Wall 14 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",
@@ -14785,7 +14785,7 @@
      "type": "Collection"
     },
     "Collection Wall 15 00": {
-     "catalog": "Structures/Aquarium",
+     "catalog": "KKBP Maps/KKS/Structures/Aquarium",
      "preview": true,
      "tags": [
       "KKS",

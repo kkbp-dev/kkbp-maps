@@ -60,8 +60,9 @@ def _unlit(level=REBUILT, reason="", tint=None, tint_scale=1.0):
 
 def _filter(reason):
     """A surface that multiplies what lies behind it by its _MainTex (Xffect's heat distortion, KK's
-    water): no light of its own, no shadow (ADR 0043)."""
-    return Tier("filter", APPROXIMATED, reason, double_sided=True, casts_shadows=False)
+    water): no light of its own, no shadow (ADR 0043). It always blends, whatever keywords the material
+    kept (pool's has a stale _ALPHATEST_ON)."""
+    return Tier("filter", APPROXIMATED, reason, double_sided=True, blend="alpha", casts_shadows=False)
 
 
 def _skip(reason):

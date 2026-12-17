@@ -108,6 +108,7 @@ def test_heat_distortion_is_drawn_as_a_filter_that_casts_no_shadow(tmp_path):
     t = shaders.tier("Xffect/heat_distortion")
     assert (t.model, t.level) == ("filter", shaders.APPROXIMATED)
     assert not shaders.casts_shadows("on", [t])
+    assert shaders.blend_mode({"shader": "Xffect/heat_distortion", "keywords": ["_ALPHATEST_ON"], "blend_mode": "cutout"}) == "alpha"
     tiers = build_report(p)["maps"][0]["shader_tiers"]
     assert tiers == [{"shader": "Xffect/heat_distortion", "level": "approximated",
                       "reason": "its animated shimmer isn't drawn", "materials": 1, "draws": 8}]

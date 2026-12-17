@@ -446,6 +446,7 @@ WATER_DEPTH = 5.0
 WATER_DEPTH_INPUT = "Water Depth"   # water.DEPTH_INPUT: metres of water straight down from the surface
 WATER_BAKED_INPUT = "Water Depth Baked"   # water.BAKED_INPUT: 1 where the depth was measured, else the flat rule
 WATER_DEEP = 1000.0                 # water.DEEP
+OVER_GRADE_OUTPUT = "Over the Grade"   # the light group's ungraded colour above 1 (variant_light)
 WATER_TINT_OUTPUT = "Water Transmission Tint"   # what the refracted scene is multiplied by (water._refract)
 WATER_REFRACT_OUTPUT = "Water Refraction Normal"  # the normal it is refracted through
 # The games bend what shows through by a screen-space offset, far more than a surface this smooth refracts;
@@ -671,10 +672,11 @@ LIGHT_INPUTS = [("Direct", "NodeSocketColor", (0.0, 0.0, 0.0, 1.0)), ("Albedo", 
 def variant_light(bundle, variant: dict, name: str, images: Images, grade) -> bpy.types.ShaderNodeTree:
     """`.KKM Light <Map Variant>`: Unity Standard's indirect light added to the direct light, then the
     linear fog, the camera's height fog on opaque surfaces, and the Grade (ADR 0020, 0021, 0028). Takes the
-    Map Variant as its Camera Profile shows it (LibraryPlan.as_shown). Outputs the graded colour and the
-    ungraded one."""
+    Map Variant as its Camera Profile shows it (LibraryPlan.as_shown). Outputs the graded colour, the
+    ungraded one, and what the ungraded one has above 1, which the Grade's LUT can't hold (ADR 0042)."""
     tree = new_group(f".KKM Light {name}", inputs=LIGHT_INPUTS,
-                     outputs=[("Color", "NodeSocketColor"), ("Ungraded", "NodeSocketColor")])
+                     outputs=[("Color", "NodeSocketColor"), ("Ungraded", "NodeSocketColor"),
+                              (OVER_GRADE_OUTPUT, "NodeSocketColor")])
     g, i, o = io(tree)
     n = (i, "Normal")
     geo = g.node("ShaderNodeNewGeometry")
@@ -714,6 +716,8 @@ def variant_light(bundle, variant: dict, name: str, images: Images, grade) -> bp
     lit = _height_fog(g, variant, lit, (i, "Opaque"))
     g.link(lit, (o, "Ungraded"))
     g.link(g.group(grade, Color=lit) if grade is not None else lit, (o, "Color"))
+    over = g.vmath("MAXIMUM", g.vmath("SUBTRACT", lit, (1.0, 1.0, 1.0)), (0.0, 0.0, 0.0)) if grade is not None else None
+    g.set(o, OVER_GRADE_OUTPUT, over if over is not None else (0.0, 0.0, 0.0, 1.0))
     return tree
 
 
@@ -928,7 +932,12 @@ def variant_material(bundle, material_id: str, variant_name: str, base, light, t
                   Smoothness=(b, "Smoothness"), Occlusion=(b, "Occlusion"), Normal=(b, "Normal"),
                   Reflections=(b, "Reflections"), Additive=additive,
                   Opaque=1.0 if m["render_queue"] <= OPAQUE_QUEUE else 0.0)
-    _outputs(g, m, (lit, "Color"), (b, "BSDF"), (b, "Alpha"))
+    color = (lit, "Color")
+    if tier.model == "water" and tier.depth_model:
+        # the game blends the water over what shows through it before its Grade, so light above 1 still
+        # brightens the mix; graded alone, it would be held at 1 first (ADR 0042)
+        color = g.vmath("ADD", color, (lit, OVER_GRADE_OUTPUT))
+    _outputs(g, m, color, (b, "BSDF"), (b, "Alpha"))
     _finish(mat, m, tier)
     mat["kkbp_maps_variant"] = variant_name
     return mat

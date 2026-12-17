@@ -188,7 +188,7 @@
    },
    "groups": {
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
-    ".KKM Light Park": "8b27e063b0a17f61"
+    ".KKM Light Park": "0bf73ddcdc89be6a"
    },
    "images": [
     {
@@ -2454,9 +2454,9 @@
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
     ".KKM Grade Lut_TimeSunset1": "638371d6b5b448ac",
-    ".KKM Light School 1F, Day": "1005c8dd63c770f6",
-    ".KKM Light School 1F, Evening": "4e3ce73289d5d43a",
-    ".KKM Light School 1F, Night": "560456e31ca764f5"
+    ".KKM Light School 1F, Day": "38bf03a680f820b4",
+    ".KKM Light School 1F, Evening": "99554489837a7d4b",
+    ".KKM Light School 1F, Night": "bb669a0332943802"
    },
    "images": [
     {
@@ -5949,9 +5949,9 @@
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
     ".KKM Grade Lut_TimeSunset1": "638371d6b5b448ac",
-    ".KKM Light Sports Ground, Day": "2bad20517dba7d51",
-    ".KKM Light Sports Ground, Evening": "14c5d2cb799864d4",
-    ".KKM Light Sports Ground, Night": "94e2fa4bf4ce3849"
+    ".KKM Light Sports Ground, Day": "0991c29897f79c6c",
+    ".KKM Light Sports Ground, Evening": "77f1b978cd1d2b95",
+    ".KKM Light Sports Ground, Night": "562a4332ea39e223"
    },
    "images": [
     {

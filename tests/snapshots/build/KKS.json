@@ -594,7 +594,7 @@
    },
    "groups": {
     ".KKM Grade Lut_Amount + Lut_TimeNight1 0.3": "87d2f8f2487370c7",
-    ".KKM Light Aquarium Reception": "60c355c79ed440b2"
+    ".KKM Light Aquarium Reception": "f870ea04fbbdfb52"
    },
    "images": [
     {
@@ -2165,10 +2165,10 @@
    },
    "groups": {
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
-    ".KKM Light Guesthouse Dining Room (Studio), Day": "f318c872319fe292",
-    ".KKM Light Guesthouse Dining Room (Studio), Evening": "1e8d43c4530af3ae",
-    ".KKM Light Guesthouse Dining Room (Studio), Morning": "f318c872319fe292",
-    ".KKM Light Guesthouse Dining Room (Studio), Night": "65b09adf47a957c8",
+    ".KKM Light Guesthouse Dining Room (Studio), Day": "9ee50af9803ded3c",
+    ".KKM Light Guesthouse Dining Room (Studio), Evening": "097e3354eb15e90a",
+    ".KKM Light Guesthouse Dining Room (Studio), Morning": "9ee50af9803ded3c",
+    ".KKM Light Guesthouse Dining Room (Studio), Night": "d327962a1d8697d5",
     ".KKM Sky Guesthouse Dining Room (Studio), Day": "76321269681afb3e",
     ".KKM Sky Guesthouse Dining Room (Studio), Evening": "d07ef34d060eed81",
     ".KKM Sky Guesthouse Dining Room (Studio), Morning": "76321269681afb3e",
@@ -3708,10 +3708,10 @@
    },
    "groups": {
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
-    ".KKM Light Guesthouse Dining Room, Day": "2ceaf5717dc194db",
-    ".KKM Light Guesthouse Dining Room, Evening": "96cd93514692f360",
-    ".KKM Light Guesthouse Dining Room, Morning": "2ceaf5717dc194db",
-    ".KKM Light Guesthouse Dining Room, Night": "131e3ae3648c44ac",
+    ".KKM Light Guesthouse Dining Room, Day": "a8b34bcffaf07b6a",
+    ".KKM Light Guesthouse Dining Room, Evening": "f111362121954396",
+    ".KKM Light Guesthouse Dining Room, Morning": "a8b34bcffaf07b6a",
+    ".KKM Light Guesthouse Dining Room, Night": "f03146e193ac22a2",
     ".KKM Sky Guesthouse Dining Room, Day": "76321269681afb3e",
     ".KKM Sky Guesthouse Dining Room, Evening": "d07ef34d060eed81",
     ".KKM Sky Guesthouse Dining Room, Morning": "76321269681afb3e",
@@ -6479,10 +6479,10 @@
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
     ".KKM Grade Lut_TimeNight1 + Lut_Amount 0.5": "37c9e19b9f2ef413",
     ".KKM Grade Lut_TimeSunset1": "638371d6b5b448ac",
-    ".KKM Light Hotel, Day": "d251330d904a19cb",
-    ".KKM Light Hotel, Evening": "c5725289951b29f1",
-    ".KKM Light Hotel, Morning": "a915e703b233f64c",
-    ".KKM Light Hotel, Night": "2d4fc5ee8fac94a3",
+    ".KKM Light Hotel, Day": "586f98e9ce3a4071",
+    ".KKM Light Hotel, Evening": "741c1152f39a9aa2",
+    ".KKM Light Hotel, Morning": "d47b7adcdd421e05",
+    ".KKM Light Hotel, Night": "4161c856cdd6ade9",
     ".KKM Sky Hotel, Day": "7ceb3f0bed0de3eb",
     ".KKM Sky Hotel, Evening": "3176d7c8e2bfe7b0",
     ".KKM Sky Hotel, Morning": "7ceb3f0bed0de3eb",

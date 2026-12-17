@@ -91,3 +91,4 @@ Numbered so code and reviews can point at them. Each says what holds now.
 - [0039 A light the game measurably doesn't use is left out by name](../adr/0039-a-light-the-game-measurably-doesnt-use-is-left-out-by-name.md)
 - [0040 The sea is as deep as the line of sight finds it](../adr/0040-the-sea-is-as-deep-as-the-line-of-sight-finds-it.md)
 - [0041 Water casts no shadow, whatever its renderer says](../adr/0041-water-casts-no-shadow-whatever-its-renderer-says.md)
+- [0042 Water's light above 1 passes through its Grade](../adr/0042-water-light-above-1-passes-through-its-grade.md)

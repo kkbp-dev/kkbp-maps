@@ -233,84 +233,84 @@
     "worst_tile": 1.0765
    },
    "map/scene/hoteloutside/day/eye-0": {
-    "mean_de": 6.051,
-    "p95_de": 19.985,
+    "mean_de": 5.977,
+    "p95_de": 20.954,
     "worst_tile": 0.5733
    },
    "map/scene/hoteloutside/day/eye-180": {
-    "mean_de": 10.479,
-    "p95_de": 25.71,
+    "mean_de": 10.526,
+    "p95_de": 25.756,
     "worst_tile": 1.2788
    },
    "map/scene/hoteloutside/day/eye-270": {
-    "mean_de": 8.593,
-    "p95_de": 27.736,
-    "worst_tile": 0.8919
+    "mean_de": 8.659,
+    "p95_de": 27.856,
+    "worst_tile": 0.8776
    },
    "map/scene/hoteloutside/day/eye-90": {
-    "mean_de": 4.094,
-    "p95_de": 10.515,
+    "mean_de": 4.1,
+    "p95_de": 10.549,
     "worst_tile": 0.4087
    },
    "map/scene/hoteloutside/day/overview": {
-    "mean_de": 8.642,
-    "p95_de": 24.074,
+    "mean_de": 8.663,
+    "p95_de": 24.276,
     "worst_tile": 0.5705
    },
    "map/scene/hoteloutside/evening/eye-0": {
-    "mean_de": 8.313,
-    "p95_de": 25.582,
+    "mean_de": 8.298,
+    "p95_de": 25.584,
     "worst_tile": 0.8762
    },
    "map/scene/hoteloutside/evening/eye-180": {
-    "mean_de": 11.628,
-    "p95_de": 26.672,
-    "worst_tile": 0.6128
+    "mean_de": 11.775,
+    "p95_de": 27.363,
+    "worst_tile": 0.6051
    },
    "map/scene/hoteloutside/evening/eye-270": {
-    "mean_de": 7.468,
-    "p95_de": 25.298,
-    "worst_tile": 0.8975
+    "mean_de": 7.5,
+    "p95_de": 25.394,
+    "worst_tile": 0.8929
    },
    "map/scene/hoteloutside/evening/eye-90": {
-    "mean_de": 5.719,
-    "p95_de": 10.299,
-    "worst_tile": 0.2943
+    "mean_de": 5.702,
+    "p95_de": 10.238,
+    "worst_tile": 0.2937
    },
    "map/scene/hoteloutside/evening/overview": {
-    "mean_de": 8.704,
-    "p95_de": 22.095,
+    "mean_de": 8.713,
+    "p95_de": 22.143,
     "worst_tile": 1.1896
    },
    "map/scene/hoteloutside/morning/eye-0": {
-    "mean_de": 4.52,
-    "p95_de": 19.074,
-    "worst_tile": 0.2413
+    "mean_de": 4.437,
+    "p95_de": 19.996,
+    "worst_tile": 0.2443
    },
    "map/scene/hoteloutside/morning/eye-180": {
-    "mean_de": 11.566,
-    "p95_de": 30.564,
+    "mean_de": 11.673,
+    "p95_de": 30.771,
     "worst_tile": 0.8175
    },
    "map/scene/hoteloutside/morning/eye-270": {
-    "mean_de": 10.917,
-    "p95_de": 29.277,
+    "mean_de": 10.967,
+    "p95_de": 29.412,
     "worst_tile": 0.5844
    },
    "map/scene/hoteloutside/morning/eye-90": {
-    "mean_de": 6.386,
-    "p95_de": 21.399,
+    "mean_de": 6.387,
+    "p95_de": 21.4,
     "worst_tile": 0.622
    },
    "map/scene/hoteloutside/morning/overview": {
-    "mean_de": 8.364,
-    "p95_de": 24.283,
+    "mean_de": 8.366,
+    "p95_de": 24.327,
     "worst_tile": 0.6754
    },
    "map/scene/hoteloutside/night/eye-0": {
-    "mean_de": 4.179,
-    "p95_de": 12.892,
-    "worst_tile": 0.3485
+    "mean_de": 4.199,
+    "p95_de": 13.141,
+    "worst_tile": 0.3497
    },
    "map/scene/hoteloutside/night/eye-180": {
     "mean_de": 9.293,
@@ -328,8 +328,8 @@
     "worst_tile": 0.5499
    },
    "map/scene/hoteloutside/night/overview": {
-    "mean_de": 7.815,
-    "p95_de": 19.495,
+    "mean_de": 7.835,
+    "p95_de": 19.494,
     "worst_tile": 0.5502
    },
    "map/scene/minsyukulobby/day/eye-0": {
@@ -895,84 +895,84 @@
     "worst_tile": 1.072
    },
    "map/scene/hoteloutside/day/eye-0": {
-    "mean_de": 6.055,
-    "p95_de": 20.011,
+    "mean_de": 5.985,
+    "p95_de": 20.965,
     "worst_tile": 0.5735
    },
    "map/scene/hoteloutside/day/eye-180": {
-    "mean_de": 10.499,
-    "p95_de": 25.704,
+    "mean_de": 10.546,
+    "p95_de": 25.754,
     "worst_tile": 1.28
    },
    "map/scene/hoteloutside/day/eye-270": {
-    "mean_de": 8.615,
-    "p95_de": 27.902,
-    "worst_tile": 0.8882
+    "mean_de": 8.683,
+    "p95_de": 28.021,
+    "worst_tile": 0.8738
    },
    "map/scene/hoteloutside/day/eye-90": {
-    "mean_de": 4.119,
-    "p95_de": 10.785,
+    "mean_de": 4.125,
+    "p95_de": 10.821,
     "worst_tile": 0.4089
    },
    "map/scene/hoteloutside/day/overview": {
-    "mean_de": 8.658,
-    "p95_de": 24.102,
+    "mean_de": 8.683,
+    "p95_de": 24.311,
     "worst_tile": 0.5691
    },
    "map/scene/hoteloutside/evening/eye-0": {
-    "mean_de": 8.306,
-    "p95_de": 25.569,
+    "mean_de": 8.29,
+    "p95_de": 25.572,
     "worst_tile": 0.8772
    },
    "map/scene/hoteloutside/evening/eye-180": {
-    "mean_de": 11.664,
-    "p95_de": 26.71,
-    "worst_tile": 0.6498
+    "mean_de": 11.812,
+    "p95_de": 27.398,
+    "worst_tile": 0.6416
    },
    "map/scene/hoteloutside/evening/eye-270": {
-    "mean_de": 7.487,
-    "p95_de": 25.426,
-    "worst_tile": 0.8802
+    "mean_de": 7.518,
+    "p95_de": 25.524,
+    "worst_tile": 0.8762
    },
    "map/scene/hoteloutside/evening/eye-90": {
-    "mean_de": 5.735,
-    "p95_de": 10.363,
-    "worst_tile": 0.2941
+    "mean_de": 5.719,
+    "p95_de": 10.308,
+    "worst_tile": 0.2935
    },
    "map/scene/hoteloutside/evening/overview": {
-    "mean_de": 8.723,
-    "p95_de": 22.117,
+    "mean_de": 8.731,
+    "p95_de": 22.164,
     "worst_tile": 1.2032
    },
    "map/scene/hoteloutside/morning/eye-0": {
-    "mean_de": 4.523,
-    "p95_de": 19.083,
-    "worst_tile": 0.2466
+    "mean_de": 4.444,
+    "p95_de": 19.999,
+    "worst_tile": 0.2471
    },
    "map/scene/hoteloutside/morning/eye-180": {
-    "mean_de": 11.588,
-    "p95_de": 30.584,
+    "mean_de": 11.696,
+    "p95_de": 30.798,
     "worst_tile": 0.8185
    },
    "map/scene/hoteloutside/morning/eye-270": {
-    "mean_de": 10.932,
-    "p95_de": 29.371,
+    "mean_de": 10.983,
+    "p95_de": 29.515,
     "worst_tile": 0.5841
    },
    "map/scene/hoteloutside/morning/eye-90": {
-    "mean_de": 6.398,
-    "p95_de": 21.391,
+    "mean_de": 6.399,
+    "p95_de": 21.392,
     "worst_tile": 0.6218
    },
    "map/scene/hoteloutside/morning/overview": {
-    "mean_de": 8.377,
-    "p95_de": 24.283,
+    "mean_de": 8.382,
+    "p95_de": 24.332,
     "worst_tile": 0.6754
    },
    "map/scene/hoteloutside/night/eye-0": {
-    "mean_de": 4.179,
-    "p95_de": 12.915,
-    "worst_tile": 0.3398
+    "mean_de": 4.198,
+    "p95_de": 13.158,
+    "worst_tile": 0.3413
    },
    "map/scene/hoteloutside/night/eye-180": {
     "mean_de": 9.304,
@@ -980,7 +980,7 @@
     "worst_tile": 0.6479
    },
    "map/scene/hoteloutside/night/eye-270": {
-    "mean_de": 7.65,
+    "mean_de": 7.649,
     "p95_de": 27.069,
     "worst_tile": 0.5346
    },
@@ -990,8 +990,8 @@
     "worst_tile": 0.5497
    },
    "map/scene/hoteloutside/night/overview": {
-    "mean_de": 7.804,
-    "p95_de": 19.445,
+    "mean_de": 7.824,
+    "p95_de": 19.444,
     "worst_tile": 0.55
    },
    "map/scene/minsyukulobby/day/eye-0": {

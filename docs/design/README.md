@@ -93,3 +93,4 @@ Numbered so code and reviews can point at them. Each says what holds now.
 - [0041 Water casts no shadow, whatever its renderer says](../adr/0041-water-casts-no-shadow-whatever-its-renderer-says.md)
 - [0042 Water's light above 1 passes through its Grade](../adr/0042-water-light-above-1-passes-through-its-grade.md)
 - [0043 KK's heat-distortion water is drawn as a colour filter](../adr/0043-kk-heat-distortion-water-is-drawn-as-a-colour-filter.md)
+- [0044 A built-in Plane drawn with a material is carried](../adr/0044-a-built-in-plane-drawn-with-a-material-is-carried.md)

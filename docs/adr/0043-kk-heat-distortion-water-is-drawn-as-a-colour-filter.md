@@ -17,4 +17,4 @@ So a `filter` Shader Tier draws such a material as a Transparent BSDF of that co
 - The filter multiplies a frame its materials have already graded, while the game grades after the multiply. For a light tint the difference is small.
 - A heat-haze use of the shader with a white `_MainTex` draws nothing, as the game's does in a still frame.
 - park gains its fountain water and a `Fountain Water 00` Structure; the Build Report lists the tier as approximated. park eye-90, which shows the fountain, improves after the Grade (4.19 to 4.14 through the Studio camera, 3.23 to 3.21 through the story camera); no other KK view moves.
-- pool's water (`p_koi_map37_water00`) is still missing: its mesh is Unity's built-in Plane, which the Extractor keeps as a Helper (ADR 0031).
+- pool's water (`p_koi_map37_water00`) is drawn on Unity's built-in Plane, which the Extractor kept as a Helper (ADR 0031); ADR 0044 carries it.

@@ -4844,6 +4844,11 @@
      "aadb47fb978ac476"
     ],
     [
+     "7ae73973879e4cf11ed461e42badb7e1",
+     "rebuilt",
+     "b99395b9d3b15e34"
+    ],
+    [
      "7b691a5e0be72db49571f83f6a797a19",
      "rebuilt",
      "e3f6f0e994e158fc"
@@ -5223,6 +5228,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -5262,11 +5268,11 @@
      "objects": {
       "EMPTY": 277,
       "LIGHT": 5,
-      "MESH": 520
+      "MESH": 525
      },
-     "placements": 402,
+     "placements": 407,
      "slots": {
-      "material": 910
+      "material": 915
      }
     },
     "Hotel, Day Layers 00000010": {
@@ -5402,6 +5408,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -5438,11 +5445,11 @@
      ],
      "no_shadow": 1,
      "objects": {
-      "MESH": 519
+      "MESH": 524
      },
-     "placements": 400,
+     "placements": 405,
      "slots": {
-      "material": 909
+      "material": 914
      }
     },
     "Hotel, Evening": {
@@ -5563,6 +5570,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -5602,11 +5610,11 @@
      "objects": {
       "EMPTY": 277,
       "LIGHT": 5,
-      "MESH": 520
+      "MESH": 525
      },
-     "placements": 402,
+     "placements": 407,
      "slots": {
-      "material": 910
+      "material": 915
      }
     },
     "Hotel, Evening Layers 00000010": {
@@ -5742,6 +5750,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -5778,11 +5787,11 @@
      ],
      "no_shadow": 1,
      "objects": {
-      "MESH": 519
+      "MESH": 524
      },
-     "placements": 400,
+     "placements": 405,
      "slots": {
-      "material": 909
+      "material": 914
      }
     },
     "Hotel, Morning": {
@@ -5903,6 +5912,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -5942,11 +5952,11 @@
      "objects": {
       "EMPTY": 277,
       "LIGHT": 5,
-      "MESH": 520
+      "MESH": 525
      },
-     "placements": 402,
+     "placements": 407,
      "slots": {
-      "material": 910
+      "material": 915
      }
     },
     "Hotel, Morning Layers 00000010": {
@@ -6082,6 +6092,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -6118,11 +6129,11 @@
      ],
      "no_shadow": 1,
      "objects": {
-      "MESH": 519
+      "MESH": 524
      },
-     "placements": 400,
+     "placements": 405,
      "slots": {
-      "material": 909
+      "material": 914
      }
     },
     "Hotel, Night": {
@@ -6244,6 +6255,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -6283,11 +6295,11 @@
      "objects": {
       "EMPTY": 282,
       "LIGHT": 2,
-      "MESH": 525
+      "MESH": 530
      },
-     "placements": 407,
+     "placements": 412,
      "slots": {
-      "material": 915
+      "material": 920
      }
     },
     "Hotel, Night Layers 00000010": {
@@ -6424,6 +6436,7 @@
       "c23c92f58352684d5f7ae4f2b9883340",
       "c2d676f82d3b47c9cf1275c22d69214f",
       "c2e669b918e7b14fde202ce12a189958",
+      "c49e26718f39990d92df2acd6a2cb762",
       "c99cb31c828eedb24e552ddff2d79207",
       "c9c890fc37dcdfadbba5c825c7785165",
       "caf2d40b7432d54adca956be77fc4b62",
@@ -6460,20 +6473,20 @@
      ],
      "no_shadow": 1,
      "objects": {
-      "MESH": 524
+      "MESH": 529
      },
-     "placements": 400,
+     "placements": 405,
      "slots": {
-      "material": 914
+      "material": 919
      }
     }
    },
    "counts": {
-    "images": 153,
-    "materials": 379,
-    "meshes": 149,
-    "node_groups": 111,
-    "objects": 3215
+    "images": 154,
+    "materials": 383,
+    "meshes": 150,
+    "node_groups": 112,
+    "objects": 3235
    },
    "groups": {
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
@@ -6981,12 +6994,12 @@
     },
     {
      "colorspace": "Non-Color",
-     "name": "Water depth 667ba83fbe0c659a",
+     "name": "Water depth 88a7081bd3bafb2c",
      "relative": true
     },
     {
      "colorspace": "Non-Color",
-     "name": "Water depth c92c500f90e92caa",
+     "name": "Water depth f7909f18d2b42b08",
      "relative": true
     },
     {
@@ -7231,6 +7244,11 @@
     },
     {
      "colorspace": "sRGB",
+     "name": "f7d9756e2a0f2fbb3016cf0042abcef5",
+     "relative": true
+    },
+    {
+     "colorspace": "sRGB",
      "name": "f940228c1a82934156e6980ba549187b",
      "relative": true
     },
@@ -7465,6 +7483,10 @@
     ],
     [
      "7a980eef0cd513ae36a2d91c7e93c975",
+     4
+    ],
+    [
+     "7ae73973879e4cf11ed461e42badb7e1",
      4
     ],
     [
@@ -7792,6 +7814,7 @@
     "c23c92f58352684d5f7ae4f2b9883340",
     "c2d676f82d3b47c9cf1275c22d69214f",
     "c2e669b918e7b14fde202ce12a189958",
+    "c49e26718f39990d92df2acd6a2cb762",
     "c99cb31c828eedb24e552ddff2d79207",
     "c9c890fc37dcdfadbba5c825c7785165",
     "caf2d40b7432d54adca956be77fc4b62",
@@ -13658,6 +13681,26 @@
      ],
      "type": "Collection"
     },
+    "Collection Plane": {
+     "catalog": "Structures/Hotel",
+     "preview": true,
+     "tags": [
+      "KKS",
+      "Hotel",
+      "Outdoor"
+     ],
+     "type": "Collection"
+    },
+    "Collection Plane (2)": {
+     "catalog": "Structures/Hotel",
+     "preview": true,
+     "tags": [
+      "KKS",
+      "Hotel",
+      "Outdoor"
+     ],
+     "type": "Collection"
+    },
     "Collection Pool 00 00": {
      "catalog": "Structures/Hotel",
      "preview": true,
@@ -14399,6 +14442,11 @@
      "74f016f7137d9fdab7d7b36823b1b56f",
      "rebuilt",
      "b34f9440bc96f25e"
+    ],
+    [
+     "7ae73973879e4cf11ed461e42badb7e1",
+     "rebuilt",
+     "b99395b9d3b15e34"
     ],
     [
      "7b5e6f756740ee3d338381e57316179b",
@@ -15324,6 +15372,36 @@
       "material": 2
      }
     },
+    "Plane": {
+     "in_probe": 0,
+     "lightmapped": 0,
+     "meshes": [
+      "c49e26718f39990d92df2acd6a2cb762"
+     ],
+     "no_shadow": 0,
+     "objects": {
+      "MESH": 1
+     },
+     "placements": 1,
+     "slots": {
+      "material": 1
+     }
+    },
+    "Plane (2)": {
+     "in_probe": 0,
+     "lightmapped": 0,
+     "meshes": [
+      "c49e26718f39990d92df2acd6a2cb762"
+     ],
+     "no_shadow": 0,
+     "objects": {
+      "MESH": 1
+     },
+     "placements": 1,
+     "slots": {
+      "material": 1
+     }
+    },
     "Pool 00 00": {
      "in_probe": 0,
      "lightmapped": 0,
@@ -16144,11 +16222,11 @@
     }
    },
    "counts": {
-    "images": 148,
-    "materials": 105,
-    "meshes": 158,
-    "node_groups": 106,
-    "objects": 246
+    "images": 149,
+    "materials": 106,
+    "meshes": 159,
+    "node_groups": 107,
+    "objects": 248
    },
    "groups": {
     ".KKM Grade Lut_Amount + Lut_TimeNight1 0.3": "87d2f8f2487370c7"
@@ -16861,6 +16939,11 @@
     },
     {
      "colorspace": "sRGB",
+     "name": "f7d9756e2a0f2fbb3016cf0042abcef5",
+     "relative": true
+    },
+    {
+     "colorspace": "sRGB",
      "name": "f83e7bbf41d2ef66fa75467fab1d4a34",
      "relative": true
     },
@@ -17051,6 +17134,10 @@
     ],
     [
      "74f016f7137d9fdab7d7b36823b1b56f",
+     1
+    ],
+    [
+     "7ae73973879e4cf11ed461e42badb7e1",
      1
     ],
     [
@@ -17445,6 +17532,7 @@
     "c192a7495c5da59ada8f9761a280edff",
     "c23c92f58352684d5f7ae4f2b9883340",
     "c2d676f82d3b47c9cf1275c22d69214f",
+    "c49e26718f39990d92df2acd6a2cb762",
     "c62c5293a3fc4b603ff381ce52601a01",
     "cc57ca17fa4bc6a55b46206c553d6410",
     "cfd70aff309d0b08c6fa45c013c30058",
@@ -17504,8 +17592,8 @@
     "previews": 130
    },
    "Structures.blend": {
-    "assets": 88,
-    "previews": 88
+    "assets": 90,
+    "previews": 90
    }
   },
   "game": "KKS",
@@ -17598,7 +17686,7 @@
     "name": "Hotel",
     "named": true,
     "new_props": 60,
-    "new_structures": 46,
+    "new_structures": 48,
     "overrides": [
      "toon_bush00_00_LOD0",
      "toon_farm00_00_LOD0",
@@ -17616,7 +17704,7 @@
      "toon_tropical07_00_LOD0",
      "toon_tropical08_00_LOD0"
     ],
-    "placements": 415,
+    "placements": 420,
     "renderer_notes": [],
     "shader_tiers": [
      {
@@ -17732,11 +17820,15 @@
   "not_built": [],
   "props": 130,
   "report_version": 1,
-  "structures": 88,
+  "structures": 90,
   "unknown_words": {
    "bisan": [
     "Bisan 00 00",
     "Bisan 01 00"
+   ],
+   "plane": [
+    "Plane",
+    "Plane (2)"
    ],
    "ramspline": [
     "Ramspline"

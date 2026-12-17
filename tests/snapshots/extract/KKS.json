@@ -73,21 +73,21 @@
     "placements": 137
    },
    "unprefixed": {
-    "candidates": 19,
-    "placements": 227
+    "candidates": 21,
+    "placements": 232
    }
   },
   "contents": {
-   "candidates": 107,
+   "candidates": 109,
    "lightmap_sets": 0,
-   "materials": 100,
-   "meshes": 149,
-   "nodes": 820,
-   "placements": 415,
-   "textures": 164,
+   "materials": 101,
+   "meshes": 150,
+   "nodes": 825,
+   "placements": 420,
+   "textures": 165,
    "variants": 4
   },
-  "geometry_hash": "c9502ff0afbd7d11797aeef800823fd6",
+  "geometry_hash": "33a48966578f8f182f88fda0a0eda56e",
   "lightmaps": [],
   "outdoor": true,
   "skipped": {

@@ -59,6 +59,10 @@ class Game:
     # The player's own resource files under <data_folder>/Resources, which hold Unity's built-in
     # meshes and shaders; a Map may point into them (ADR 0031).
     builtin_resources: tuple[str, ...] = ("unity default resources", "unity_builtin_extra")
+    # Unity's built-in meshes, by name, that a renderer drawn with a material is carried on like any mesh;
+    # any other built-in mesh is a Helper unless a Sky Dome uses it. KK draws water, mirrors, light beams
+    # and a mosaic on the Plane (ADR 0044).
+    drawn_builtin_meshes: frozenset[str] = frozenset({"Plane"})
     # Lightmap RGBM decode: value = scale · a^exponent · srgb_to_linear(rgb) (kk-spike, section 3).
     rgbm: tuple[float, float] = (34.493242, 2.2)
     # Folders under the asset folder whose bundles a Scene Bundle may point into by CAB name (KKS's

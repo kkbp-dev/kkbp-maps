@@ -315,6 +315,14 @@ def is_sky_dome(graph: Graph, r: Renderer) -> bool:
     return bool(names) and all(n and n.startswith(graph.game.sky_shader_prefix) for n in names)
 
 
+def drawn_builtin(graph: Graph, r: Renderer) -> bool:
+    """A built-in mesh the Game draws things on, carried like any mesh (Game.drawn_builtin_meshes)."""
+    ref = getattr(r.mesh, "ref", r.mesh)
+    if not graph.store.is_loaded(ref):
+        return False
+    return graph.store.tree(ref).get("m_Name") in graph.game.drawn_builtin_meshes
+
+
 # --- the walk -----------------------------------------------------------------------------------
 
 @dataclass
@@ -367,8 +375,8 @@ def walk(graph: Graph, mesh_readable) -> Walk:
         if r is not None:
             if is_sky_dome(graph, r):
                 dome = True
-            elif graph.store.is_builtin(getattr(r.mesh, "ref", r.mesh)):
-                pass  # any other built-in mesh is a Helper (games.md)
+            elif graph.store.is_builtin(getattr(r.mesh, "ref", r.mesh)) and not drawn_builtin(graph, r):
+                pass  # any other built-in mesh is a Helper (games.md, ADR 0044)
             elif not mesh_readable(r.mesh):
                 census.add("unreadable_mesh")
             else:

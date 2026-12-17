@@ -16,7 +16,7 @@ REBUILT, APPROXIMATED, SKIPPED = "rebuilt", "approximated", "skipped"
 
 @dataclass(frozen=True)
 class Tier:
-    model: str | None     # "standard" or "unlit"; None when skipped
+    model: str | None     # "standard", "unlit", "koikano", "water" or "filter"; None when skipped
     level: str
     reason: str = ""      # why it is approximated or skipped, for the Build Report
     double_sided: bool = False
@@ -58,6 +58,12 @@ def _unlit(level=REBUILT, reason="", tint=None, tint_scale=1.0):
     return Tier("unlit", level, reason, tint=tint, tint_scale=tint_scale)
 
 
+def _filter(reason):
+    """A surface that multiplies what lies behind it by its _MainTex (Xffect's heat distortion, KK's
+    water): no light of its own, no shadow (ADR 0043)."""
+    return Tier("filter", APPROXIMATED, reason, double_sided=True, casts_shadows=False)
+
+
 def _skip(reason):
     return Tier(None, SKIPPED, reason)
 
@@ -80,7 +86,8 @@ TIERS: dict[str, Tier] = {
     "Unlit/Transparent Cutout": _unlit(),
     "Unlit/Texture": _unlit(),
     "Unlit/Color": _unlit(tint="_Color"),
-    "Xffect/heat_distortion": _skip("heat haze"),
+    # KK's pools and park fountain: the grabbed frame times _MainTex, shimmering by a scrolling noise.
+    "Xffect/heat_distortion": _filter("its animated shimmer isn't drawn"),
     "FX/MirrorReflection_Transparent": _skip("mirror"),
     "Shader Forge/spotLight_beam": _skip("volumetric light"),
     "Shader Forge/spotLight_glow": _skip("volumetric light"),

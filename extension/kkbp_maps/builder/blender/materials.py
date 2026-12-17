@@ -270,6 +270,8 @@ def base_material(bundle, material_id: str, images: Images) -> bpy.types.ShaderN
         _koikano(g, out, tree_in, bundle, m, images)
     elif tier.model == "unlit":
         _unlit(g, out, bundle, m, tier, images)
+    elif tier.model == "filter":
+        _filter(g, out, bundle, m, images)
     elif tier.model == "water":
         _water(g, out, bundle, m, tier, images, ((tree_in, WATER_DEPTH_INPUT), (tree_in, WATER_BAKED_INPUT)) if depth_aware else None)
     else:
@@ -660,6 +662,24 @@ def _unlit(g: Graph, out, bundle, m, tier, images):
     g.set(out, "Reflections", 0.0)
 
 
+def _filter(g: Graph, out, bundle, m, images):
+    """Xffect's heat distortion, read from its D3D11 code: the grabbed frame times _MainTex, alpha
+    _MainTex's, blended over the frame, so what lies behind is multiplied by lerp(1, colour, alpha). Its
+    BSDF is that Transparent BSDF, drawn as it is in both renderers: no light, no Grade of its own
+    (ADR 0043). The grab is shifted by a noise texture scrolling with time, which isn't drawn."""
+    main = _sample(g, bundle, m, "_MainTex", images, _uv(g))
+    color = (1.0, 1.0, 1.0, 1.0)
+    if main is not None:
+        color = g.mix((main, "Alpha"), (1.0, 1.0, 1.0, 1.0), (main, "Color"))
+    clear = g.node("ShaderNodeBsdfTransparent", Color=color)
+    g.link(clear, (out, "BSDF"))
+    g.set(out, "Alpha", 1.0)
+    g.set(out, "Albedo", (0.0, 0.0, 0.0, 1.0))
+    g.set(out, "Occlusion", 1.0)
+    g.link((g.node("ShaderNodeNewGeometry"), "Normal"), (out, "Normal"))
+    g.set(out, "Reflections", 0.0)
+
+
 # --- a Map Variant's light ----------------------------------------------------------------------------
 
 LIGHT_INPUTS = [("Direct", "NodeSocketColor", (0.0, 0.0, 0.0, 1.0)), ("Albedo", "NodeSocketColor", (0.0, 0.0, 0.0, 1.0)),
@@ -926,6 +946,11 @@ def variant_material(bundle, material_id: str, variant_name: str, base, light, t
     b = g.group(base)
     if tint is not None and "Light Tint" in b.inputs:
         b.inputs["Light Tint"].default_value = (*tint, 1.0)
+    if tier.model == "filter":
+        _filter_outputs(g, (b, "BSDF"))
+        _finish(mat, m, tier)
+        mat["kkbp_maps_variant"] = variant_name
+        return mat
     rgb = g.node("ShaderNodeShaderToRGB", Shader=(b, "BSDF"))
     additive = 1.0 if m["blend_mode"] == "additive" else 0.0
     lit = g.group(light, Direct=(rgb, "Color"), Albedo=(b, "Albedo"), Metallic=(b, "Metallic"),
@@ -953,6 +978,10 @@ def asset_material(bundle, material_id: str, base, grade) -> bpy.types.Material:
     mat.node_tree.nodes.clear()
     g = Graph(mat.node_tree)
     b = g.group(base)
+    if tier.model == "filter":
+        _filter_outputs(g, (b, "BSDF"))
+        _finish(mat, m, tier)
+        return mat
     rgb = g.node("ShaderNodeShaderToRGB", Shader=(b, "BSDF"))
     color = (g.group(grade, Color=(rgb, "Color")), "Color") if grade is not None else (rgb, "Color")
     _outputs(g, m, color, (b, "BSDF"), (b, "Alpha"))
@@ -967,6 +996,12 @@ def _outputs(g: Graph, m: dict, color, bsdf, alpha):
     cycles = _with_alpha(g, m, bsdf, alpha)
     g.link(eevee, (g.node("ShaderNodeOutputMaterial", target="EEVEE", is_active_output=True), "Surface"))
     g.link(cycles, (g.node("ShaderNodeOutputMaterial", target="CYCLES"), "Surface"))
+
+
+def _filter_outputs(g: Graph, bsdf):
+    """A filter's Transparent BSDF in both renderers: it shows what is behind, already lit and graded."""
+    g.link(bsdf, (g.node("ShaderNodeOutputMaterial", target="EEVEE", is_active_output=True), "Surface"))
+    g.link(bsdf, (g.node("ShaderNodeOutputMaterial", target="CYCLES"), "Surface"))
 
 
 def _with_alpha(g, m, shader, alpha):

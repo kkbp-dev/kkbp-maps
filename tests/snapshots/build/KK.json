@@ -96,6 +96,11 @@
      "3ad5f4ae1db6c569"
     ],
     [
+     "9bea9cf00c15daf2ceaa18825e1a8560",
+     "approximated",
+     "2d831c5d873188a6"
+    ],
+    [
      "ae603387017eacb16fb27dfb6763c997",
      "rebuilt",
      "30a26db41d48b7a7"
@@ -138,6 +143,7 @@
      "meshes": [
       "0b1bc328dec95e187fee572bce59d5af",
       "0b96d0af509715e5b302a2aa1bc08860",
+      "1e5cb2a502e03dfd77099cbe563738f8",
       "2e2e9bb2d3ab16d2ec2c868767ca0834",
       "38da461c24e2249f379ea4eb0cf56b66",
       "45cdb574cc04b7a4c262bf564cfbcdff",
@@ -167,24 +173,24 @@
       "f0e21c22a5cb0833fa79b33782536cb7",
       "f5ef229d61ab36966e5b6a65401a9d2c"
      ],
-     "no_shadow": 3,
+     "no_shadow": 4,
      "objects": {
       "EMPTY": 21,
       "LIGHT": 1,
-      "MESH": 72
+      "MESH": 73
      },
      "placements": 54,
      "slots": {
-      "material": 97
+      "material": 98
      }
     }
    },
    "counts": {
-    "images": 43,
-    "materials": 20,
-    "meshes": 30,
-    "node_groups": 22,
-    "objects": 94
+    "images": 44,
+    "materials": 21,
+    "meshes": 31,
+    "node_groups": 23,
+    "objects": 95
    },
    "groups": {
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
@@ -194,6 +200,11 @@
     {
      "colorspace": "Non-Color",
      "name": "0f0a3cd4af06dd26587ad2248d29f4c4",
+     "relative": true
+    },
+    {
+     "colorspace": "sRGB",
+     "name": "100328a1f253bf8b85e7abfbd8c51cb7",
      "relative": true
     },
     {
@@ -508,6 +519,10 @@
      1
     ],
     [
+     "9bea9cf00c15daf2ceaa18825e1a8560",
+     1
+    ],
+    [
      "ae603387017eacb16fb27dfb6763c997",
      1
     ],
@@ -539,6 +554,7 @@
    "meshes": [
     "0b1bc328dec95e187fee572bce59d5af",
     "0b96d0af509715e5b302a2aa1bc08860",
+    "1e5cb2a502e03dfd77099cbe563738f8",
     "2e2e9bb2d3ab16d2ec2c868767ca0834",
     "38da461c24e2249f379ea4eb0cf56b66",
     "45cdb574cc04b7a4c262bf564cfbcdff",
@@ -9428,6 +9444,17 @@
      ],
      "type": "Collection"
     },
+    "Collection Fountain Water 00": {
+     "catalog": "Structures/Town",
+     "preview": true,
+     "tags": [
+      "KK",
+      "Park",
+      "Outdoor",
+      "Town"
+     ],
+     "type": "Collection"
+    },
     "Collection Grass 00": {
      "catalog": "Structures/Town",
      "preview": true,
@@ -10727,6 +10754,11 @@
      "a4056e8a9ae3a769"
     ],
     [
+     "9bea9cf00c15daf2ceaa18825e1a8560",
+     "approximated",
+     "2d831c5d873188a6"
+    ],
+    [
      "9c16ab9daa5ddd0d09b5a11f8201c0ab",
      "rebuilt",
      "e161426230d11a5a"
@@ -11299,6 +11331,22 @@
      ],
      "no_shadow": 0,
      "objects": {
+      "MESH": 1
+     },
+     "placements": 1,
+     "slots": {
+      "material": 1
+     }
+    },
+    "Fountain Water 00": {
+     "in_probe": 0,
+     "lightmapped": 0,
+     "meshes": [
+      "1e5cb2a502e03dfd77099cbe563738f8"
+     ],
+     "no_shadow": 1,
+     "objects": {
+      "EMPTY": 1,
       "MESH": 1
      },
      "placements": 1,
@@ -12530,11 +12578,11 @@
     }
    },
    "counts": {
-    "images": 293,
-    "materials": 176,
-    "meshes": 224,
-    "node_groups": 170,
-    "objects": 308
+    "images": 294,
+    "materials": 177,
+    "meshes": 225,
+    "node_groups": 171,
+    "objects": 310
    },
    "groups": {
     ".KKM Grade Lut_Amount": "5e2349814b900b4b"
@@ -12593,6 +12641,11 @@
     {
      "colorspace": "Non-Color",
      "name": "0f36a713ab49f5fb4ffaaec30ee94875",
+     "relative": true
+    },
+    {
+     "colorspace": "sRGB",
+     "name": "100328a1f253bf8b85e7abfbd8c51cb7",
      "relative": true
     },
     {
@@ -14421,6 +14474,10 @@
      1
     ],
     [
+     "9bea9cf00c15daf2ceaa18825e1a8560",
+     1
+    ],
+    [
      "9c16ab9daa5ddd0d09b5a11f8201c0ab",
      1
     ],
@@ -14713,6 +14770,7 @@
     "18cc2c8b3e697ced99aadc42ebbd5ad6",
     "1bce1a1ef280ddd95a84b024cbdadd91",
     "1c8e38e03abd7620ed90909695929d4c",
+    "1e5cb2a502e03dfd77099cbe563738f8",
     "1ea58bf4c2899586bb20734ad884d170",
     "22317dbdd5e8aa439197dcd5134df400",
     "22bbe959ca1151c5f07071005af9ae08",
@@ -14937,8 +14995,8 @@
     "previews": 32
    },
    "Structures.blend": {
-    "assets": 86,
-    "previews": 86
+    "assets": 87,
+    "previews": 87
    }
   },
   "game": "KK",
@@ -15010,14 +15068,12 @@
     ],
     "file": "Maps/Park.blend",
     "key": "map/scene/park",
-    "left_out_assets": [
-     "o_hunsui_water_00"
-    ],
+    "left_out_assets": [],
     "material_notes": [],
     "name": "Park",
     "named": true,
     "new_props": 12,
-    "new_structures": 16,
+    "new_structures": 17,
     "overrides": [
      "o_kouen_gaitou_01",
      "o_kouen_isu_00",
@@ -15037,9 +15093,9 @@
     "shader_tiers": [
      {
       "draws": 1,
-      "level": "skipped",
+      "level": "approximated",
       "materials": 1,
-      "reason": "heat haze",
+      "reason": "its animated shimmer isn't drawn",
       "shader": "Xffect/heat_distortion"
      }
     ],
@@ -15052,7 +15108,7 @@
   "not_built": [],
   "props": 32,
   "report_version": 1,
-  "structures": 86,
+  "structures": 87,
   "unknown_words": {
    "nisu": [
     "Nisu 00",

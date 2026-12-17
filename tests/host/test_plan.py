@@ -86,17 +86,31 @@ def test_overrides_change_the_kind(tmp_path):
 
 
 def test_skipped_shaders(tmp_path):
-    def haze(b):
-        b.materials["desk"]["shader"] = "Xffect/heat_distortion"
-    p = plan_library([bundle(tmp_path, change=haze)], TABLES)
+    def mirror(b):
+        b.materials["desk"]["shader"] = "FX/MirrorReflection_Transparent"
+    p = plan_library([bundle(tmp_path, change=mirror)], TABLES)
     m = p.maps[0]
     assert not m.drawn(DESK_TOP) and m.drawn(WALL)
     assert [a.game_name for a in p.left_out_assets.values()] == ["p_vase_00", "p_desk_00"]
     report = build_report(p)
     tiers = report["maps"][0]["shader_tiers"]
-    assert tiers == [{"shader": "Xffect/heat_distortion", "level": "skipped", "reason": "heat haze",
+    assert tiers == [{"shader": "FX/MirrorReflection_Transparent", "level": "skipped", "reason": "mirror",
                       "materials": 1, "draws": 8}]
-    assert "heat haze" in markdown(report)
+    assert "mirror" in markdown(report)
+
+
+def test_heat_distortion_is_drawn_as_a_filter_that_casts_no_shadow(tmp_path):
+    from kkbp_maps.builder import shaders
+    def haze(b):
+        b.materials["desk"]["shader"] = "Xffect/heat_distortion"
+    p = plan_library([bundle(tmp_path, change=haze)], TABLES)
+    assert p.maps[0].drawn(DESK_TOP)
+    t = shaders.tier("Xffect/heat_distortion")
+    assert (t.model, t.level) == ("filter", shaders.APPROXIMATED)
+    assert not shaders.casts_shadows("on", [t])
+    tiers = build_report(p)["maps"][0]["shader_tiers"]
+    assert tiers == [{"shader": "Xffect/heat_distortion", "level": "approximated",
+                      "reason": "its animated shimmer isn't drawn", "materials": 1, "draws": 8}]
 
 
 def test_asset_nodes_leave_out_nested_placements(tmp_path):

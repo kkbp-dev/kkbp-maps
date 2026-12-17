@@ -244,6 +244,10 @@ def test_a_map_with_another_maps_geometry_is_that_map(tmp_path):
     b = bundle(tmp_path, key="studio/map/a_studio", name="s", change=lambda x: x.map.update(outdoor=True))
     p = plan_library([a, b], TABLES)
     assert [m.key for m in p.maps] == ["map/scene/a"] and p.maps[0].twins == ["studio/map/a_studio"]
+    assert p.twin_of("studio/map/a_studio") is p.maps[0] and p.twin_of("map/scene/a") is None
+    report = build_report(p)
+    assert report["maps"][0]["twins"] == ["studio/map/a_studio"] and report["not_built"] == []
+    assert "`studio/map/a_studio`" in markdown(report)
 
 
 def test_batched_copies_in_another_map_are_the_same_prop(tmp_path):

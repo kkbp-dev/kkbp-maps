@@ -39,6 +39,7 @@ def build_report(plan: LibraryPlan, results: dict | None = None, not_built: dict
             "name": m.name,
             "named": m.named,
             "file": m.file,
+            "twins": list(m.twins),
             "kept": results.get(m.key, {}).get("kept", False),
             "variants": [v.name for v in m.variants],
             "new_props": props,
@@ -79,6 +80,8 @@ def markdown(report: dict) -> str:
     for m in report["maps"]:
         lines += [f"## {m['name']}", "", f"`{m['key']}` → `{m['file']}`{' (kept: unchanged)' if m['kept'] else ''}", ""]
         lines.append(f"- Map Variants: {'; '.join(m['variants'])}")
+        if m.get("twins"):
+            lines.append(f"- Also this Map, with the same geometry: {', '.join(f'`{t}`' for t in m['twins'])}")
         lines.append(f"- New Props: {m['new_props']}; new Structures: {m['new_structures']}; Placements: {m['placements']}")
         for t in m["shader_tiers"]:
             what = "left out" if t["level"] == shaders.SKIPPED else "approximated"

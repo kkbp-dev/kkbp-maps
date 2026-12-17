@@ -171,6 +171,11 @@ class LibraryPlan:
     def map_of(self, key: str) -> MapPlan:
         return next(m for m in self.maps if m.key == key)
 
+    def twin_of(self, key: str) -> MapPlan | None:
+        """The Map that a Map of the same geometry is built as (D22), or None if `key` is a Map of its own.
+        The Build still runs a step for it, since only the plan knows it is a twin."""
+        return next((m for m in self.maps if key in m.twins), None)
+
     def tags(self, asset: AssetPlan) -> list[str]:
         maps = [self.map_of(k).name for k in asset.maps]
         places = ["Outdoor" if o else "Indoor" for o in sorted(asset.outdoor, reverse=True)]

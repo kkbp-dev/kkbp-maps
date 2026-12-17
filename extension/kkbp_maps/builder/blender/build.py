@@ -78,7 +78,9 @@ def build_step(plan: LibraryPlan, library, step: str, *, previews_on: bool = Tru
     library = Path(library).resolve()
     library.mkdir(parents=True, exist_ok=True)
     state = _state(library, options(plan, previews_on))
-    if step.startswith("map:"):
+    if step.startswith("map:") and plan.twin_of(step[4:]) is not None:
+        log(f"{step[4:]}: the same geometry as {plan.twin_of(step[4:]).key}, built as that Map (D22)")
+    elif step.startswith("map:"):
         m = plan.map_of(step[4:])
         entry = state["maps"].get(m.key)
         target = library / m.file

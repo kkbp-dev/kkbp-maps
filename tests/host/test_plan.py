@@ -7,7 +7,7 @@ import pytest
 
 from bundle_builder import MapBundleBuilder, edit_json, refresh_manifest
 from kkbp_maps.bundle import read
-from kkbp_maps.builder.catalogs import catalog_file, catalog_uuid
+from kkbp_maps.builder.catalogs import catalog_file, catalog_uuid, full_catalogs
 from kkbp_maps.builder.names import NameTables
 from kkbp_maps.builder.plan import asset_nodes, passes, plan_library, safe_file_name
 from kkbp_maps.builder.report import build_report, markdown
@@ -86,17 +86,32 @@ def test_overrides_change_the_kind(tmp_path):
 
 
 def test_skipped_shaders(tmp_path):
-    def haze(b):
-        b.materials["desk"]["shader"] = "Xffect/heat_distortion"
-    p = plan_library([bundle(tmp_path, change=haze)], TABLES)
+    def mirror(b):
+        b.materials["desk"]["shader"] = "FX/MirrorReflection_Transparent"
+    p = plan_library([bundle(tmp_path, change=mirror)], TABLES)
     m = p.maps[0]
     assert not m.drawn(DESK_TOP) and m.drawn(WALL)
     assert [a.game_name for a in p.left_out_assets.values()] == ["p_vase_00", "p_desk_00"]
     report = build_report(p)
     tiers = report["maps"][0]["shader_tiers"]
-    assert tiers == [{"shader": "Xffect/heat_distortion", "level": "skipped", "reason": "heat haze",
+    assert tiers == [{"shader": "FX/MirrorReflection_Transparent", "level": "skipped", "reason": "mirror",
                       "materials": 1, "draws": 8}]
-    assert "heat haze" in markdown(report)
+    assert "mirror" in markdown(report)
+
+
+def test_heat_distortion_is_drawn_as_a_filter_that_casts_no_shadow(tmp_path):
+    from kkbp_maps.builder import shaders
+    def haze(b):
+        b.materials["desk"]["shader"] = "Xffect/heat_distortion"
+    p = plan_library([bundle(tmp_path, change=haze)], TABLES)
+    assert p.maps[0].drawn(DESK_TOP)
+    t = shaders.tier("Xffect/heat_distortion")
+    assert (t.model, t.level) == ("filter", shaders.APPROXIMATED)
+    assert not shaders.casts_shadows("on", [t])
+    assert shaders.blend_mode({"shader": "Xffect/heat_distortion", "keywords": ["_ALPHATEST_ON"], "blend_mode": "cutout"}) == "alpha"
+    tiers = build_report(p)["maps"][0]["shader_tiers"]
+    assert tiers == [{"shader": "Xffect/heat_distortion", "level": "approximated",
+                      "reason": "its animated shimmer isn't drawn", "materials": 1, "draws": 8}]
 
 
 def test_asset_nodes_leave_out_nested_placements(tmp_path):
@@ -108,12 +123,23 @@ def test_asset_nodes_leave_out_nested_placements(tmp_path):
 def test_catalogs_are_seeded_by_game(tmp_path):
     p = plan_library([bundle(tmp_path)], TABLES)
     cats = p.catalogs()
-    assert set(cats) == {"Maps", "Maps/School", "Props", "Props/Furniture", "Props/Other", "Structures",
-                         "Structures/School"}
-    assert cats["Props"] == catalog_uuid("KK", "Props") != catalog_uuid("KKS", "Props")
-    uuid.UUID(cats["Props"])
+    root = "KKBP Maps/KK"
+    assert set(cats) == {"KKBP Maps", root} | {f"{root}/{c}" for c in (
+        "Maps", "Maps/School", "Props", "Props/Furniture", "Props/Other", "Structures", "Structures/School")}
+    # Below the Game, a catalog keeps the UUID of its path there, as v0.1.0 gave it.
+    assert cats[f"{root}/Props"] == p.catalog_id("Props") == catalog_uuid("KK", "Props") != catalog_uuid("KKS", "Props")
+    uuid.UUID(cats["KKBP Maps"])
+    assert len(set(cats.values())) == len(cats)
     text = catalog_file(cats)
-    assert "VERSION 1" in text and f"{cats['Props/Furniture']}:Props/Furniture:Props-Furniture" in text
+    assert "VERSION 1" in text
+    assert f"{cats[root + '/Props/Furniture']}:{root}/Props/Furniture:KKBP Maps-KK-Props-Furniture" in text
+
+
+def test_every_game_shares_the_top_catalog(tmp_path):
+    kk = plan_library([bundle(tmp_path)], TABLES).catalogs()
+    kks = full_catalogs("KKS", ["Props"])
+    assert kk["KKBP Maps"] == kks["KKBP Maps"]
+    assert kk["KKBP Maps/KK"] != kks["KKBP Maps/KKS"]
 
 
 def test_grades_are_listed_once(tmp_path):
@@ -247,3 +273,13 @@ def test_koikano_tint_follows_the_brightest_directional_light():
     assert koikano_tint("KKS", {"lights": [bright]}) == (1.0, 1.0, 1.0)     # saturated; the ramp corner is 0
     assert koikano_tint("KKS", {"lights": []}) == pytest.approx((0.4, 0.4, 0.4))
     assert koikano_tint("KK", {"lights": [sun]}) == (1.0, 1.0, 1.0)         # no Koikano in KK
+
+
+def test_water_casts_no_shadow_whatever_its_renderer_says():
+    from kkbp_maps.builder import shaders
+    lux, standard = shaders.tier("Lux Water/WaterSurface"), shaders.tier("Standard")
+    assert not shaders.casts_shadows("on", [lux])
+    assert shaders.casts_shadows("on", [lux, standard])
+    assert not shaders.casts_shadows("off", [standard])
+    assert shaders.casts_shadows("two_sided", [standard])
+    assert not shaders.casts_shadows("on", [shaders.UNKNOWN])

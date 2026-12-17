@@ -47,11 +47,22 @@ from kkbp_maps.jobs.memory import Limits  # noqa: E402
 WORK = REPO / "tests" / ".work" / "look"
 BUILD_BUNDLES = BUILD_WORK / "bundles"
 SNAPSHOTS = REPO / "tests" / "snapshots" / "look"
+SURVEY: Path | None = None   # --survey: a folder of its own look file, Capture Views and Map Bundles
+
+
+def look_path(game: str) -> Path:
+    return SURVEY / "look.json" if SURVEY else REPO / "tests" / "look" / f"{game}.json"
+
+
+def views_path(game: str) -> Path:
+    return SURVEY / "views.json" if SURVEY else REPO / "tests" / "look" / "views" / f"{game}.json"
 
 
 def captures_of(game: str, camera: str) -> Path:
-    """Where tools/capture.py puts a Camera Profile's captures: Studio's at the top, another's beneath."""
-    return REPO / "captures" / game if camera == "studio" else REPO / "captures" / game / camera
+    """Where tools/capture.py puts a Camera Profile's captures: Studio's at the top, another's beneath; a
+    survey's in captures/<Game>/survey/ the same way."""
+    top = REPO / "captures" / game / "survey" if SURVEY else REPO / "captures" / game
+    return top if camera == "studio" else top / camera
 
 
 def accepted_of(look: dict, camera: str) -> dict:
@@ -62,10 +73,18 @@ def build_and_render(name: str, game: str, look: dict, limits: Limits, switches:
                      keep: bool = False, camera: str = "studio") -> bool:
     """Each Golden Map's file, built through the captures' Camera Profile, then its views rendered.
     With `keep`, from the bundle copies as they are (an experiment may have edited them)."""
-    if keep:
-        bundles = [BUILD_BUNDLES / Path(*k.split("/")) for k in GOLDEN[game]]
+    keys = lc.maps_of(look, camera) if SURVEY else GOLDEN[game]
+    if SURVEY:   # built from the survey's own bundles, which a build doesn't change
+        bundles = [SURVEY / "bundles" / game / Path(*k.split("/")) for k in keys]
+        missing = [k for k, b in zip(keys, bundles) if not (b / "manifest.json").is_file()]
+        for k in missing:
+            print(f"look: {k} has no Map Bundle, skipped", flush=True)
+        keys = [k for k in keys if k not in missing]
+        bundles = [b for b in bundles if (b / "manifest.json").is_file()]
+    elif keep:
+        bundles = [BUILD_BUNDLES / Path(*k.split("/")) for k in keys]
     else:
-        bundles = copy_golden(REPO / "golden" / game, GOLDEN[game])
+        bundles = copy_golden(REPO / "golden" / game, keys)
     if bundles is None:
         return False
     library = root / f"{game} Maps"
@@ -76,7 +95,8 @@ def build_and_render(name: str, game: str, look: dict, limits: Limits, switches:
     log = root / "look.log"
     log.write_text("")
     exe = blender_path(name)
-    for key in GOLDEN[game]:
+    failed = []
+    for key in keys:
         cmd = ["--python", str(REPO / "tools" / "blender_build.py"), "--", "--library", str(library),
                "--bundles", *map(str, bundles), "--step", f"map:{key}", "--no-previews", "--camera", camera,
                *[a for sw in switches for a in ("--look", sw)]]
@@ -85,17 +105,23 @@ def build_and_render(name: str, game: str, look: dict, limits: Limits, switches:
               f"peak {peak / 2**30:.2f} GB", flush=True)
         if code != 0:
             print(f"  see {log}")
-            return False
+            if not SURVEY:
+                return False
+            failed.append(key)   # a survey goes on with the other Maps
     for blend in sorted((library / "Maps").glob("*.blend")):
         code, peak, reason = blender(exe, profile, [
             str(blend), "--python", str(REPO / "tests" / "blender" / "render_views.py"), "--",
-            str(REPO / "tests" / "look" / "views" / f"{game}.json"), str(REPO / "tests" / "look" / f"{game}.json"),
+            str(views_path(game)), str(look_path(game)),
             str(root / "renders"), str(captures_of(game, camera))], limits, log)
         print(f"look: rendered {blend.stem} on {name}: {'ok' if code == 0 else f'failed ({reason or code})'}, "
               f"peak {peak / 2**30:.2f} GB", flush=True)
         if code != 0:
             print(f"  see {log}")
-            return False
+            if not SURVEY:
+                return False
+            failed.append(blend.stem)
+    if failed:
+        print(f"look: {len(failed)} failed: {', '.join(failed)}", flush=True)
     return True
 
 
@@ -119,7 +145,7 @@ def _heat(r: lc.Result) -> np.ndarray:
 def compare_all(root: Path, game: str, look: dict, pregrade: bool = False, camera: str = "studio") -> list[dict]:
     """Each Capture View's render against its capture; with `pregrade`, both before the Grade."""
     maps = set(lc.maps_of(look, camera))
-    views = [v for v in json.loads((REPO / "tests" / "look" / "views" / f"{game}.json").read_text())["views"]
+    views = [v for v in json.loads(views_path(game).read_text())["views"]
              if v["map"] in maps]
     t = lc.tolerances(look)["pregrade" if pregrade else "graded"]
     rows = []
@@ -181,14 +207,21 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--update-snapshot", action="store_true",
                     help="record this Blender build's numbers in the look snapshot (review the diff)")
     ap.add_argument("--max-rss-gb", type=float, default=8.0)
+    ap.add_argument("--survey", metavar="FOLDER",
+                    help="a survey's folder (look.json, views.json, bundles/) instead of the Golden Maps: every "
+                         "Map is tried, renders go to tests/.work/look/survey+..., and there is no snapshot")
     args = ap.parse_args(argv)
+    global SURVEY
+    SURVEY = Path(args.survey).resolve() if args.survey else None
+    if SURVEY and args.update_snapshot:
+        ap.error("a survey has no look snapshot")
     if args.update_snapshot and (args.look or args.tag or args.keep_bundles):
         ap.error("--update-snapshot records the default build only, without --look, --tag or --keep-bundles")
-    look = json.loads((REPO / "tests" / "look" / f"{args.game}.json").read_text())
+    look = json.loads(look_path(args.game).read_text())
     camera = args.camera or look["camera"]
     run = args.blender + ("" if camera == "studio" else f"+{camera}")   # its snapshot entry
     accepted = accepted_of(look, camera)
-    root = WORK / (run + "".join(f"+{sw}" for sw in sorted(args.look)) + (f"+{args.tag}" if args.tag else ""))
+    root = WORK / (("survey+" if SURVEY else "") + run + "".join(f"+{sw}" for sw in sorted(args.look)) + (f"+{args.tag}" if args.tag else ""))
     if not args.no_render and not build_and_render(args.blender, args.game, look,
                                                    Limits(max_rss_gb=args.max_rss_gb, min_available_gb=1.5,
                                                           min_swap_free_gb=6.0), args.look, root,
@@ -223,6 +256,8 @@ def main(argv: list[str]) -> int:
         print(f"  {v} is accepted but {'passes' if v in views else 'is no Capture View'}: take it out of \"accepted\"")
     print(f"look: {len(views) - len(out)} of {len(views)} views pass both, {len(out) - len(failed)} accepted, "
           f"{len(failed)} failing")
+    if SURVEY:
+        return 0
     return check_snapshot(args.game, run, summary, look, args.update_snapshot) or (1 if failed else 0)
 
 

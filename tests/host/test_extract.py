@@ -162,6 +162,21 @@ def test_helpers_are_left_out(bundle):
     assert {"p_desk00", "p_desk00 (1)", "mo_wall00", "o_floor00", "p_vase00", "hana_01"} <= set(n)
 
 
+def test_a_built_in_plane_drawn_with_a_material_is_carried(install, tmp_path):
+    """KK draws pool's water on Unity's built-in Plane (ADR 0044); a built-in Cube stays a Helper."""
+    scene, _ = build_scene()
+    room = next(pid for pid, (t, tree) in scene.objects.items() if t == "GameObject" and tree["m_Name"] == "n_room")
+    water = scene.material("water")
+    scene.mesh_renderer(scene.object("p_water00", room), scene.builtin_mesh(10209, "Plane"), [water])
+    scene.mesh_renderer(scene.object("Cube (2)", room), scene.builtin_mesh(10202, "Cube"), [water])
+    scene.mesh_renderer(scene.object("Plane (1)", room), scene.builtin_mesh(10209, "Plane"), [0])
+    b = extract(install, tmp_path, scene)
+    assert check(b, deep=True) == []
+    nodes = {n["name"]: n for n in load(b, "scene")["nodes"]}
+    assert "renderer" in nodes["p_water00"]
+    assert "Cube (2)" not in nodes and "Plane (1)" not in nodes
+
+
 def test_a_shadows_only_caster_is_the_map_variants_own(bundle):
     """o_kage00 only casts shadows: it is carried, but no Candidate's Placement holds it (ADR 0024)."""
     nodes = load(bundle, "scene")["nodes"]

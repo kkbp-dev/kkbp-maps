@@ -97,6 +97,34 @@ def unity_rotation_matrix(q) -> np.ndarray:
     ])
 
 
+def matmul(a, b) -> list[list[float]]:
+    """A matrix product in plain floats, summed in a fixed order: numpy's goes through BLAS, which
+    rounds differently in Blender's numpy build than in others, and a bundle must be the same
+    whichever Python extracts it."""
+    return [[sum_fixed(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b[0]))]
+            for i in range(len(a))]
+
+
+def sum_fixed(terms) -> float:
+    total = 0.0
+    for t in terms:
+        total += t
+    return total
+
+
+def affine_inverse(m) -> list[list[float]]:
+    """The inverse of a 4 × 4 affine matrix in plain floats, its 3 × 3 part by the adjugate (see
+    matmul for why not numpy.linalg)."""
+    (a, b, c), (d, e, f), (g, h, i) = (row[:3] for row in m[:3])
+    co = [[e * i - f * h, c * h - b * i, b * f - c * e],
+          [f * g - d * i, a * i - c * g, c * d - a * f],
+          [d * h - e * g, b * g - a * h, a * e - b * d]]
+    det = a * co[0][0] + b * co[1][0] + c * co[2][0]
+    r = [[v / det for v in row] for row in co]
+    t = [m[0][3], m[1][3], m[2][3]]
+    return [r[k] + [-(r[k][0] * t[0] + r[k][1] * t[1] + r[k][2] * t[2])] for k in range(3)] + [[0.0, 0.0, 0.0, 1.0]]
+
+
 # --- lights --------------------------------------------------------------------------------
 
 # Rx(-90°): turns Blender's local -Z onto the Blender image of Unity's local +Z, which C maps to -Y.

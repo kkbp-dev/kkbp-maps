@@ -179,7 +179,7 @@ Facts, now corrected in [games.md](games.md):
 5. **KK also has Enlighten realtime GI** (park, ground), not only SVS. It can't be read from the files.
 6. **The sky** is a dome per Time of Day, with clouds or stars, toggled by `visibleList`. It isn't the RenderSettings skybox, which only shows where a Map has no dome.
 7. **A Time of Day changes** the sun, fog, sun shafts, sky dome and LUT, nothing else. Some Maps (park) have three identical Times of Day.
-8. Smaller things: the RenderSettings fog mode isn't always linear (park's is Exp², and off), but `SunLightInfo` always sets linear. park uses an `m00_` name prefix. park's 75 renderers are below the "150 to 300" range. `Xffect/heat_distortion`, `Unlit/Transparent` and `Particles/Alpha Blended` occur too.
+8. Smaller things: the RenderSettings fog mode isn't always linear (park's is Exp², and off), but `SunLightInfo` always sets linear. park uses an `m00_` name prefix. park's 75 renderers are below the "150 to 300" range. `Xffect/heat_distortion` (the water of park's fountain and pool's pool, drawn as a colour filter, ADR 0043), `Unlit/Transparent` and `Particles/Alpha Blended` occur too.
 
 Points that bore on decisions, settled with the user after the spike:
 

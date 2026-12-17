@@ -23,7 +23,7 @@ from pathlib import PurePosixPath
 from .games import camera_profile
 from ..bundle import Bundle
 from . import shaders
-from .catalogs import catalog_uuid
+from .catalogs import catalog_uuid, full_catalogs
 from .names import NameTables
 
 OTHER_AREA = "Other"
@@ -160,13 +160,13 @@ class LibraryPlan:
         return [a for a in self.assets.values() if a.kind == "structure"]
 
     def catalogs(self) -> dict[str, str]:
-        """Every catalog path the Library uses, parents included, with its UUID."""
-        paths = {m.catalog for m in self.maps} | {a.catalog for a in self.assets.values()}
-        full = set()
-        for p in paths:
-            parts = p.split("/")
-            full.update("/".join(parts[:i]) for i in range(1, len(parts) + 1))
-        return {p: catalog_uuid(self.game, p) for p in sorted(full)}
+        """Every catalog the Library uses, by its full path under KKBP Maps/<Game>, parents included,
+        with its UUID."""
+        return full_catalogs(self.game, {m.catalog for m in self.maps} | {a.catalog for a in self.assets.values()})
+
+    def catalog_id(self, path: str) -> str:
+        """The UUID of a catalog by its path below the Game, as MapPlan.catalog and AssetPlan.catalog give it."""
+        return catalog_uuid(self.game, path)
 
     def map_of(self, key: str) -> MapPlan:
         return next(m for m in self.maps if m.key == key)

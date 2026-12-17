@@ -88,6 +88,17 @@ def use_game(game: str):
 use_game("KK")
 
 
+def use_survey(folder: Path):
+    """Points the paths at a survey (tools/look.py --survey): its own look file, Capture Views and
+    Map Bundles in `folder`, outside the repository, and its captures in captures/<Game>/survey/, so the
+    Golden Maps' are left alone."""
+    global LOOK, VIEWS, OUT, GOLDEN
+    LOOK = folder / "look.json"
+    VIEWS = folder / "views.json"
+    OUT = REPO / "captures" / GAME / "survey"
+    GOLDEN = folder / "bundles" / GAME
+
+
 def winpath(p: Path) -> str:
     """A Linux path as Wine sees it (Z: is /); a Windows path stays as it is."""
     return str(p) if os.name == "nt" else "Z:" + str(p).replace("/", "\\")
@@ -114,7 +125,8 @@ def variants(map_key: str) -> list[dict]:
 
 def request(look: dict, seed: bool, only: list[str] | None = None, lights: list[str] | None = None,
             views_only: list[str] | None = None, sun_off: bool = False, sun_no_shadows: bool = False,
-            camera: str = "studio", also_disable: list[str] | None = None) -> dict:
+            camera: str = "studio", also_disable: list[str] | None = None,
+            lights_off: list[str] | None = None) -> dict:
     """With `lights`, a run that only dumps each Map Variant's lights and those renderers, taking no frames."""
     views = {} if seed else json.loads(VIEWS.read_text(encoding="utf-8"))["views"]
     maps = []
@@ -144,6 +156,8 @@ def request(look: dict, seed: bool, only: list[str] | None = None, lights: list[
         out.update(sun_off=True, output=winpath(out_dir / "sun-off"))
     elif sun_no_shadows:
         out.update(sun_shadows_off=True, output=winpath(out_dir / "sun-no-shadows"))
+    elif lights_off:
+        out.update(lights_off=lights_off, output=winpath(out_dir / "lights-off"))
     elif also_disable:
         out.update(disable=look["disable_effects"] + also_disable,
                    output=winpath(out_dir / ("no-" + "-".join(also_disable))))
@@ -257,7 +271,7 @@ def keep_views(placed: list[dict]):
     views.sort(key=lambda v: (v["map"], v["variant"], v["name"]))
     VIEWS.parent.mkdir(parents=True, exist_ok=True)
     VIEWS.write_text(json.dumps({"game": GAME, "space": "blender", "views": views}, indent=1) + "\n", encoding="utf-8")
-    print(f"capture: kept {len(new)} new Capture Views, {len(views)} in all, in {VIEWS.relative_to(REPO)}")
+    print(f"capture: kept {len(new)} new Capture Views, {len(views)} in all, in {VIEWS}")
 
 
 def main(argv: list[str]) -> int:
@@ -279,12 +293,24 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--also-disable", action="append", metavar="EFFECT",
                     help="also switch off this camera effect, such as SunShafts; frames go to "
                          "captures/<Game>/[<profile>/]no-<EFFECT>/ (a measurement)")
+    ap.add_argument("--light-off", action="append", metavar="PATH",
+                    help="switch off the light at this hierarchy path (as lights.json names it); frames go to "
+                         "captures/<Game>/[<profile>/]lights-off/ (a measurement)")
     ap.add_argument("--globals", nargs="+", metavar="NAME",
                     help="take no frames: dump these shader globals per Map Variant (globals.json)")
+    ap.add_argument("--series", nargs=2, type=float, metavar=("COUNT", "SECONDS"),
+                    help="take each view COUNT more times, SECONDS apart, with each frame's time and the "
+                         "--series-renderers' material values, into <output>/series/")
+    ap.add_argument("--series-renderers", nargs="+", default=[], metavar="RENDERER")
+    ap.add_argument("--series-properties", nargs="+", default=[], metavar="PROPERTY")
     ap.add_argument("--sun-no-shadows", action="store_true",
                     help="the Map's sun casts no shadows; frames go to captures/<Game>/sun-no-shadows/ (a measurement)")
+    ap.add_argument("--survey", metavar="FOLDER",
+                    help="a survey's folder (look.json, views.json, bundles/) instead of the Golden Maps")
     args = ap.parse_args(argv)
     use_game(args.game)
+    if args.survey:
+        use_survey(Path(args.survey).resolve())
     look_camera = json.loads(LOOK.read_text(encoding="utf-8")).get("camera", "studio") if LOOK.exists() else "studio"
     args.camera = args.camera or look_camera
     if args.camera not in EXES:
@@ -311,9 +337,14 @@ def main(argv: list[str]) -> int:
         return 2
     look = json.loads(LOOK.read_text(encoding="utf-8"))
     req = request(look, args.seed, args.map, args.lights if args.lights is not None else ([] if args.globals else None),
-                  args.view, args.sun_off, args.sun_no_shadows, args.camera, args.also_disable)
+                  args.view, args.sun_off, args.sun_no_shadows, args.camera, args.also_disable, args.light_off)
     if args.globals:
         req["globals"] = args.globals
+    if args.series:
+        out_dir = OUT if args.camera == "studio" else OUT / args.camera
+        req.update(output=winpath(out_dir / "series"),
+                   series={"count": int(args.series[0]), "interval": args.series[1],
+                           "renderers": args.series_renderers, "properties": args.series_properties})
     res = run(req, look, args.timeout)
     if res is None:
         print("capture: no result", file=sys.stderr)

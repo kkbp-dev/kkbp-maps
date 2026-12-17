@@ -25,7 +25,7 @@
    "textures": 92,
    "variants": 1
   },
-  "geometry_hash": "5d3190220edc46ae4d183c3eb6364a80",
+  "geometry_hash": "8cb523d5a66684435f1c001275ccf9f3",
   "lightmaps": [],
   "outdoor": false,
   "skipped": {
@@ -73,21 +73,21 @@
     "placements": 137
    },
    "unprefixed": {
-    "candidates": 19,
-    "placements": 227
+    "candidates": 21,
+    "placements": 232
    }
   },
   "contents": {
-   "candidates": 107,
+   "candidates": 109,
    "lightmap_sets": 0,
-   "materials": 100,
-   "meshes": 149,
-   "nodes": 820,
-   "placements": 415,
-   "textures": 164,
+   "materials": 101,
+   "meshes": 150,
+   "nodes": 825,
+   "placements": 420,
+   "textures": 165,
    "variants": 4
   },
-  "geometry_hash": "805873b88de17944befc9d5854cb1a70",
+  "geometry_hash": "33a48966578f8f182f88fda0a0eda56e",
   "lightmaps": [],
   "outdoor": true,
   "skipped": {
@@ -148,7 +148,7 @@
    {
     "grade": true,
     "hidden": 8,
-    "lights": 3,
+    "lights": 2,
     "probes": 0,
     "reflection": "skybox (none)",
     "sky": "material/skystudio",
@@ -181,7 +181,7 @@
    "textures": 81,
    "variants": 4
   },
-  "geometry_hash": "6de410f57b94872ca687b79dfb24a99c",
+  "geometry_hash": "be928f948dda9b23e50abdcfa83a8980",
   "lightmaps": [],
   "outdoor": false,
   "skipped": {},

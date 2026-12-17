@@ -18,6 +18,9 @@ SWITCHES: dict[str, tuple[object, str]] = {
     # spot's blend, instead of the Game's (games.GameLight).
     "point_reference": (float, ""),
     "spot_blend": (float, ""),
+    # How many times its waves' strength a water surface refracts through (materials.RIPPLE_GAIN).
+    "ripple_gain": (float, ""),
+    "ripple_size": (float, ""),
 }
 
 # Settled by the look check (kk-spike.md, "Settled by the look check"): shadow culling as Unity's

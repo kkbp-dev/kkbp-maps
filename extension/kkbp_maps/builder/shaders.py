@@ -16,7 +16,7 @@ REBUILT, APPROXIMATED, SKIPPED = "rebuilt", "approximated", "skipped"
 
 @dataclass(frozen=True)
 class Tier:
-    model: str | None     # "standard" or "unlit"; None when skipped
+    model: str | None     # "standard", "unlit", "koikano", "water" or "filter"; None when skipped
     level: str
     reason: str = ""      # why it is approximated or skipped, for the Build Report
     double_sided: bool = False
@@ -28,17 +28,19 @@ class Tier:
     color: str | None = None     # the water model's colour property
     alpha: float = 1.0           # the water model's opacity
     density: str | None = None   # the water model's density property, which sets its opacity instead
+    depth_model: str | None = None   # how the water's depth shades it: "absorb" (Lux) or "river" (NatureManufacture)
+    casts_shadows: bool = True   # False where the shader has no ShadowCaster pass and no fallback (ADR 0041)
 
 
 def _standard(level=REBUILT, reason="", double_sided=False, vertex_color=False):
     return Tier("standard", level, reason, double_sided, vertex_color=vertex_color)
 
 
-def _water(color, alpha=0.6, density=None, reason="water drawn as a smooth tinted surface"):
+def _water(color, alpha=0.6, density=None, depth_model=None, reason="water drawn as a smooth tinted surface"):
     """Water (Lux Water, NatureManufacture's rivers): its textures are foam, caustics and flow, not its
     colour; drawn as a smooth, partly see-through surface of one colour property (a first guess)."""
     return Tier("water", APPROXIMATED, reason, double_sided=True, blend="alpha", color=color, alpha=alpha,
-                density=density)
+                density=density, depth_model=depth_model, casts_shadows=False)
 
 
 def blend_mode(material: dict) -> str:
@@ -54,6 +56,13 @@ def blend_mode(material: dict) -> str:
 
 def _unlit(level=REBUILT, reason="", tint=None, tint_scale=1.0):
     return Tier("unlit", level, reason, tint=tint, tint_scale=tint_scale)
+
+
+def _filter(reason):
+    """A surface that multiplies what lies behind it by its _MainTex (Xffect's heat distortion, KK's
+    water): no light of its own, no shadow (ADR 0043). It always blends, whatever keywords the material
+    kept (pool's has a stale _ALPHATEST_ON)."""
+    return Tier("filter", APPROXIMATED, reason, double_sided=True, blend="alpha", casts_shadows=False)
 
 
 def _skip(reason):
@@ -78,7 +87,8 @@ TIERS: dict[str, Tier] = {
     "Unlit/Transparent Cutout": _unlit(),
     "Unlit/Texture": _unlit(),
     "Unlit/Color": _unlit(tint="_Color"),
-    "Xffect/heat_distortion": _skip("heat haze"),
+    # KK's pools and park fountain: the grabbed frame times _MainTex, shimmering by a scrolling noise.
+    "Xffect/heat_distortion": _filter("its animated shimmer isn't drawn"),
     "FX/MirrorReflection_Transparent": _skip("mirror"),
     "Shader Forge/spotLight_beam": _skip("volumetric light"),
     "Shader Forge/spotLight_glow": _skip("volumetric light"),
@@ -101,11 +111,11 @@ TIERS: dict[str, Tier] = {
     # Lux Water: its _Color is the colour the captures show for the sea at evening and night, and its
     # _Density sets how much of what lies behind it shows (materials.WATER_DEPTH); its refraction, depth
     # absorption and underwater effect aren't drawn, so the day sea lacks the sand's turquoise.
-    "Lux Water/WaterSurface": _water("_Color", density="_Density"),
-    "Lux Water/WaterSurface Tessellation": _water("_Color", density="_Density"),
-    "NatureManufacture Shaders/Water/Water River Mobile": _water("_ShalowColor"),
-    "NatureManufacture Shaders/Water/Water River Tesseled": _water("_ShalowColor"),
-    "NatureManufacture Shaders/Water/Water River Tesseled Vertex Color": _water("_ShalowColor"),
+    "Lux Water/WaterSurface": _water("_Color", density="_Density", depth_model="absorb"),
+    "Lux Water/WaterSurface Tessellation": _water("_Color", density="_Density", depth_model="absorb"),
+    "NatureManufacture Shaders/Water/Water River Mobile": _water("_ShalowColor", depth_model="river"),
+    "NatureManufacture Shaders/Water/Water River Tesseled": _water("_ShalowColor", depth_model="river"),
+    "NatureManufacture Shaders/Water/Water River Tesseled Vertex Color": _water("_ShalowColor", depth_model="river"),
     "Legacy Shaders/Particles/VertexLit Blended": _unlit(APPROXIMATED, "drawn unlit", tint="_EmisColor"),
     "FX/MirrorReflection": _skip("mirror"),
     "Custom/MiniMapRoad": _skip("mini-map overlay"),
@@ -116,3 +126,10 @@ UNKNOWN = _skip("no Shader Tier for this shader")
 
 def tier(shader: str) -> Tier:
     return TIERS.get(shader, UNKNOWN)
+
+
+def casts_shadows(shadows: str, tiers) -> bool:
+    """Whether a renderer casts shadows: its shadow mode allows it and one of its drawn shaders can. Unity
+    draws a shadow only through a shader's ShadowCaster pass, which Lux Water and NatureManufacture's
+    rivers don't have, whatever the renderer's mode (ADR 0041)."""
+    return shadows != "off" and any(t.level != SKIPPED and t.casts_shadows for t in tiers)

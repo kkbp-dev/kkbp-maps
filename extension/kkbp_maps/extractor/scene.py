@@ -90,19 +90,23 @@ class Graph:
         return q
 
     def world_matrix(self, obj: Obj) -> np.ndarray:
-        """The Unity world matrix (4 × 4) of an object."""
-        m = np.eye(4)
+        """The Unity world matrix (4 × 4) of an object, composed in plain floats (space.matmul)."""
+        return np.array(self.world_rows(obj))
+
+    def world_rows(self, obj: Obj) -> list[list[float]]:
+        m = [[float(i == j) for j in range(4)] for i in range(4)]
         chain = []
         while obj is not None:
             chain.append(obj)
             obj = obj.parent
         for o in reversed(chain):
             t = self.store.tree(o.tf)
-            local = np.eye(4)
             p, s = t["m_LocalPosition"], t["m_LocalScale"]
-            local[:3, :3] = space.unity_rotation_matrix(t["m_LocalRotation"]) @ np.diag([s["x"], s["y"], s["z"]])
-            local[:3, 3] = (p["x"], p["y"], p["z"])
-            m = m @ local
+            rot = space.unity_rotation_matrix(t["m_LocalRotation"]).tolist()
+            scale = (float(s["x"]), float(s["y"]), float(s["z"]))
+            pos = (float(p["x"]), float(p["y"]), float(p["z"]))
+            local = [[rot[i][j] * scale[j] for j in range(3)] + [pos[i]] for i in range(3)] + [[0.0, 0.0, 0.0, 1.0]]
+            m = space.matmul(m, local)
         return m
 
     def obj_of(self, component: Ref) -> Obj | None:
@@ -276,9 +280,9 @@ def mesh_renderer(graph: Graph, obj: Obj) -> Renderer | None:
     batch = r.get("m_StaticBatchInfo", {})
     if batch.get("subMeshCount", 0):   # KKS: the renderer's part of a Combined Mesh, moved back (ADR 0034)
         from .meshes import BatchPiece
-        inverse = np.linalg.inv(graph.world_matrix(obj))
+        inverse = space.affine_inverse(graph.world_rows(obj))
         mesh = BatchPiece(mesh, int(batch["firstSubMesh"]), int(batch["subMeshCount"]),
-                          tuple(float(v) for v in inverse.reshape(-1)))
+                          tuple(v for row in inverse for v in row))
     materials = [store.resolve(ref, m) for m in r.get("m_Materials", [])]
     materials = [m if m is not None and store.is_loaded(m) else None for m in materials]
     if not any(materials):
@@ -309,6 +313,14 @@ def is_sky_dome(graph: Graph, r: Renderer) -> bool:
         return False
     names = [shader_name(graph.store, m) for m in r.materials if m is not None]
     return bool(names) and all(n and n.startswith(graph.game.sky_shader_prefix) for n in names)
+
+
+def drawn_builtin(graph: Graph, r: Renderer) -> bool:
+    """A built-in mesh the Game draws things on, carried like any mesh (Game.drawn_builtin_meshes)."""
+    ref = getattr(r.mesh, "ref", r.mesh)
+    if not graph.store.is_loaded(ref):
+        return False
+    return graph.store.tree(ref).get("m_Name") in graph.game.drawn_builtin_meshes
 
 
 # --- the walk -----------------------------------------------------------------------------------
@@ -363,8 +375,8 @@ def walk(graph: Graph, mesh_readable) -> Walk:
         if r is not None:
             if is_sky_dome(graph, r):
                 dome = True
-            elif graph.store.is_builtin(getattr(r.mesh, "ref", r.mesh)):
-                pass  # any other built-in mesh is a Helper (games.md)
+            elif graph.store.is_builtin(getattr(r.mesh, "ref", r.mesh)) and not drawn_builtin(graph, r):
+                pass  # any other built-in mesh is a Helper (games.md, ADR 0044)
             elif not mesh_readable(r.mesh):
                 census.add("unreadable_mesh")
             else:

@@ -2,8 +2,8 @@
 
 Game differences live here, not as checks of a Game's id in the code (CLAUDE.md). So do the few names
 the game gives as the only marker of something: the Candidate prefixes and the Helper names
-(docs/design/games.md). Only KK is filled in; KKS and SVS are known well enough to be detected and
-refused until their phases.
+(docs/design/games.md). KK and KKS are filled in; SVS is known well enough to be detected and refused
+until its phase.
 """
 
 from __future__ import annotations
@@ -59,6 +59,10 @@ class Game:
     # The player's own resource files under <data_folder>/Resources, which hold Unity's built-in
     # meshes and shaders; a Map may point into them (ADR 0031).
     builtin_resources: tuple[str, ...] = ("unity default resources", "unity_builtin_extra")
+    # Unity's built-in meshes, by name, that a renderer drawn with a material is carried on like any mesh;
+    # any other built-in mesh is a Helper unless a Sky Dome uses it. KK draws water, mirrors, light beams
+    # and a mosaic on the Plane (ADR 0044).
+    drawn_builtin_meshes: frozenset[str] = frozenset({"Plane"})
     # Lightmap RGBM decode: value = scale · a^exponent · srgb_to_linear(rgb) (kk-spike, section 3).
     rgbm: tuple[float, float] = (34.493242, 2.2)
     # Folders under the asset folder whose bundles a Scene Bundle may point into by CAB name (KKS's
@@ -78,6 +82,10 @@ class Game:
     # carries its colours, UV2, UV3 and the _zw halves (SpeedTree's wind data, Map Bundle 0.10). Other
     # meshes don't, so KK's UV2 (Enlighten's) doesn't change their identity.
     vertex_data_shaders: tuple[str, ...] = ()
+    # Lights the game has on that measurably light nothing in its frames (ADR 0039), by Map key: their
+    # hierarchy paths from the scene's root, as the capture plugin's lights.json names them. They are left
+    # out of every Map Variant, and a path that names no light stops the extraction.
+    dark_lights: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 
 KK = Game(
@@ -98,6 +106,7 @@ KK = Game(
 KKS = Game(
     id="KKS",
     data_folder="KoikatsuSunshine_Data",
+    supported=True,
     times_of_day=("morning", "day", "evening", "night"),
     sun_types={0: "morning", 1: "day", 2: "evening", 3: "night"},
     map_lists=(
@@ -116,6 +125,7 @@ KKS = Game(
     vertex_data_shaders=("Nature/SpeedTree", "ProBuilder/Standard Vertex Color"),
     replays_visible_change=False,
     visible_state=0,
+    dark_lights={"map/scene/hoteloutside": ("Map/light/night_light/Directional Light",)},
 )
 SVS = Game(id="SVS", data_folder="SamabakeScramble_Data", normal_x_from_alpha=False)
 

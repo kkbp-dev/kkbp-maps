@@ -74,7 +74,8 @@ def build_step(plan: LibraryPlan, library, step: str, *, previews_on: bool = Tru
                not_built: dict[str, str] | None = None) -> dict:
     """Runs one step. `not_built` names the Maps the Build left out, with why, for the Build Report."""
     compat.require()
-    library = Path(library)
+    # Absolute while building: Blender can't make a relative image path relative to the saved file.
+    library = Path(library).resolve()
     library.mkdir(parents=True, exist_ok=True)
     state = _state(library, options(plan, previews_on))
     if step.startswith("map:"):
@@ -164,7 +165,11 @@ def _map_file(plan: LibraryPlan, m, library: Path, previews_on: bool) -> dict:
     scene = _new_file()
     fb = FileBuilder(mats.Images(library))
     collections = build_map(plan, m, fb)
-    catalog = plan.catalogs()[m.catalog]
+    if any(t.interface.items_tree.get(mats.WATER_BAKED_INPUT) for t in bpy.data.node_groups):
+        scene.eevee.use_raytracing = True   # depth water's refraction is traced in screen space (water.py)
+        scene.eevee.ray_tracing_options.resolution_scale = "1"   # at full resolution, unblurred
+        scene.eevee.ray_tracing_options.use_denoise = False
+    catalog = plan.catalog_id(m.catalog)
     with_preview = 0
     for coll, vp in zip(collections, m.variants):
         scene.collection.children.link(coll)
@@ -201,14 +206,13 @@ def _asset_files(plan: LibraryPlan, library: Path, previews_on: bool) -> dict:
         fb = FileBuilder(mats.Images(library))
         grade_bundle, grade_record = _day_grade(plan)
         grade = fb.grade(grade_bundle, grade_record) if grade_bundle else None
-        catalogs = plan.catalogs()
         cache: dict = {}
         made = []
         for asset in plan.assets.values():
             if asset.kind != kind:
                 continue
             coll = build_asset(plan, asset, fb, cache, grade)
-            mark_asset(coll, catalogs[asset.catalog], plan.tags(asset),
+            mark_asset(coll, plan.catalog_id(asset.catalog), plan.tags(asset),
                        f"{asset.game_name} ({asset.rule}{', overridden' if asset.overridden else ''}) "
                        f"in {len(asset.maps)} Map{'s' if len(asset.maps) > 1 else ''}")
             made.append(coll)

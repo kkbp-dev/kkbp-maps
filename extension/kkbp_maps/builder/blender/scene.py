@@ -23,6 +23,7 @@ from ..games import light_convention
 from ..plan import LibraryPlan, MapPlan, VariantPlan, asset_nodes, koikano_tint, passes
 from . import materials as mats
 from . import sky as skystudio
+from . import reach, water
 from .meshes import Meshes
 from .nodes import Graph
 
@@ -160,7 +161,7 @@ class FileBuilder:
                     else mats.left_out_material()
                 if r["shadows"] == "two_sided":
                     slot.material = self.two_sided(slot.material)
-            target.visible_shadow = r["shadows"] != "off" and k == 0
+            target.visible_shadow = k == 0 and shaders.casts_shadows(r["shadows"], tiers)
             if r["shadows"] == "shadows_only":   # a hidden caster (ADR 0024)
                 target.visible_camera = target.visible_diffuse = target.visible_glossy = False
                 target.visible_transmission = target.visible_volume_scatter = False
@@ -215,6 +216,7 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
         lm = {a["node"]: a for a in b.lightmap_sets[v["lightmap_set"]]["assignments"]} if v["lightmap_set"] else {}
         shown = _shown_nodes(b, v)
         objects: dict[int, bpy.types.Object] = {}
+        made_by_node: dict[int, list[bpy.types.Object]] = {}
         drawers: list[bpy.types.Object] = []
         for n in b.nodes:
             i = n["id"]
@@ -223,6 +225,7 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
             parent = objects.get(n["parent"]) if n["parent"] is not None else None
             made = fb.make_object(b, n, m.draws.get(i, ()), coll, parent, material_for)
             obj = objects[i] = made[0]
+            made_by_node[i] = made
             if i in m.roots:
                 asset = plan.assets.get(m.roots[i]) or plan.left_out_assets.get(m.roots[i])
                 obj[PROP_ASSET] = m.roots[i]
@@ -241,8 +244,11 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
                     o[mats.PROP_REALTIME_GI] = int(n["renderer"]["realtime_gi"])
                     o[PROP_LAYER] = n["renderer"]["layer"]
                     drawers.append(o)
-        _link_lights(coll, [_light_object(plan.game, light_record, f"{vp.name} {light_record['type'].title()}")
-                            for light_record in v["lights"]], v["lights"], drawers)
+        water.bake_variant(b, world, shown, m.draws, made_by_node, fb, fb.images.library)
+        reaches = _reaches(v["lights"], made_by_node, world)
+        _link_lights(coll, [_light_object(plan.game, light_record, f"{vp.name} {light_record['type'].title()}",
+                                          reaches.get(k))
+                            for k, light_record in enumerate(v["lights"])], v["lights"], drawers)
         w = build_world(b, as_shown, vp, fb, grade, sky_tree)
         coll["kkbp_maps_world"] = w.name
         coll["kkbp_maps_map"] = m.key
@@ -279,7 +285,19 @@ def _probe_of(v, world: Matrix, mesh) -> int:
     return 0
 
 
-def _light_object(game: str, light: dict, name: str) -> bpy.types.Object | None:
+def _reaches(lights: list[dict], made: dict, world: dict) -> dict[int, float]:
+    """Each realtime point or spot light's reach into the Map Variant, by index (ADR 0038)."""
+    todo = [i for i, l in enumerate(lights) if l["type"] in ("point", "spot") and l["mode"] != "baked"
+            and l["intensity"] > 0 and l["range"] > 0]
+    if not todo:
+        return {}
+    tree, casts = reach.map_tree(made, world)
+    if tree is None:
+        return {}
+    return {i: reach.light_reach(tree, casts, lights[i]) for i in todo}
+
+
+def _light_object(game: str, light: dict, name: str, reach_m: float | None = None) -> bpy.types.Object | None:
     """A Unity light as a Blender one, or None for a light that adds nothing: a baked light, whose light
     is in a Lightmap Set or nowhere, and an area light, which Unity's built-in pipeline only bakes. Mixed
     lights light in realtime. Every light lights per pixel; Unity's pixel light count and render modes
@@ -294,7 +312,10 @@ def _light_object(game: str, light: dict, name: str) -> bpy.types.Object | None:
         data.angle = SOFT_SHADOW_ANGLE if light["shadows"] == "soft" else 0.0
     else:
         data = bpy.data.lights.new(name, "POINT" if light["type"] == "point" else "SPOT")
-        data.color, data.energy = mats.point_power(light["color"], light["intensity"], light["range"], convention)
+        data.color, data.energy = mats.point_power(light["color"], light["intensity"], light["range"], convention,
+                                                   reach_m)
+        if reach_m is not None:
+            data["kkbp_maps_reach"] = round(reach_m, 3)
         data.shadow_soft_size = 0.0
         data.use_custom_distance = True
         data.cutoff_distance = light["range"]

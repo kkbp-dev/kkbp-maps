@@ -41,6 +41,7 @@ class FakeScene:
         self.textures: dict[int, tuple[TextureData, list[np.ndarray]]] = {}
         self.next_id = 1
         self.shaders: dict[str, int] = {}
+        self.builtin_meshes: dict[int, tuple[dict, MeshData]] = {}   # Unity's own, by path id
 
     def add(self, type_name: str, tree: dict) -> int:
         pid = self.next_id
@@ -123,6 +124,14 @@ class FakeScene:
         self.meshes[pid] = MeshData(name, quad, normals, uv, uv.copy() if uv1 else None, subs)
         return pid
 
+    def builtin_mesh(self, pid, name) -> dict:
+        """A Unity built-in mesh the player's resources hold, loaded; returns its pointer."""
+        quad = np.array([[-5, 0, -5], [5, 0, -5], [5, 0, 5], [-5, 0, 5]], np.float32)
+        normals = np.tile(np.array([[0, 1, 0]], np.float32), (4, 1))
+        uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], np.float32)
+        self.builtin_meshes[pid] = ({"m_Name": name}, MeshData(name, quad, normals, uv, None, [np.array([0, 1, 2, 0, 2, 3])]))
+        return builtin(pid)
+
     def texture(self, name, pixels, *, fmt=RGBA32, color_space=1, lightmap_format=0, cube=False) -> int:
         faces = pixels if cube else [pixels]
         h, w = faces[0].shape[:2]
@@ -147,9 +156,13 @@ class FakeStore(Store):
         return o[0] if o else None
 
     def is_loaded(self, ref):
+        if self.is_builtin(ref):
+            return ref[1] in self.scene.builtin_meshes
         return ref[0] == FILE and ref[1] in self.scene.objects
 
     def tree(self, ref):
+        if self.is_builtin(ref):
+            return self.scene.builtin_meshes[ref[1]][0]
         return self.scene.objects[ref[1]][1]
 
     def resolve(self, owner, pptr):
@@ -165,6 +178,8 @@ class FakeStore(Store):
         return self.tree(s)["m_ClassName"] if s else None
 
     def mesh(self, ref):
+        if self.is_builtin(ref):
+            return self.scene.builtin_meshes[ref[1]][1]
         return self.scene.meshes[ref[1]]
 
     def texture(self, ref):

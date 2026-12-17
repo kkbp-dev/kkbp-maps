@@ -92,13 +92,15 @@ def split(m: MeshData, piece: BatchPiece) -> MeshData:
     used = np.unique(np.concatenate(subs))
     remap = np.full(len(m.positions), -1, dtype=np.int64)
     remap[used] = np.arange(len(used))
-    inv = np.asarray(piece.inverse, dtype=np.float64).reshape(4, 4)
-    pos = m.positions[used].astype(np.float64) @ inv[:3, :3].T + inv[:3, 3]
+    # Element by element in a fixed order, never through BLAS or LAPACK (space.matmul says why).
+    inv = [list(piece.inverse[r * 4:r * 4 + 4]) for r in range(4)]
+    pos = _rows_times(m.positions[used], [row[:3] for row in inv[:3]], [row[3] for row in inv[:3]])
     normals = None
     if m.normals is not None:   # world normal -> local: the transpose of the world matrix's 3 × 3
-        world = np.linalg.inv(inv)[:3, :3]
-        normals = m.normals[used].astype(np.float64) @ world
-        normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
+        world = space.affine_inverse(inv)
+        normals = _rows_times(m.normals[used], [[world[k][i] for k in range(3)] for i in range(3)], [0.0] * 3)
+        length = np.sqrt(normals[:, 0] * normals[:, 0] + normals[:, 1] * normals[:, 1] + normals[:, 2] * normals[:, 2])
+        normals /= np.maximum(length, 1e-12)[:, None]
 
     def pick(a):
         return None if a is None else np.ascontiguousarray(a[used])
@@ -106,6 +108,15 @@ def split(m: MeshData, piece: BatchPiece) -> MeshData:
     return MeshData(m.name, pos.astype(np.float32), None if normals is None else normals.astype(np.float32),
                     pick(m.uv0), pick(m.uv1), [remap[s] for s in subs], colors=pick(m.colors),
                     uv0_zw=pick(m.uv0_zw), uv1_zw=pick(m.uv1_zw), uv2=pick(m.uv2), uv3=pick(m.uv3))
+
+
+def _rows_times(v, a, t) -> np.ndarray:
+    """Each row of v (n × 3) moved by the 3 × 3 matrix a and offset t, as a · v + t, in float64."""
+    v = v.astype(np.float64)
+    out = np.empty_like(v)
+    for i in range(3):
+        out[:, i] = v[:, 0] * a[i][0] + v[:, 1] * a[i][1] + v[:, 2] * a[i][2] + t[i]
+    return out
 
 
 def mesh_file(m: MeshData, full: bool = False) -> tuple[bytes, dict]:

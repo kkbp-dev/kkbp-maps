@@ -2,7 +2,7 @@
 
 import pytest
 
-from kkbp_maps.extractor.games import KK, NotAGameFolder, UnsupportedGame, detect
+from kkbp_maps.extractor.games import KK, KKS, NotAGameFolder, UnsupportedGame, detect
 from kkbp_maps.extractor.maplist import camera_profile, list_maps, map_key, thumbnail_names
 
 
@@ -22,11 +22,16 @@ def test_detects_kk_from_its_folder_or_its_abdata(tmp_path):
     assert detect(root / "abdata").root == root
 
 
-def test_later_games_are_detected_and_refused(tmp_path):
+def test_detects_kks(tmp_path):
     root = make_install(tmp_path / "KKS", "KoikatsuSunshine_Data")
-    with pytest.raises(UnsupportedGame, match="KKS"):
+    assert detect(root).game is KKS
+
+
+def test_a_later_game_is_detected_and_refused(tmp_path):
+    root = make_install(tmp_path / "SVS", "SamabakeScramble_Data")
+    with pytest.raises(UnsupportedGame, match="SVS"):
         detect(root)
-    assert detect(root, require_supported=False).game.id == "KKS"
+    assert detect(root, require_supported=False).game.id == "SVS"
 
 
 def test_a_folder_that_isnt_a_game(tmp_path):

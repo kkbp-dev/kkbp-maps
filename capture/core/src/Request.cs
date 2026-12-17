@@ -29,9 +29,12 @@ namespace KKMaps.Capture
     /// &lt;output&gt;/&lt;folder&gt;/&lt;variant&gt;/&lt;view&gt;.png (the Reference Capture) and .pregrade.exr, and for each
     /// variant &lt;folder&gt;/&lt;variant&gt;/lights.json (Dump.Lights: every light, and the renderers the request
     /// names under "renderers") and camera.json (the camera at that Time of Day: its fog and sun shafts).
-    /// With "frames": false it writes no frames; with "sun_off": true the
+    /// With "series": { "count": n, "interval": seconds, "renderers": [names], "properties": [names] } each
+    /// view is taken n more times, that many seconds apart (&lt;view&gt;.t&lt;k&gt;.png), with &lt;view&gt;.series.json
+    /// holding each frame's moment (Dump.Moment). With "frames": false it writes no frames; with "sun_off": true the
     /// Map's sun (RenderSettings.sun) is switched off after each Time of Day is set, and with
-    /// "sun_shadows_off": true it casts no shadows. The result goes
+    /// "sun_shadows_off": true it casts no shadows; with "lights_off": [paths] the lights at those hierarchy paths
+    /// (as Dump.Lights writes them) are switched off after each Time of Day is set. The result goes
     /// to kkbp-maps-capture.result.json next to the request:
     /// { "state": "running" | "succeeded" | "failed", "error": …, "files": […], "warnings": […], "views": […] },
     /// rewritten after each view while "running", then the game quits.
@@ -117,6 +120,13 @@ namespace KKMaps.Capture
             var rendererNames = List(request, "renderers").Cast<string>().ToList();
             bool sunOff = request.ContainsKey("sun_off") && (bool)request["sun_off"];
             bool sunShadowsOff = request.ContainsKey("sun_shadows_off") && (bool)request["sun_shadows_off"];
+            var lightsOff = new HashSet<string>(List(request, "lights_off").Cast<string>());
+
+            Dictionary<string, object> series = request.ContainsKey("series") ? (Dictionary<string, object>)request["series"] : null;
+            int seriesCount = series != null ? Int(series, "count", 10) : 0;
+            float seriesInterval = series != null && series.ContainsKey("interval") ? (float)(double)series["interval"] : 2f;
+            var seriesRenderers = series != null ? List(series, "renderers").Cast<string>().ToList() : new List<string>();
+            var seriesProperties = series != null ? List(series, "properties").Cast<string>().ToList() : new List<string>();
 
             Camera cam = host.Camera;
             var frames = new Frames(cam, width, height, disable);
@@ -138,6 +148,21 @@ namespace KKMaps.Capture
                     if (sunShadowsOff && RenderSettings.sun != null)
                     {
                         RenderSettings.sun.shadows = LightShadows.None;   // to measure what its shadows take away
+                        yield return new WaitForSecondsRealtime(0.5f);
+                    }
+                    if (lightsOff.Count > 0)
+                    {
+                        var found = new HashSet<string>();
+                        foreach (var l in Resources.FindObjectsOfTypeAll<Light>())
+                        {
+                            if (!l.gameObject.scene.IsValid()) continue;
+                            string path = Dump.PathOf(l.transform);
+                            if (!lightsOff.Contains(path)) continue;
+                            l.enabled = false;   // to measure what a light adds (look check)
+                            found.Add(path);
+                        }
+                        foreach (var path in lightsOff.Except(found))
+                            warnings.Add(vname + ": no light at " + path);
                         yield return new WaitForSecondsRealtime(0.5f);
                     }
                     Resources.UnloadUnusedAssets();
@@ -189,6 +214,22 @@ namespace KKMaps.Capture
                             { "target", Triple(cam.transform.position + cam.transform.forward * frames.Distance) },
                             { "fov", (double)cam.fieldOfView },
                         });
+                        if (series != null)   // the same view again over time, each frame with its moment
+                        {
+                            var moments = new List<object> { Dump.Moment(seriesRenderers, seriesProperties) };
+                            for (int k = 1; k <= seriesCount; k++)
+                            {
+                                yield return new WaitForSecondsRealtime(seriesInterval);
+                                files.AddRange(frames.Capture(stem + ".t" + k).Cast<object>());
+                                moments.Add(Dump.Moment(seriesRenderers, seriesProperties));
+                            }
+                            string seriesPath = stem + ".series.json";
+                            File.WriteAllText(seriesPath, Json.Write(new Dictionary<string, object>
+                            {
+                                { "interval", (double)seriesInterval }, { "moments", moments },
+                            }));
+                            files.Add(seriesPath);
+                        }
                         Write("running", null);
                     }
                     host.Hold(false);

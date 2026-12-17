@@ -2,6 +2,7 @@
 game's fallback, SunLightInfo's KKS settings, static batching, levels of detail, room containers under
 the root, and a SkyStudio sky."""
 
+import dataclasses
 import json
 import math
 
@@ -13,6 +14,7 @@ from fake_scene import FakeScene, ptr, solid
 from kkbp_maps.extractor.extract import extract_map
 from kkbp_maps.extractor.games import KKS, Install
 from kkbp_maps.extractor.maplist import ListEntry, MapSource
+from kkbp_maps.extractor.scene import Unsupported
 from kkbp_maps.extractor.unity import RGB24, MeshData
 
 C = {"r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0}
@@ -115,6 +117,7 @@ def build_scene():
             "m_SpotAngle": 30.0, "m_Shadows": {"m_Type": 2}, "m_Lightmapping": mode, "m_RenderMode": render,
             "m_CullingMask": {"m_Bits": mask}, "m_AreaSize": {"x": 1.0, "y": 1.0}})
     sun_light = light(s.object("Directional Light_sun", root), 1, 2048)
+    light(s.object("Directional Light", night), 1, 2048, intensity=1.5)   # on at night, lights nothing (ADR 0039)
     light(s.object("Point Light", root, position=(1.0, 2.0, 3.0)), 2, 2048, mode=1, render=2)
     controller_go = s.object("SkySystemController", root)
     orbit_go = s.object("Sun", controller_go)
@@ -160,10 +163,13 @@ def bundle(tmp_path):
     (root / "abdata" / "map" / "scene").mkdir(parents=True)
     scene_file = root / "abdata" / "map" / "scene" / "test.unity3d"
     scene_file.write_bytes(b"scene bundle")
-    install = Install(KKS, root)
+    install = Install(DARK, root)
     m = MapSource(key="map/scene/test", bundle=scene_file, entries=[ListEntry("map", 4, "浜辺")], outdoor=True)
     scene, _ = build_scene()
     return extract_map(install, m, tmp_path / "out", store_factory=lambda path: scene.store(), log=lambda *_: None)
+
+
+DARK = dataclasses.replace(KKS, dark_lights={"map/scene/test": ("Map/night_light/Directional Light",)})
 
 
 def load(path, stem):
@@ -215,6 +221,23 @@ def test_lights_keep_their_masks_and_render_modes(bundle):
     assert sorted((l["type"], l["culling_mask"], l["render_mode"], l["mode"]) for l in lights) == [
         ("directional", 16, "auto", "realtime"), ("directional", 2048, "auto", "realtime"),
         ("point", 2048, "not_important", "mixed")]
+
+
+def test_a_dark_light_is_left_out(bundle):
+    assert not any(l["intensity"] == 1.5 for v in load(bundle, "variants")["variants"] for l in v["lights"])
+
+
+def test_a_dark_light_that_isnt_there_stops_the_extraction(tmp_path):
+    root = tmp_path / "Koikatsu Sunshine"
+    (root / "KoikatsuSunshine_Data").mkdir(parents=True)
+    scene_file = root / "test.unity3d"
+    scene_file.write_bytes(b"scene bundle")
+    game = dataclasses.replace(KKS, dark_lights={"map/scene/test": ("Map/night_light/Point Light",)})
+    m = MapSource(key="map/scene/test", bundle=scene_file, entries=[ListEntry("map", 4, "浜辺")], outdoor=True)
+    scene, _ = build_scene()
+    with pytest.raises(Unsupported, match="no light at Map/night_light/Point Light"):
+        extract_map(Install(game, root), m, tmp_path / "out", store_factory=lambda path: scene.store(),
+                    log=lambda *_: None)
 
 
 def test_skystudio_drives_the_sky_and_its_sun(bundle):

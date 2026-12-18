@@ -146,9 +146,20 @@ def _new_file():
 def _save(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     _clear_file_browsers()
+    _hide_relationship_lines()
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_mainfile(compress=True)
+
+
+def _hide_relationship_lines():
+    """Turns off the dashed lines from each child to its parent in every 3D Viewport: a Map Variant's
+    objects hang under empties, and the lines cross the whole Map."""
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "VIEW_3D":
+                    space.overlay.show_relationship_lines = False
 
 
 def _clear_file_browsers():

@@ -132,6 +132,13 @@ def _found(filepath: str) -> bool:
     return Path(bpy.path.abspath(filepath)).is_file()
 
 
+def relationship_lines() -> int:
+    """How many 3D Viewports in the file's screens show Relationship Lines: 0, since the Builder turns
+    them off."""
+    return sum(1 for screen in bpy.data.screens for area in screen.areas for space in area.spaces
+               if space.type == "VIEW_3D" and space.overlay.show_relationship_lines)
+
+
 def summarize(cats: dict) -> dict:
     trees = list(bpy.data.node_groups)  # fingerprint() adds and removes a scratch group as it goes
     groups = {g.name: fingerprint(g) for g in trees if not g.get(PREFIX + "hash")}
@@ -151,7 +158,7 @@ def summarize(cats: dict) -> dict:
     return {
         "scene": {"engine": bpy.context.scene.render.engine, "view_transform": bpy.context.scene.view_settings.view_transform,
                   "world": bpy.context.scene.world.name if bpy.context.scene.world else None,
-                  "file_browser_folders": file_browser_folders()},
+                  "file_browser_folders": file_browser_folders(), "relationship_lines": relationship_lines()},
         "assets": {f"{type(idb).__name__} {idb.name}": asset(idb, cats)
                    for idb in list(bpy.data.collections) + list(bpy.data.worlds) if idb.asset_data},
         "collections": {c.name: collection(c) for c in bpy.data.collections},

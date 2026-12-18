@@ -267,14 +267,25 @@
    "meshes": 71,
    "nodes": 228,
    "placements": 90,
-   "textures": 73,
+   "textures": 76,
    "variants": 4
   },
   "geometry_hash": "f473df0c7625e79e2fc96ae3eebe01fa",
   "lightmaps": [],
   "outdoor": false,
   "skipped": {},
-  "thumbnails": [],
+  "thumbnails": [
+   [
+    "morning",
+    "day"
+   ],
+   [
+    "evening"
+   ],
+   [
+    "night"
+   ]
+  ],
   "variants": [
    {
     "grade": true,

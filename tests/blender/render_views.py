@@ -65,7 +65,7 @@ def bypass_grades():
             gin = next(n for n in tree.nodes if n.type == "GROUP_INPUT")
             gout = next(n for n in tree.nodes if n.type == "GROUP_OUTPUT")
             tree.links.new(gin.outputs["Color"], gout.inputs["Color"])
-        elif tree.name.startswith(".KKM Light") and "Over the Grade" in tree.outputs:
+        elif tree.name.startswith(".KKM Light") and tree.interface.items_tree.get("Over the Grade"):
             # what the Grade would have held back (ADR 0042): nothing, with no Grade
             gout = next(n for n in tree.nodes if n.type == "GROUP_OUTPUT")
             for link in list(gout.inputs["Over the Grade"].links):

@@ -33,6 +33,7 @@ from ..plan import LibraryPlan, plan_library
 from ..report import build_report, markdown
 from . import materials as mats
 from . import previews
+from . import water
 from .scene import FileBuilder, build_asset, build_map, mark_asset
 
 STATE_FILE = "build.json"
@@ -183,6 +184,7 @@ def _map_file(plan: LibraryPlan, m, library: Path, previews_on: bool) -> dict:
         scene.eevee.use_raytracing = True   # depth water's refraction is traced in screen space (water.py)
         scene.eevee.ray_tracing_options.resolution_scale = "1"   # at full resolution, unblurred
         scene.eevee.ray_tracing_options.use_denoise = False
+        scene.eevee.ray_tracing_options.screen_trace_thickness = water.TRACE_THICKNESS
     catalog = plan.catalog_id(m.catalog)
     with_preview = 0
     unthumbed = []

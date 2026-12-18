@@ -28,6 +28,9 @@ TINT_OUTPUT = "Water Transmission Tint"
 REFRACT_OUTPUT = "Water Refraction Normal"
 WATER_IOR = 1.33       # what the see-through part refracts by, through the water's normal
 REFRACTION_THICKNESS = 1.0   # metres: EEVEE's slab thickness for the refracted ray
+TRACE_THICKNESS = 1.0   # metres: how far behind the depth buffer a traced ray still hits; at EEVEE's 0.1 the
+                        # rays through a stream a few tens of cm deep miss its bed and fall back to the World,
+                        # which lights nothing in a Map file, so the water drew black
 SIGHT_STEPS = (0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0)   # metres out the line of sight is marched
 FACING_UP = 0.9        # the least share of a water surface's area that faces up for its depth to be measured
 _DRAWN_OPAQUE = ("opaque", "cutout")

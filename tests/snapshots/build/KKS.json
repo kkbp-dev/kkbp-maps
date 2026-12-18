@@ -1491,6 +1491,8 @@
    "scene": {
     "engine": "BLENDER_EEVEE",
     "file_browser_folders": 0,
+    "not_at_rest": [],
+    "relationship_lines": 0,
     "view_transform": "Standard",
     "world": "Aquarium Reception"
    },
@@ -1505,7 +1507,7 @@
    "assets": {
     "Collection Guesthouse Dining Room (Studio), Day": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1516,7 +1518,7 @@
     },
     "Collection Guesthouse Dining Room (Studio), Evening": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1527,7 +1529,7 @@
     },
     "Collection Guesthouse Dining Room (Studio), Morning": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1538,7 +1540,7 @@
     },
     "Collection Guesthouse Dining Room (Studio), Night": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1549,7 +1551,7 @@
     },
     "World Guesthouse Dining Room (Studio), Day": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1560,7 +1562,7 @@
     },
     "World Guesthouse Dining Room (Studio), Evening": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1571,7 +1573,7 @@
     },
     "World Guesthouse Dining Room (Studio), Morning": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -1582,7 +1584,7 @@
     },
     "World Guesthouse Dining Room (Studio), Night": {
      "catalog": "KKBP Maps/KKS/Maps/Guesthouse",
-     "preview": false,
+     "preview": true,
      "tags": [
       "KKS",
       "Guesthouse Dining Room (Studio)",
@@ -3067,6 +3069,8 @@
    "scene": {
     "engine": "BLENDER_EEVEE",
     "file_browser_folders": 0,
+    "not_at_rest": [],
+    "relationship_lines": 0,
     "view_transform": "Standard",
     "world": "Guesthouse Dining Room (Studio), Morning"
    },
@@ -4736,6 +4740,8 @@
    "scene": {
     "engine": "BLENDER_EEVEE",
     "file_browser_folders": 0,
+    "not_at_rest": [],
+    "relationship_lines": 0,
     "view_transform": "Standard",
     "world": "Guesthouse Dining Room, Morning"
    },
@@ -8254,6 +8260,8 @@
    "scene": {
     "engine": "BLENDER_EEVEE",
     "file_browser_folders": 0,
+    "not_at_rest": [],
+    "relationship_lines": 0,
     "view_transform": "Standard",
     "world": "Hotel, Morning"
    },
@@ -13827,6 +13835,8 @@
    "scene": {
     "engine": "BLENDER_EEVEE",
     "file_browser_folders": 0,
+    "not_at_rest": [],
+    "relationship_lines": 0,
     "view_transform": "Standard",
     "world": null
    },
@@ -18267,6 +18277,8 @@
    "scene": {
     "engine": "BLENDER_EEVEE",
     "file_browser_folders": 0,
+    "not_at_rest": [],
+    "relationship_lines": 0,
     "view_transform": "Standard",
     "world": null
    },

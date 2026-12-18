@@ -179,6 +179,11 @@
       "LIGHT": 1,
       "MESH": 73
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 54,
      "slots": {
       "material": 98
@@ -194,7 +199,7 @@
    },
    "groups": {
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
-    ".KKM Light Park": "0bf73ddcdc89be6a"
+    ".KKM Light Park": "b98c76a37504d212"
    },
    "images": [
     {
@@ -1582,6 +1587,11 @@
       "LIGHT": 1,
       "MESH": 316
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 109,
      "slots": {
       "material": 491
@@ -1764,6 +1774,7 @@
      "objects": {
       "MESH": 310
      },
+     "origin": null,
      "placements": 108,
      "slots": {
       "material": 485
@@ -1952,6 +1963,11 @@
       "LIGHT": 1,
       "MESH": 314
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 109,
      "slots": {
       "material": 489
@@ -2134,6 +2150,7 @@
      "objects": {
       "MESH": 310
      },
+     "origin": null,
      "placements": 108,
      "slots": {
       "material": 485
@@ -2319,6 +2336,11 @@
       "LIGHT": 1,
       "MESH": 311
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 109,
      "slots": {
       "material": 486
@@ -2501,6 +2523,7 @@
      "objects": {
       "MESH": 310
      },
+     "origin": null,
      "placements": 108,
      "slots": {
       "material": 485
@@ -2518,9 +2541,9 @@
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
     ".KKM Grade Lut_TimeSunset1": "638371d6b5b448ac",
-    ".KKM Light School 1F, Day": "38bf03a680f820b4",
-    ".KKM Light School 1F, Evening": "99554489837a7d4b",
-    ".KKM Light School 1F, Night": "bb669a0332943802"
+    ".KKM Light School 1F, Day": "453f53d3b24df41a",
+    ".KKM Light School 1F, Evening": "769291e83b0f1012",
+    ".KKM Light School 1F, Night": "fe1da7d9c5f5ccc1"
    },
    "images": [
     {
@@ -5637,6 +5660,11 @@
       "LIGHT": 1,
       "MESH": 120
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 40,
      "slots": {
       "material": 228
@@ -5759,6 +5787,7 @@
      "objects": {
       "MESH": 114
      },
+     "origin": null,
      "placements": 39,
      "slots": {
       "material": 222
@@ -5887,6 +5916,11 @@
       "LIGHT": 1,
       "MESH": 118
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 40,
      "slots": {
       "material": 226
@@ -6009,6 +6043,7 @@
      "objects": {
       "MESH": 114
      },
+     "origin": null,
      "placements": 39,
      "slots": {
       "material": 222
@@ -6134,6 +6169,11 @@
       "LIGHT": 1,
       "MESH": 115
      },
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
      "placements": 40,
      "slots": {
       "material": 223
@@ -6256,6 +6296,7 @@
      "objects": {
       "MESH": 114
      },
+     "origin": null,
      "placements": 39,
      "slots": {
       "material": 222
@@ -6273,9 +6314,9 @@
     ".KKM Grade Lut_Amount": "5e2349814b900b4b",
     ".KKM Grade Lut_TimeNight1": "28e5b21a87942cf5",
     ".KKM Grade Lut_TimeSunset1": "638371d6b5b448ac",
-    ".KKM Light Sports Ground, Day": "0991c29897f79c6c",
-    ".KKM Light Sports Ground, Evening": "77f1b978cd1d2b95",
-    ".KKM Light Sports Ground, Night": "562a4332ea39e223"
+    ".KKM Light Sports Ground, Day": "c01b45c84075792b",
+    ".KKM Light Sports Ground, Evening": "0997288d4ec1a8a5",
+    ".KKM Light Sports Ground, Night": "2d98a6040f6e8312"
    },
    "images": [
     {
@@ -8786,6 +8827,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8801,6 +8843,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8816,6 +8859,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8831,6 +8875,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8846,6 +8891,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8861,6 +8907,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8876,6 +8923,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8891,6 +8939,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8906,6 +8955,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8921,6 +8971,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -8936,6 +8987,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -8982,6 +9034,7 @@
       "EMPTY": 1,
       "MESH": 31
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 32
@@ -8997,6 +9050,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -9012,6 +9066,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9027,6 +9082,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9042,6 +9098,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9057,6 +9114,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9072,6 +9130,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9087,6 +9146,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9102,6 +9162,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9118,6 +9179,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -9134,6 +9196,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -9150,6 +9213,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -9166,6 +9230,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -9183,6 +9248,7 @@
       "EMPTY": 1,
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -9200,6 +9266,7 @@
       "EMPTY": 1,
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -9217,6 +9284,7 @@
       "EMPTY": 1,
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -9232,6 +9300,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9247,6 +9316,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9262,6 +9332,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9277,6 +9348,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -9292,6 +9364,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11681,6 +11754,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -11696,6 +11770,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -11711,6 +11786,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -11726,6 +11802,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -11742,6 +11819,7 @@
       "EMPTY": 1,
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -11760,6 +11838,7 @@
      "objects": {
       "MESH": 4
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -11776,6 +11855,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -11798,6 +11878,7 @@
       "EMPTY": 3,
       "MESH": 7
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 17
@@ -11820,6 +11901,7 @@
       "EMPTY": 3,
       "MESH": 7
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 15
@@ -11835,6 +11917,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -11850,6 +11933,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -11866,6 +11950,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -11884,6 +11969,7 @@
       "EMPTY": 2,
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -11899,6 +11985,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11914,6 +12001,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11930,6 +12018,7 @@
       "EMPTY": 1,
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11945,6 +12034,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11960,6 +12050,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11975,6 +12066,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -11992,6 +12084,7 @@
      "objects": {
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 5
@@ -12026,6 +12119,7 @@
       "EMPTY": 8,
       "MESH": 19
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 25
@@ -12041,6 +12135,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -12056,6 +12151,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12072,6 +12168,7 @@
       "EMPTY": 1,
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12087,6 +12184,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12106,6 +12204,7 @@
       "EMPTY": 2,
       "MESH": 4
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 13
@@ -12127,6 +12226,7 @@
       "EMPTY": 3,
       "MESH": 6
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 17
@@ -12143,6 +12243,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -12160,6 +12261,7 @@
      "objects": {
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -12182,6 +12284,7 @@
       "EMPTY": 3,
       "MESH": 7
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 10
@@ -12206,6 +12309,7 @@
       "EMPTY": 5,
       "MESH": 9
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 13
@@ -12228,6 +12332,7 @@
       "EMPTY": 4,
       "MESH": 7
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 16
@@ -12249,6 +12354,7 @@
       "EMPTY": 2,
       "MESH": 6
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 13
@@ -12264,6 +12370,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12279,6 +12386,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12294,6 +12402,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12309,6 +12418,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12324,6 +12434,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12339,6 +12450,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12354,6 +12466,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12369,6 +12482,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12385,6 +12499,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -12401,6 +12516,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -12428,6 +12544,7 @@
       "EMPTY": 6,
       "MESH": 12
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 17
@@ -12454,6 +12571,7 @@
       "EMPTY": 5,
       "MESH": 11
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 16
@@ -12469,6 +12587,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -12485,6 +12604,7 @@
       "EMPTY": 1,
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12501,6 +12621,7 @@
       "EMPTY": 1,
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12517,6 +12638,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 5
@@ -12533,6 +12655,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -12548,6 +12671,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -12564,6 +12688,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 5
@@ -12579,6 +12704,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 15
@@ -12594,6 +12720,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 10
@@ -12614,6 +12741,7 @@
       "EMPTY": 3,
       "MESH": 5
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 9
@@ -12632,6 +12760,7 @@
       "EMPTY": 1,
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -12647,6 +12776,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12662,6 +12792,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12677,6 +12808,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12692,6 +12824,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12707,6 +12840,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -12722,6 +12856,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -12737,6 +12872,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -12759,6 +12895,7 @@
       "EMPTY": 2,
       "MESH": 7
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 10
@@ -12774,6 +12911,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -12791,6 +12929,7 @@
       "EMPTY": 1,
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -12815,6 +12954,7 @@
       "EMPTY": 2,
       "MESH": 9
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 15
@@ -12833,6 +12973,7 @@
       "EMPTY": 1,
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -12849,6 +12990,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 9
@@ -12868,6 +13010,7 @@
       "EMPTY": 2,
       "MESH": 4
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 10
@@ -12886,6 +13029,7 @@
       "EMPTY": 1,
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 26
@@ -12903,6 +13047,7 @@
       "EMPTY": 1,
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -12919,6 +13064,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 5
@@ -12934,6 +13080,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 5
@@ -12950,6 +13097,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -12965,6 +13113,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12980,6 +13129,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 1
@@ -12995,6 +13145,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -13010,6 +13161,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 2
@@ -13032,6 +13184,7 @@
       "EMPTY": 2,
       "MESH": 7
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 21
@@ -13050,6 +13203,7 @@
       "EMPTY": 2,
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 6
@@ -13065,6 +13219,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 3
@@ -13080,6 +13235,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -13095,6 +13251,7 @@
      "objects": {
       "MESH": 1
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 4
@@ -13111,6 +13268,7 @@
      "objects": {
       "MESH": 2
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 15
@@ -13128,6 +13286,7 @@
      "objects": {
       "MESH": 3
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 9
@@ -13152,6 +13311,7 @@
       "EMPTY": 2,
       "MESH": 9
      },
+     "origin": null,
      "placements": 1,
      "slots": {
       "material": 16

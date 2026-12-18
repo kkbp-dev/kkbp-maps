@@ -98,3 +98,22 @@ def test_thumbnail_names_per_time_of_day(kk):
     maps, _ = list_maps(kk, fake_reader)
     assert thumbnail_names(kk, maps[1].thumbnail) == {"day": "sp_map_34_00", "evening": "sp_map_34_01",
                                                       "night": "sp_map_34_02"}
+
+
+def test_a_studio_map_named_after_a_story_map_shows_its_thumbnails(tmp_path):
+    """ADR 0045: Studio's list has no thumbnails; KKS's studio/map/beach_studio shows map/scene/beach's."""
+    from dataclasses import replace
+
+    install = detect(make_install(tmp_path / "Koikatsu", bundles=[
+        "map/scene/park.unity3d", "studio/map/park_studio.unity3d", "studio/map/bushitu_studio.unity3d",
+        "map/list/mapinfo/00.unity3d", "studio/info/00.unity3d"]))
+    rows = {"list": STUDIO["list"][:2] + [{"list": ["40", "公園", "studio/map/park_studio.unity3d", "Park"]},
+                                          {"list": ["41", "部室", "studio/map/bushitu_studio.unity3d", "B"]}]}
+    reader = lambda path: [("00", MAPINFO)] if "mapinfo" in path.as_posix() else [("Map_00", rows)]
+    plain, _ = list_maps(install, reader)
+    assert [m.thumbnail for m in plain if m.key.startswith("studio/")] == [None, None]
+    maps, _ = list_maps(replace(install, game=replace(install.game, studio_suffix="_studio")), reader)
+    by_key = {m.key: m for m in maps}
+    assert by_key["studio/map/park_studio"].thumbnail == by_key["map/scene/park"].thumbnail
+    assert by_key["studio/map/park_studio"].outdoor is None   # only the thumbnails are borrowed
+    assert by_key["studio/map/bushitu_studio"].thumbnail is None   # no story Map of that name

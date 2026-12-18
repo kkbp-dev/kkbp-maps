@@ -36,6 +36,9 @@ class Game:
     times_of_day: tuple[str, ...] = ()
     # SunLightInfo.Info.type -> Time of Day.
     sun_types: dict[int, str] = field(default_factory=dict)
+    # A Studio Map named after a story Map plus this suffix (KKS: studio/map/beach_studio for
+    # map/scene/beach) shows that Map's thumbnails, since Studio's list has none (ADR 0045).
+    studio_suffix: str = ""
     # The story list's thumbnail names end in a suffix per Time of Day.
     thumbnail_suffixes: dict[str, str] = field(default_factory=dict)
     map_lists: tuple[MapListSource, ...] = ()
@@ -117,6 +120,7 @@ KKS = Game(
         MapListSource(list="studio", folder="studio/info", layout="studio_rows", name_prefix="Map_",
                       columns=(0, 2, 3)),
     ),
+    studio_suffix="_studio",
     containers=(r"^(p_|o_)ks_",),
     containers_at_root=True,
     normal_x_from_alpha=False,

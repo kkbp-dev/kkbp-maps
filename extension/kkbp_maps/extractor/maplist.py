@@ -92,9 +92,27 @@ def list_maps(install: Install, read: ListReader | None = None) -> tuple[list[Ma
                     if by_id and not m.thumbnails:
                         m.thumbnails = by_id
                         m.list_files.update(id_files)
+    _borrow_thumbnails(install, maps)
     for m in maps.values():
         m.entries.sort(key=lambda e: ([s.list for s in install.game.map_lists].index(e.list), e.no))
     return [maps[k] for k in sorted(maps)], sorted(missing)
+
+
+def _borrow_thumbnails(install: Install, maps: dict[str, MapSource]):
+    """A Studio Map without thumbnails named after a story Map plus the Game's studio_suffix shows that
+    Map's thumbnails (ADR 0045)."""
+    suffix = install.game.studio_suffix
+    if not suffix:
+        return
+    story = {k.rsplit("/", 1)[-1]: m for k, m in maps.items() if "map" in m.lists}
+    for key, m in maps.items():
+        name = key.rsplit("/", 1)[-1]
+        if m.thumbnail or m.thumbnails or "map" in m.lists or not name.endswith(suffix):
+            continue
+        s = story.get(name[: -len(suffix)])
+        if s is not None and (s.thumbnail or s.thumbnails):
+            m.thumbnail, m.thumbnails = s.thumbnail, dict(s.thumbnails)
+            m.list_files.update(s.list_files)
 
 
 def _thumbnail_ids(install: Install, source: MapListSource, read: ListReader) -> tuple[dict, set]:

@@ -118,7 +118,7 @@ def bake_variant(b, world, shown: set[int], draws: dict, made: dict, fb, folder)
             if o.type == "MESH":
                 for slot in o.material_slots:
                     if slot.material is not None:
-                        slot.material = _hooked(slot.material, image, rect, fb, open_water)
+                        slot.material = _hooked(b, slot.material, image, rect, fb, open_water)
 
 
 def _bake(surface, w_lo, w_hi, ground, ground_bounds, fb, folder):
@@ -180,7 +180,7 @@ def _under_land(ground, point) -> bool:
     return up is not None and normal.z > 0.0
 
 
-def _hooked(mat, image, rect, fb, open_water: bool = False):
+def _hooked(b, mat, image, rect, fb, open_water: bool = False):
     """The material with the depth image feeding its Base Material's depth input; a copy where the
     material already takes another depth image."""
     group = next((n for n in mat.node_tree.nodes if n.type == "GROUP" and n.node_tree is not None
@@ -199,10 +199,11 @@ def _hooked(mat, image, rect, fb, open_water: bool = False):
     _refract(mat, group)
     if image is None:
         return mat
+    from .materials import game_position
     from .nodes import Graph
     g = Graph(mat.node_tree)
     x0, y0, w, h = rect
-    pos = (g.node("ShaderNodeNewGeometry"), "Position")
+    pos = game_position(g, b)   # the depth image is laid out in the game's space
     uv = g.vmath("MULTIPLY_ADD", pos, (1.0 / w, 1.0 / h, 0.0), (-x0 / w, -y0 / h, 0.0))
     depth = _sample(g, image, uv)
     if open_water:

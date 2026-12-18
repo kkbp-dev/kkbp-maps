@@ -46,6 +46,19 @@ def test_one_map(tmp_path):
                        DESK: desk.hash, DESK2: desk.hash}
 
 
+def test_a_map_with_one_root_puts_it_at_the_origin(tmp_path):
+    def on_the_island(b):   # as KKS places a story Map on its island
+        b.nodes[ROOT]["translation"] = [54.0, 68.0, 0.5]
+    assert plan_library([bundle(tmp_path, change=on_the_island)], TABLES).maps[0].origin == (54.0, 68.0, 0.5)
+
+
+def test_a_map_with_more_roots_keeps_the_games_origin(tmp_path):
+    def two_roots(b):
+        b.nodes[ROOT]["translation"] = [54.0, 68.0, 0.0]
+        b.add_node("a_floor", None, translation=(3.0, 0.0, 0.0))
+    assert plan_library([bundle(tmp_path, change=two_roots)], TABLES).maps[0].origin == (0.0, 0.0, 0.0)
+
+
 def test_a_thumbnail_for_any_time_of_day_is_used(tmp_path):
     def night_only(b):
         b.map["thumbnails"][0]["times_of_day"] = ["night"]

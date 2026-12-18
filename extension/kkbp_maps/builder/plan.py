@@ -98,6 +98,7 @@ class MapPlan:
     renderer_notes: Counter = field(default_factory=Counter)  # (note) -> renderers, for the Build Report
     twins: list[str] = field(default_factory=list)         # Maps of the same geometry, kept as this one (D22)
     variant_notes: Counter = field(default_factory=Counter)   # (note) -> Map Variants, for the Build Report
+    origin: tuple[float, float, float] = (0.0, 0.0, 0.0)     # the game's position at Blender's origin (ADR 0047)
 
     @property
     def catalog(self) -> str:
@@ -319,6 +320,14 @@ def candidate_keys(b: Bundle, canonical: dict[str, str]) -> list[str]:
     return [shapes[c["placements"][0]] for c in b.candidates]
 
 
+def map_origin(b: Bundle) -> tuple[float, float, float]:
+    """The position in the game's space that a built Map puts at Blender's origin: its root's, where every
+    node hangs from one root, else the game's own origin. KKS lays its story Maps out on one island, each
+    from a root placed where it lies there, and Studio's copies of them put that root at 0 (ADR 0047)."""
+    roots = [n for n in b.nodes if n["parent"] is None]
+    return tuple(float(v) for v in roots[0]["translation"]) if len(roots) == 1 else (0.0, 0.0, 0.0)
+
+
 def _plan_map(b: Bundle, tables: NameTables, used: set[str]) -> MapPlan:
     name = tables.map_name(b.key)
     named = name is not None
@@ -336,7 +345,7 @@ def _plan_map(b: Bundle, tables: NameTables, used: set[str]) -> MapPlan:
     m = MapPlan(key=b.key, bundle=b, name=name, named=named, area=area, outdoor=b.map["outdoor"],
                 file=str(PurePosixPath("Maps") / f"{safe_file_name(name)}.blend"),
                 digest=hashlib.sha256((b.root / "manifest.json").read_bytes()).hexdigest(),
-                variants=variants, draws={}, roots={})
+                variants=variants, draws={}, roots={}, origin=map_origin(b))
     for n in b.nodes:
         r = n.get("renderer")
         if not r:

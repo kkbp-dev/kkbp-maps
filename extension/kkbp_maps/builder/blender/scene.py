@@ -3,8 +3,10 @@
 - A **Map Variant** is a collection asset holding every node it shows: an object per node (an empty
   where the node has no renderer or draws nothing), named as the game names it and parented as the
   bundle does, so transforms stay exact. Each object's placement is its delta transform, its own
-  Location, Rotation and Scale left at rest (ADR 0046). Its clouds or stars come with it; nodes it hides don't. Its sun
-  is in the collection and its World is a World asset of the same name (ADR 0020).
+  Location, Rotation and Scale left at rest (ADR 0046). The Map's origin is at Blender's, and its lights
+  move with it; what is shaded by position is shaded in the game's space (ADR 0047). Its clouds or stars
+  come with it; nodes it hides don't. Its sun is in the collection and its World is a World asset of the
+  same name (ADR 0020).
 - A **Prop or Structure** is a collection asset of its first Placement's nodes, its root at the origin.
 - A renderer that draws a blended material draws through a child object at the centre of its bounds,
   where Unity sorts it among the transparent renderers (ADR 0027); its node's object is then an empty.
@@ -30,6 +32,7 @@ from .nodes import Graph
 
 SOFT_SHADOW_ANGLE = math.radians(0.5)   # Unity's soft shadows have no angle; the look check sees no difference
 PROP_ASSET, PROP_KIND = "kkbp_maps_asset", "kkbp_maps_kind"
+PROP_ORIGIN = "kkbp_maps_origin"   # on a Map Variant: the game's position at Blender's origin (ADR 0047)
 PROP_LAYER = "kkbp_maps_layer"   # a renderer's Unity layer, which a light's culling mask names
 BLENDED = ("alpha", "additive")
 
@@ -234,6 +237,8 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
             made = fb.make_object(b, n, m.draws.get(i, ()), coll, parent, material_for)
             obj = objects[i] = made[0]
             made_by_node[i] = made
+            if parent is None:   # the Map's origin at Blender's (ADR 0047)
+                obj.delta_location = Vector(n["translation"]) - Vector(m.origin)
             if i in m.roots:
                 asset = plan.assets.get(m.roots[i]) or plan.left_out_assets.get(m.roots[i])
                 obj[PROP_ASSET] = m.roots[i]
@@ -255,13 +260,14 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
         water.bake_variant(b, world, shown, m.draws, made_by_node, fb, fb.images.library)
         reaches = _reaches(v["lights"], made_by_node, world)
         _link_lights(coll, [_light_object(plan.game, light_record, f"{vp.name} {light_record['type'].title()}",
-                                          reaches.get(k))
+                                          reaches.get(k), m.origin)
                             for k, light_record in enumerate(v["lights"])], v["lights"], drawers)
         w = build_world(b, as_shown, vp, fb, grade, sky_tree)
         coll["kkbp_maps_world"] = w.name
         coll["kkbp_maps_map"] = m.key
         coll["kkbp_maps_variant"] = v["id"]
         coll["kkbp_maps_times_of_day"] = list(v["times_of_day"])
+        coll[PROP_ORIGIN] = list(m.origin)
         out.append(coll)
     return out
 
@@ -305,7 +311,8 @@ def _reaches(lights: list[dict], made: dict, world: dict) -> dict[int, float]:
     return {i: reach.light_reach(tree, casts, lights[i]) for i in todo}
 
 
-def _light_object(game: str, light: dict, name: str, reach_m: float | None = None) -> bpy.types.Object | None:
+def _light_object(game: str, light: dict, name: str, reach_m: float | None = None,
+                  origin=(0.0, 0.0, 0.0)) -> bpy.types.Object | None:
     """A Unity light as a Blender one, or None for a light that adds nothing: a baked light, whose light
     is in a Lightmap Set or nowhere, and an area light, which Unity's built-in pipeline only bakes. Mixed
     lights light in realtime. Every light lights per pixel; Unity's pixel light count and render modes
@@ -332,7 +339,7 @@ def _light_object(game: str, light: dict, name: str, reach_m: float | None = Non
             data.spot_blend = look.number("spot_blend", convention.spot_blend)
     data.use_shadow = light["shadows"] != "none"
     obj = bpy.data.objects.new(name, data)
-    place(obj, light["position"] if light["type"] != "directional" else (0.0, 0.0, 0.0),
+    place(obj, Vector(light["position"]) - Vector(origin) if light["type"] != "directional" else (0.0, 0.0, 0.0),
           light["rotation"] if light["type"] != "point" else (1.0, 0.0, 0.0, 0.0))
     return obj
 

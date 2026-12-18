@@ -112,6 +112,7 @@ def collection(c):
     return {
         "objects": dict(sorted(types.items())),
         "placements": sum(1 for o in objs if PREFIX + "asset" in o),
+        "origin": [round(x, 3) for x in c[PREFIX + "origin"]] if PREFIX + "origin" in c else None,
         "lightmapped": sum(1 for o in meshes if o.get(PREFIX + "lightmap_tile", 0) > 0),
         "in_probe": sum(1 for o in meshes if o.get(PREFIX + "reflection_probe", 0) > 0),
         "no_shadow": sum(1 for o in meshes if not o.visible_shadow),

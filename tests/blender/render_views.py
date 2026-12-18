@@ -85,8 +85,9 @@ def render_all(suffix: str) -> int:
         for name, lc in layers.items():
             lc.exclude = name != coll.name
         scene.world = bpy.data.worlds[coll["kkbp_maps_world"]]
+        origin = Vector(coll.get("kkbp_maps_origin", (0.0, 0.0, 0.0)))   # Capture Views are in the game's space (ADR 0047)
         for v in mine:
-            pos, target = Vector(v["position"]), Vector(v["target"])
+            pos, target = Vector(v["position"]) - origin, Vector(v["target"]) - origin
             cam.location = pos
             cam.rotation_euler = (target - pos).to_track_quat("-Z", "Y").to_euler()
             cam.data.angle = math.radians(v["fov"])

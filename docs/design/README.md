@@ -43,7 +43,7 @@ Numbered so code and reviews can point at them. Each says what holds now.
 - **D19 Blender 5.2 LTS** is the minimum; every check runs on it and on the latest release.
 - **D20 Game content is never committed** (ADR 0007).
 - **D21 Files out.** Textures are written as PNG; HDR lightmaps and cubemaps as EXR. An optional size limit scales textures down.
-- **D22 Studio Maps.** A Studio Map is a Map of its own only when its geometry hash differs from the story Map's.
+- **D22 Studio Maps.** A Studio Map is a Map of its own only when its geometry hash differs from the story Map's. A Map with one root is built around it, as Studio places it, so KKS's story Maps leave their spots on the island (ADR 0047).
 - **D23 Developer tools are Python**, not shell scripts, so they run on all three platforms.
 - **D24 Camera settings.** The game camera's tonemapper, exposure and sun shafts aren't in the map files. The capture plugin reads them once per Game, and they are kept in the repository as Game data, one Camera Profile per game camera (ADR 0010). Each Map names the Camera Profile that shows it.
 - **D25 The Map Bundle** is in Blender's space (ADR 0011), names meshes, materials and textures by Content Hash (ADR 0012), and is checked by `bundle/`'s own validator (ADR 0013). Its Schema Version is `0.x`, matched exactly, until the contract covers every Game (ADR 0014, amended by ADR 0030). See [map-bundle.md](map-bundle.md).
@@ -96,3 +96,4 @@ Numbered so code and reviews can point at them. Each says what holds now.
 - [0044 A built-in Plane drawn with a material is carried](../adr/0044-a-built-in-plane-drawn-with-a-material-is-carried.md)
 - [0045 A Map Variant without a game thumbnail gets a rendered preview](../adr/0045-a-map-variant-without-a-game-thumbnail-gets-a-rendered-preview.md)
 - [0046 An object keeps where the game put it in its delta transform](../adr/0046-an-object-keeps-where-the-game-put-it-in-its-delta-transform.md)
+- [0047 A Map with one root is built around it](../adr/0047-a-map-with-one-root-is-built-around-it.md)

@@ -25,6 +25,7 @@ import bpy
 
 from .. import look, shaders
 from ..games import light_convention
+from ..plan import map_origin
 from ..reach import match_distance
 from .nodes import Graph, io, new_group
 
@@ -464,6 +465,14 @@ FOAM_BAND = 1.0
 FOAM_ALBEDO = 0.8
 
 
+def game_position(g: Graph, bundle):
+    """The shaded point in the game's space, for what the game lays out in world space (waves, foam, depth
+    images, reflection boxes, height fog): Blender's position plus the Map's origin (ADR 0047)."""
+    pos = (g.node("ShaderNodeNewGeometry"), "Position")
+    origin = map_origin(bundle)
+    return g.vmath("ADD", pos, origin) if any(origin) else pos
+
+
 def _water_waves(g: Graph, bundle, m, images, gain: float = 1.0):
     """A NatureManufacture river's normal map (_WaterNormal, xy in alpha and green as Unity's DXT5nm),
     scaled by _NormalScale and `gain`, as a world normal of water lying flat, the map laid out in world
@@ -474,7 +483,7 @@ def _water_waves(g: Graph, bundle, m, images, gain: float = 1.0):
         return None
     img = images.get(bundle, slot["texture"])
     size = look.number("ripple_size", RIPPLE_SIZE)
-    uv = g.vmath("MULTIPLY", (g.node("ShaderNodeNewGeometry"), "Position"), (1.0 / size, 1.0 / size, 0.0))
+    uv = g.vmath("MULTIPLY", game_position(g, bundle), (1.0 / size, 1.0 / size, 0.0))
     tex = g.node("ShaderNodeTexImage", image=img, interpolation="Linear", extension="REPEAT", Vector=uv)
     k = m["floats"].get("_NormalScale", 1.0) * gain
     x = g.math("MULTIPLY", g.math("MULTIPLY_ADD", (tex, "Alpha"), 2.0, -1.0), k)
@@ -493,7 +502,7 @@ def _lux_waves(g: Graph, bundle, m, images):
         return None
     img = images.get(bundle, slot["texture"])
     tiling, scale, turn = vec["_BumpTiling"], vec.get("_BumpScale", [1.0, 1.0, 1.0]), vec.get("_BumpRotation", [0.0] * 3)
-    pos = (g.node("ShaderNodeNewGeometry"), "Position")
+    pos = game_position(g, bundle)
     overall = tiling[3] if len(tiling) > 3 else 1.0   # _BumpTiling.w scales all three, as _BumpSpeed.w their speeds
     xs, ys = [], []
     for layer in range(3):
@@ -523,7 +532,7 @@ def _water_foam(g: Graph, bundle, m, images, depth, baked):
         return None
     img = images.get(bundle, slot["texture"])
     tiling = m["floats"].get("_FoamTiling", 1.0)
-    uv = g.vmath("MULTIPLY", (g.node("ShaderNodeNewGeometry"), "Position"), (tiling, tiling, 0.0))
+    uv = g.vmath("MULTIPLY", game_position(g, bundle), (tiling, tiling, 0.0))
     tex = g.node("ShaderNodeTexImage", image=img, interpolation="Linear", extension="REPEAT", Vector=uv)
     shore = g.math("SUBTRACT", 1.0, g.math("DIVIDE", depth, FOAM_BAND), clamp=True)
     edge = g.math("MULTIPLY", shore, shore)
@@ -733,7 +742,7 @@ def variant_light(bundle, variant: dict, name: str, images: Images, grade) -> bp
 
     lit = g.vmath("ADD", g.vmath("ADD", (i, "Direct"), diffuse), spec)
     lit = _fog(g, variant["fog"], lit, (i, "Additive"))
-    lit = _height_fog(g, variant, lit, (i, "Opaque"))
+    lit = _height_fog(g, variant, lit, (i, "Opaque"), game_position(g, bundle))
     g.link(lit, (o, "Ungraded"))
     g.link(g.group(grade, Color=lit) if grade is not None else lit, (o, "Color"))
     over = g.vmath("MAXIMUM", g.vmath("SUBTRACT", lit, (1.0, 1.0, 1.0)), (0.0, 0.0, 0.0)) if grade is not None else None
@@ -847,7 +856,7 @@ def _reflection(g, bundle, variant, images, n, view, geo, perceptual):
     for k, probe in enumerate(refl["probes"], start=1):
         direction = r
         if probe["box_projection"]:
-            direction = _box_project(g, r, (geo, "Position"), probe)
+            direction = _box_project(g, r, game_position(g, bundle), probe)
         sample = g.vmath("SCALE", _env_sample(g, bundle, images, probe["texture"], direction, mip),
                          scale=probe["intensity"])
         chosen = g.math("COMPARE", probe_index, float(k), 0.25)
@@ -887,7 +896,7 @@ def _fog(g, fog: dict, lit, additive):
     return g.mix(f, color, lit)
 
 
-def _height_fog(g, variant: dict, lit, opaque):
+def _height_fog(g, variant: dict, lit, opaque, position):
     """The camera's height fog (ADR 0028), as Unity's GlobalFog draws it over the opaque surfaces after
     they are drawn (ComputeHalfSpace, height only): with C the camera, P the surface, V = P − C and F the
     fog's top, k = 1 if C is at or below F, c1 = k(P·F + C·F), c2 = (1 − 2k)·P·F,
@@ -899,7 +908,7 @@ def _height_fog(g, variant: dict, lit, opaque):
     geo = g.node("ShaderNodeNewGeometry")
     dist = (g.node("ShaderNodeCameraData"), "View Distance")
     toward = g.node("ShaderNodeSeparateXYZ", Vector=g.vmath("NORMALIZE", (geo, "Incoming")))
-    p_f = g.math("SUBTRACT", (g.node("ShaderNodeSeparateXYZ", Vector=(geo, "Position")), "Z"), h["top"])
+    p_f = g.math("SUBTRACT", (g.node("ShaderNodeSeparateXYZ", Vector=position), "Z"), h["top"])
     v_f = g.math("MULTIPLY", g.math("MULTIPLY", (toward, "Z"), dist), -1.0)       # V·F, V from camera to surface
     c_f = g.math("SUBTRACT", p_f, v_f)                                             # C·F
     k = g.math("LESS_THAN", c_f, 1e-9)

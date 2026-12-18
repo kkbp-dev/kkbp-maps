@@ -112,6 +112,7 @@ def collection(c):
     return {
         "objects": dict(sorted(types.items())),
         "placements": sum(1 for o in objs if PREFIX + "asset" in o),
+        "origin": [round(x, 3) for x in c[PREFIX + "origin"]] if PREFIX + "origin" in c else None,
         "lightmapped": sum(1 for o in meshes if o.get(PREFIX + "lightmap_tile", 0) > 0),
         "in_probe": sum(1 for o in meshes if o.get(PREFIX + "reflection_probe", 0) > 0),
         "no_shadow": sum(1 for o in meshes if not o.visible_shadow),
@@ -130,6 +131,20 @@ def file_browser_folders() -> int:
 def _found(filepath: str) -> bool:
     """Whether an image's file is where its saved path, read from the saved .blend, points."""
     return Path(bpy.path.abspath(filepath)).is_file()
+
+
+def relationship_lines() -> int:
+    """How many 3D Viewports in the file's screens show Relationship Lines: 0, since the Builder turns
+    them off."""
+    return sum(1 for screen in bpy.data.screens for area in screen.areas for space in area.spaces
+               if space.type == "VIEW_3D" and space.overlay.show_relationship_lines)
+
+
+def not_at_rest() -> list[str]:
+    """Objects whose own Location, Rotation or Scale isn't at rest: the game's placement is in the delta
+    transform (ADR 0046). Cameras are the user's to place."""
+    return sorted(o.name for o in bpy.data.objects if o.type != "CAMERA" and (
+        any(o.location) or tuple(o.rotation_quaternion) != (1.0, 0.0, 0.0, 0.0) or any(abs(v - 1.0) > 0 for v in o.scale)))
 
 
 def summarize(cats: dict) -> dict:
@@ -151,7 +166,8 @@ def summarize(cats: dict) -> dict:
     return {
         "scene": {"engine": bpy.context.scene.render.engine, "view_transform": bpy.context.scene.view_settings.view_transform,
                   "world": bpy.context.scene.world.name if bpy.context.scene.world else None,
-                  "file_browser_folders": file_browser_folders()},
+                  "file_browser_folders": file_browser_folders(), "relationship_lines": relationship_lines(),
+                  "not_at_rest": not_at_rest()},
         "assets": {f"{type(idb).__name__} {idb.name}": asset(idb, cats)
                    for idb in list(bpy.data.collections) + list(bpy.data.worlds) if idb.asset_data},
         "collections": {c.name: collection(c) for c in bpy.data.collections},

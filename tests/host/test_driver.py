@@ -143,10 +143,26 @@ def test_this_process_is_alive_and_a_finished_one_isnt():
 
 
 def test_the_estimate_grows_with_the_maps():
-    disk, seconds = driver.estimate([72 * 2**20, 31 * 2**20])
-    assert disk == int(103 * 2**20 * driver.DISK_PER_BYTE)
+    disk, seconds = driver.estimate("KK", [72 * 2**20, 31 * 2**20])
+    assert disk == int(103 * 2**20 * driver.RATES["KK"].disk_per_byte)
     assert 90 < seconds < 120
-    assert driver.estimate([]) == (0, 0.0)
+    assert driver.estimate("KK", []) == (0, 0.0)
+
+
+def test_the_estimate_is_measured_per_game():
+    """KKS's Maps read shared bundles their size doesn't count: every KKS Map, 2658 MB, took 77 min and 9.1 GB."""
+    disk, seconds = driver.estimate("KKS", [2658 * 2**20 // 104] * 104)
+    assert 8.5e9 < disk < 9.5e9 and 70 * 60 < seconds < 85 * 60
+    assert driver.estimate("KKS", [2**20])[0] > driver.estimate("KK", [2**20])[0]
+
+
+def test_the_panel_lists_kk_maps_in_kks_last_in_studios_order():
+    listed = [{"key": "map/scene/beach", "list_numbers": [5]},
+              {"key": "studio/map/park", "from_kk": True, "list_numbers": [40]},
+              {"key": "studio/map/1f", "from_kk": True, "list_numbers": [1]},
+              {"key": "studio/map/beach_studio", "from_kk": False, "list_numbers": [70]}]
+    assert [m["key"] for m in driver.panel_order(listed)] == [
+        "map/scene/beach", "studio/map/beach_studio", "studio/map/1f", "studio/map/park"]
 
 
 @pytest.mark.skipif(not GAME.is_dir(), reason="no KK install")

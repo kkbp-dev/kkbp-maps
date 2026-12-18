@@ -131,13 +131,14 @@ def fill_maps(listed: dict):
         tables = NameTables.load(listed["game"])
     except Exception:
         tables = None
-    for m in listed["maps"]:
+    for m in driver.panel_order(listed["maps"]):
         item = items.add()
         item.key = m["key"]
         item.name = (tables.map_name(m["key"]) if tables else None) or (m["list_names"] or [m["key"]])[0]
         item.studio_only = m["lists"] == ["studio"]
         item.megabytes = m["bytes"] / 2**20
-        item.selected = True
+        item.from_kk = bool(m.get("from_kk"))
+        item.selected = not item.from_kk
     if listed.get("missing"):
         s.list_error = f"{len(listed['missing'])} listed Maps aren't installed and are left out"
 

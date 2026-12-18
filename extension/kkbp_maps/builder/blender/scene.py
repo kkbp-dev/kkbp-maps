@@ -2,8 +2,11 @@
 
 - A **Map Variant** is a collection asset holding every node it shows: an object per node (an empty
   where the node has no renderer or draws nothing), named as the game names it and parented as the
-  bundle does, so transforms stay exact. Its clouds or stars come with it; nodes it hides don't. Its sun
-  is in the collection and its World is a World asset of the same name (ADR 0020).
+  bundle does, so transforms stay exact. Each object's placement is its delta transform, its own
+  Location, Rotation and Scale left at rest (ADR 0046). The Map's origin is at Blender's, and its lights
+  move with it; what is shaded by position is shaded in the game's space (ADR 0047). Its clouds or stars
+  come with it; nodes it hides don't. Its sun is in the collection and its World is a World asset of the
+  same name (ADR 0020).
 - A **Prop or Structure** is a collection asset of its first Placement's nodes, its root at the origin.
 - A renderer that draws a blended material draws through a child object at the centre of its bounds,
   where Unity sorts it among the transparent renderers (ADR 0027); its node's object is then an empty.
@@ -29,6 +32,7 @@ from .nodes import Graph
 
 SOFT_SHADOW_ANGLE = math.radians(0.5)   # Unity's soft shadows have no angle; the look check sees no difference
 PROP_ASSET, PROP_KIND = "kkbp_maps_asset", "kkbp_maps_kind"
+PROP_ORIGIN = "kkbp_maps_origin"   # on a Map Variant: the game's position at Blender's origin (ADR 0047)
 PROP_LAYER = "kkbp_maps_layer"   # a renderer's Unity layer, which a light's culling mask names
 BLENDED = ("alpha", "additive")
 
@@ -125,10 +129,7 @@ class FileBuilder:
         if mesh is None:
             obj.empty_display_type = "PLAIN_AXES"
             obj.empty_display_size = 0.25
-        obj.rotation_mode = "QUATERNION"
-        obj.location = node["translation"]
-        obj.rotation_quaternion = node["rotation"]
-        obj.scale = node["scale"]
+        place(obj, node["translation"], node["rotation"], node["scale"])
         collection.objects.link(obj)
         if parent is not None:
             obj.parent = parent
@@ -138,7 +139,7 @@ class FileBuilder:
             first = bpy.data.objects.new(f"{node['name']} blended", mesh)
             collection.objects.link(first)
             first.parent = obj
-            first.location = centre
+            place(first, centre)
             first["kkbp_maps_sorting"] = True
             out = [obj, first]
         elif mesh is None:
@@ -146,7 +147,10 @@ class FileBuilder:
         else:
             first = obj
             out = [obj]
+        mirror_slots: list[int] = []
         for k, assigned in enumerate(passes(r["draws"], tiers)):
+            if k == 0:
+                mirror_slots = [i for i, (_, t) in assigned.items() if t is not None and t.model == "mirror"]
             target = first
             if k:
                 target = bpy.data.objects.new(f"{node['name']} pass {k + 1}", mesh)
@@ -166,7 +170,52 @@ class FileBuilder:
                 target.visible_camera = target.visible_diffuse = target.visible_glossy = False
                 target.visible_transmission = target.visible_volume_scatter = False
                 target.hide_select = True
+        if mirror_slots:
+            probe = mirror_probe(first, mirror_slots, collection)
+            if probe is not None:
+                out.append(probe)
         return out
+
+
+MIRROR_PROBE_DISTANCE = 0.05   # m in front of and behind a mirror that its planar probe reaches
+
+
+def mirror_probe(obj, slots: list[int], collection) -> bpy.types.Object | None:
+    """A planar light probe over the faces of a mirror's material slots, so EEVEE draws a sharp reflection
+    on them (ADR 0048); Cycles needs none. Its plane is the faces' area-weighted normal through the centre
+    of their bounds, its size their extent; a child of the mirror's object."""
+    mesh = obj.data
+    polys = [p for p in mesh.polygons if p.material_index in slots]
+    if not polys:
+        return None
+    normal = sum((p.normal * p.area for p in polys), Vector())
+    if normal.length < 1e-9:
+        return None
+    turn = normal.normalized().to_track_quat("Z", "Y")
+    back = turn.inverted()
+    points = [back @ mesh.vertices[v].co for p in polys for v in p.vertices]
+    lo = Vector(min(q[a] for q in points) for a in range(3))
+    hi = Vector(max(q[a] for q in points) for a in range(3))
+    centre = turn @ ((lo + hi) / 2)
+    half = (hi - lo) / 2
+    data = bpy.data.lightprobes.new(f"{obj.name} mirror", "PLANE")
+    data.influence_distance = MIRROR_PROBE_DISTANCE
+    probe = bpy.data.objects.new(f"{obj.name} mirror", data)
+    collection.objects.link(probe)
+    probe.parent = obj
+    place(probe, centre, turn, (max(half.x, 1e-3), max(half.y, 1e-3), 1.0))
+    probe["kkbp_maps_mirror"] = True
+    return probe
+
+
+def place(obj, location=(0.0, 0.0, 0.0), rotation=(1.0, 0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):
+    """Places an object in its delta transform, leaving its own Location, Rotation and Scale at rest, so
+    clearing them (Alt+G, Alt+R, Alt+S) puts it back where the game placed it (ADR 0046)."""
+    obj.rotation_mode = "QUATERNION"
+    obj.location, obj.rotation_quaternion, obj.scale = (0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0), (1.0, 1.0, 1.0)
+    obj.delta_location = location
+    obj.delta_rotation_quaternion = rotation
+    obj.delta_scale = scale
 
 
 def _keep_wind(obj, bundle, node: dict):
@@ -226,6 +275,8 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
             made = fb.make_object(b, n, m.draws.get(i, ()), coll, parent, material_for)
             obj = objects[i] = made[0]
             made_by_node[i] = made
+            if parent is None:   # the Map's origin at Blender's (ADR 0047)
+                obj.delta_location = Vector(n["translation"]) - Vector(m.origin)
             if i in m.roots:
                 asset = plan.assets.get(m.roots[i]) or plan.left_out_assets.get(m.roots[i])
                 obj[PROP_ASSET] = m.roots[i]
@@ -247,13 +298,14 @@ def build_map(plan: LibraryPlan, m: MapPlan, fb: FileBuilder) -> list[bpy.types.
         water.bake_variant(b, world, shown, m.draws, made_by_node, fb, fb.images.library)
         reaches = _reaches(v["lights"], made_by_node, world)
         _link_lights(coll, [_light_object(plan.game, light_record, f"{vp.name} {light_record['type'].title()}",
-                                          reaches.get(k))
+                                          reaches.get(k), m.origin)
                             for k, light_record in enumerate(v["lights"])], v["lights"], drawers)
         w = build_world(b, as_shown, vp, fb, grade, sky_tree)
         coll["kkbp_maps_world"] = w.name
         coll["kkbp_maps_map"] = m.key
         coll["kkbp_maps_variant"] = v["id"]
         coll["kkbp_maps_times_of_day"] = list(v["times_of_day"])
+        coll[PROP_ORIGIN] = list(m.origin)
         out.append(coll)
     return out
 
@@ -297,7 +349,8 @@ def _reaches(lights: list[dict], made: dict, world: dict) -> dict[int, float]:
     return {i: reach.light_reach(tree, casts, lights[i]) for i in todo}
 
 
-def _light_object(game: str, light: dict, name: str, reach_m: float | None = None) -> bpy.types.Object | None:
+def _light_object(game: str, light: dict, name: str, reach_m: float | None = None,
+                  origin=(0.0, 0.0, 0.0)) -> bpy.types.Object | None:
     """A Unity light as a Blender one, or None for a light that adds nothing: a baked light, whose light
     is in a Lightmap Set or nowhere, and an area light, which Unity's built-in pipeline only bakes. Mixed
     lights light in realtime. Every light lights per pixel; Unity's pixel light count and render modes
@@ -324,11 +377,8 @@ def _light_object(game: str, light: dict, name: str, reach_m: float | None = Non
             data.spot_blend = look.number("spot_blend", convention.spot_blend)
     data.use_shadow = light["shadows"] != "none"
     obj = bpy.data.objects.new(name, data)
-    obj.rotation_mode = "QUATERNION"
-    if light["type"] != "point":
-        obj.rotation_quaternion = light["rotation"]
-    if light["type"] != "directional":
-        obj.location = light["position"]
+    place(obj, Vector(light["position"]) - Vector(origin) if light["type"] != "directional" else (0.0, 0.0, 0.0),
+          light["rotation"] if light["type"] != "point" else (1.0, 0.0, 0.0, 0.0))
     return obj
 
 
@@ -412,9 +462,7 @@ def build_asset(plan: LibraryPlan, asset, fb: FileBuilder, base_cache: dict, gra
         parent = objects.get(n["parent"]) if i != root else None
         obj = fb.make_object(b, n, m.draws.get(i, ()), coll, parent, material_for)[0]
         if i == root:
-            obj.location = (0.0, 0.0, 0.0)
-            obj.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
-            obj.scale = (1.0, 1.0, 1.0)
+            place(obj)
             obj[PROP_ASSET] = asset.hash
             obj[PROP_KIND] = asset.kind
         objects[i] = obj

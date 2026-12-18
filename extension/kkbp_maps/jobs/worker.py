@@ -57,6 +57,8 @@ def list_result(install) -> dict:
         "key": m.key,
         "lists": sorted(m.lists),
         "list_names": [e.name for e in m.entries],
+        "list_numbers": [e.no for e in m.entries],
+        "from_kk": m.from_kk,
         "outdoor": m.outdoor,
         "camera": camera_profile(install, m),
         "bytes": m.bundle.stat().st_size,

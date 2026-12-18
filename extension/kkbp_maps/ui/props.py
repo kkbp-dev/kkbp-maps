@@ -32,9 +32,9 @@ class KKBPMapsPreferences(bpy.types.AddonPreferences):
     bl_idname = __package__.rpartition(".")[0]
 
     game_folder: StringProperty(name="Game Folder", subtype="DIR_PATH", update=_game_changed,
-                                description="The folder of your KK install, the one that holds Koikatu_Data and abdata")
+                                description="The folder of your KK or KKS install, the one that holds abdata")
     output_folder: StringProperty(name="Output Folder", subtype="DIR_PATH",
-                                  description="Where the Map Library (KK Maps) and its Map Bundles go")
+                                  description="Where the Map Library (KK Maps or KKS Maps) and its Map Bundles go")
 
     def draw(self, context):
         layout = self.layout
@@ -49,6 +49,7 @@ class KKBPMapsMap(bpy.types.PropertyGroup):
     name: StringProperty()
     selected: BoolProperty(name="Build", default=True)
     studio_only: BoolProperty()
+    from_kk: BoolProperty()   # a KK Map in KKS: listed last, not chosen at first
     megabytes: FloatProperty()
 
 

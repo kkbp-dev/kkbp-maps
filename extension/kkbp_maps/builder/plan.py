@@ -98,6 +98,7 @@ class MapPlan:
     renderer_notes: Counter = field(default_factory=Counter)  # (note) -> renderers, for the Build Report
     twins: list[str] = field(default_factory=list)         # Maps of the same geometry, kept as this one (D22)
     variant_notes: Counter = field(default_factory=Counter)   # (note) -> Map Variants, for the Build Report
+    origin: tuple[float, float, float] = (0.0, 0.0, 0.0)     # the game's position at Blender's origin (ADR 0047)
 
     @property
     def catalog(self) -> str:
@@ -116,6 +117,11 @@ class LibraryPlan:
     left_out_assets: dict[str, AssetPlan]  # Candidates with nothing drawn
     grades: list[tuple[str, str, str]]     # (LUT texture id, LUT name, Map key) of each distinct Grade
     camera: str | None = None              # a Camera Profile for every Map instead of each Map's own
+    preview_cameras: dict = field(default_factory=dict)   # Map key -> PreviewCamera (ADR 0045)
+
+    def preview_camera_of(self, m: "MapPlan"):
+        """Map m's Preview Camera, or one of its twins' (D22), or None for the automatic viewpoint."""
+        return next((self.preview_cameras[k] for k in [m.key, *m.twins] if k in self.preview_cameras), None)
 
     def camera_of(self, m: "MapPlan") -> str:
         """The Camera Profile that shows Map m."""
@@ -171,6 +177,11 @@ class LibraryPlan:
     def map_of(self, key: str) -> MapPlan:
         return next(m for m in self.maps if m.key == key)
 
+    def twin_of(self, key: str) -> MapPlan | None:
+        """The Map that a Map of the same geometry is built as (D22), or None if `key` is a Map of its own.
+        The Build still runs a step for it, since only the plan knows it is a twin."""
+        return next((m for m in self.maps if key in m.twins), None)
+
     def tags(self, asset: AssetPlan) -> list[str]:
         maps = [self.map_of(k).name for k in asset.maps]
         places = ["Outdoor" if o else "Indoor" for o in sorted(asset.outdoor, reverse=True)]
@@ -213,7 +224,8 @@ def trilight_sh(ambient: dict) -> list[float]:
     return out
 
 
-def plan_library(bundles: list[Bundle], tables: NameTables, camera: str | None = None) -> LibraryPlan:
+def plan_library(bundles: list[Bundle], tables: NameTables, camera: str | None = None,
+                 preview_cameras: dict | None = None) -> LibraryPlan:
     """The plan for one Game's Map Library; `bundles` in build order, all of one Game. `camera` shows
     every Map through that Camera Profile instead of its own (the look check builds Studio's view)."""
     games = {b.game for b in bundles}
@@ -262,7 +274,7 @@ def plan_library(bundles: list[Bundle], tables: NameTables, camera: str | None =
             asset.outdoor.add(m.outdoor)
             for root in c["placements"]:
                 m.roots[root] = key
-    return LibraryPlan(game, tables, maps, assets, left_out, list(grades.values()), camera)
+    return LibraryPlan(game, tables, maps, assets, left_out, list(grades.values()), camera, preview_cameras or {})
 
 
 def match_batched(bundles: list[Bundle]) -> dict[str, str]:
@@ -308,6 +320,14 @@ def candidate_keys(b: Bundle, canonical: dict[str, str]) -> list[str]:
     return [shapes[c["placements"][0]] for c in b.candidates]
 
 
+def map_origin(b: Bundle) -> tuple[float, float, float]:
+    """The position in the game's space that a built Map puts at Blender's origin: its root's, where every
+    node hangs from one root, else the game's own origin. KKS lays its story Maps out on one island, each
+    from a root placed where it lies there, and Studio's copies of them put that root at 0 (ADR 0047)."""
+    roots = [n for n in b.nodes if n["parent"] is None]
+    return tuple(float(v) for v in roots[0]["translation"]) if len(roots) == 1 else (0.0, 0.0, 0.0)
+
+
 def _plan_map(b: Bundle, tables: NameTables, used: set[str]) -> MapPlan:
     name = tables.map_name(b.key)
     named = name is not None
@@ -325,7 +345,7 @@ def _plan_map(b: Bundle, tables: NameTables, used: set[str]) -> MapPlan:
     m = MapPlan(key=b.key, bundle=b, name=name, named=named, area=area, outdoor=b.map["outdoor"],
                 file=str(PurePosixPath("Maps") / f"{safe_file_name(name)}.blend"),
                 digest=hashlib.sha256((b.root / "manifest.json").read_bytes()).hexdigest(),
-                variants=variants, draws={}, roots={})
+                variants=variants, draws={}, roots={}, origin=map_origin(b))
     for n in b.nodes:
         r = n.get("renderer")
         if not r:

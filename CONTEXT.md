@@ -42,6 +42,10 @@ _Avoid_: map root, wrapper, group
 A Map listed in a Game's Studio rather than its story or free mode. It is a Map of its own only when its geometry differs from the story Map's.
 _Avoid_: studio scene, studio stage
 
+**KK Map in KKS**:
+A Map KKS's Studio carries over from KK and lists under a category of its own. The panel lists these after the Game's own Maps, prefixed [KK port], and leaves them unticked.
+_Avoid_: legacy map
+
 ### The Map Bundle
 
 **Map Bundle**:
@@ -161,6 +165,10 @@ _Avoid_: sample map, test map, fixture
 **Reference Capture**:
 A frame the running game renders of a Map Variant from a Capture View, made only by developers, that a Blender render of the same Map Variant is compared with.
 _Avoid_: screenshot, ground truth
+
+**Preview Camera**:
+The camera a Map Variant's preview is rendered from where the game gives it no thumbnail, set by hand per Map and kept in the repository as Game data. A Map without one is rendered from a viewpoint the Builder finds in it.
+_Avoid_: thumbnail camera, Capture View (that one is for the look check)
 
 **Capture View**:
 A fixed camera for one Map Variant, its position, target and field of view in Blender's space, kept in the repository as data, from which a Reference Capture is taken and the Blender render made.

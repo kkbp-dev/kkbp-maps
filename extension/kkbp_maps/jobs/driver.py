@@ -295,20 +295,42 @@ def list_maps(python: str, game_folder: str, site: list[str], result: Path, *, t
     return {"error": f"Listing the Maps failed: {tail[0]}"}
 
 
+def panel_order(maps: list[dict]) -> list[dict]:
+    """The listed Maps in the panel's order: the Game's own first, in the listing's order, then the KK Maps
+    in KKS, in Studio's order."""
+    own = [m for m in maps if not m.get("from_kk")]
+    kk = sorted((m for m in maps if m.get("from_kk")), key=lambda m: (m.get("list_numbers") or [0])[0])
+    return own + kk
+
+
 # --- estimates --------------------------------------------------------------------------------------
 
-# Measured on a Build of every KK Map (43 Maps, 1137 MB of Scene Bundles, 21 min on Blender 5.2.2):
-# extraction took about 0.6 s per MB of Scene Bundle, the Map files and the asset files with their
-# previews about 0.3 s per MB, plus about 5 s for Blender to start each step; the Bundle Folder and
-# the Map Library took 1.9 times the Scene Bundles' size.
-EXTRACT_S_PER_MB, BUILD_S_PER_MB, BLENDER_START_S, DISK_PER_BYTE = 0.6, 0.3, 5.0, 1.9
+BLENDER_START_S = 5.0   # for Blender to start each step
 
 
-def estimate(sizes: list[int]) -> tuple[int, float]:
-    """(bytes of disk, seconds) a Build of Maps with these Scene Bundle sizes takes, roughly."""
+@dataclass(frozen=True)
+class Rates:
+    extract_s_per_mb: float   # extracting, per MB of Scene Bundle
+    build_s_per_mb: float     # the Map files and the asset files with their previews, per MB
+    disk_per_byte: float      # the Bundle Folder and the Map Library, per byte of Scene Bundle
+
+
+# Per Game id, measured on Blender 5.2.2, Linux. A KKS Map also reads the shared bundles its Scene Bundle
+# points into, which its size doesn't count, so it takes longer and more disk per MB.
+RATES = {
+    # every KK Map: 43 Maps, 1137 MB of Scene Bundles, 21 min, 2.1 GB (2026-11-25)
+    "KK": Rates(0.6, 0.3, 1.9),
+    # every KKS Map: 104 Maps, 2658 MB of Scene Bundles, 77 min, 9.1 GB (2026-12-17)
+    "KKS": Rates(0.66, 0.87, 3.3),
+}
+
+
+def estimate(game: str, sizes: list[int]) -> tuple[int, float]:
+    """(bytes of disk, seconds) a Build of this Game's Maps with these Scene Bundle sizes takes, roughly."""
+    r = RATES.get(game, RATES["KKS"])
     mb = sum(sizes) / 2**20
-    seconds = mb * (EXTRACT_S_PER_MB + BUILD_S_PER_MB) + BLENDER_START_S * (len(sizes) + 2) if sizes else 0.0
-    return int(sum(sizes) * DISK_PER_BYTE), seconds
+    seconds = mb * (r.extract_s_per_mb + r.build_s_per_mb) + BLENDER_START_S * (len(sizes) + 2) if sizes else 0.0
+    return int(sum(sizes) * r.disk_per_byte), seconds
 
 
 # --- the platform ---------------------------------------------------------------------------------

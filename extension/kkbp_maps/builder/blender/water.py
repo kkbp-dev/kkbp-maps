@@ -28,6 +28,9 @@ TINT_OUTPUT = "Water Transmission Tint"
 REFRACT_OUTPUT = "Water Refraction Normal"
 WATER_IOR = 1.33       # what the see-through part refracts by, through the water's normal
 REFRACTION_THICKNESS = 1.0   # metres: EEVEE's slab thickness for the refracted ray
+TRACE_THICKNESS = 1.0   # metres: how far behind the depth buffer a traced ray still hits; at EEVEE's 0.1 the
+                        # rays through a stream a few tens of cm deep miss its bed and fall back to the World,
+                        # which lights nothing in a Map file, so the water drew black
 SIGHT_STEPS = (0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0)   # metres out the line of sight is marched
 FACING_UP = 0.9        # the least share of a water surface's area that faces up for its depth to be measured
 _DRAWN_OPAQUE = ("opaque", "cutout")
@@ -115,7 +118,7 @@ def bake_variant(b, world, shown: set[int], draws: dict, made: dict, fb, folder)
             if o.type == "MESH":
                 for slot in o.material_slots:
                     if slot.material is not None:
-                        slot.material = _hooked(slot.material, image, rect, fb, open_water)
+                        slot.material = _hooked(b, slot.material, image, rect, fb, open_water)
 
 
 def _bake(surface, w_lo, w_hi, ground, ground_bounds, fb, folder):
@@ -177,7 +180,7 @@ def _under_land(ground, point) -> bool:
     return up is not None and normal.z > 0.0
 
 
-def _hooked(mat, image, rect, fb, open_water: bool = False):
+def _hooked(b, mat, image, rect, fb, open_water: bool = False):
     """The material with the depth image feeding its Base Material's depth input; a copy where the
     material already takes another depth image."""
     group = next((n for n in mat.node_tree.nodes if n.type == "GROUP" and n.node_tree is not None
@@ -196,10 +199,11 @@ def _hooked(mat, image, rect, fb, open_water: bool = False):
     _refract(mat, group)
     if image is None:
         return mat
+    from .materials import game_position
     from .nodes import Graph
     g = Graph(mat.node_tree)
     x0, y0, w, h = rect
-    pos = (g.node("ShaderNodeNewGeometry"), "Position")
+    pos = game_position(g, b)   # the depth image is laid out in the game's space
     uv = g.vmath("MULTIPLY_ADD", pos, (1.0 / w, 1.0 / h, 0.0), (-x0 / w, -y0 / h, 0.0))
     depth = _sample(g, image, uv)
     if open_water:

@@ -344,8 +344,8 @@
     "worst_tile": 0.2981
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.123,
-    "p95_de": 9.812,
+    "mean_de": 3.041,
+    "p95_de": 9.68,
     "worst_tile": 0.2256
    },
    "map/scene/park/day/studio": {
@@ -700,8 +700,8 @@
     "worst_tile": 0.2983
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.121,
-    "p95_de": 9.807,
+    "mean_de": 3.039,
+    "p95_de": 9.674,
     "worst_tile": 0.2255
    },
    "map/scene/park/day/studio": {
@@ -1056,8 +1056,8 @@
     "worst_tile": 0.2978
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.209,
-    "p95_de": 10.11,
+    "mean_de": 3.127,
+    "p95_de": 10.03,
     "worst_tile": 0.2252
    },
    "map/scene/park/day/studio": {
@@ -1412,8 +1412,8 @@
     "worst_tile": 0.2979
    },
    "map/scene/park/day/eye-90": {
-    "mean_de": 3.208,
-    "p95_de": 10.11,
+    "mean_de": 3.126,
+    "p95_de": 10.031,
     "worst_tile": 0.2251
    },
    "map/scene/park/day/studio": {

@@ -46,6 +46,19 @@ def test_one_map(tmp_path):
                        DESK: desk.hash, DESK2: desk.hash}
 
 
+def test_a_map_with_one_root_puts_it_at_the_origin(tmp_path):
+    def on_the_island(b):   # as KKS places a story Map on its island
+        b.nodes[ROOT]["translation"] = [54.0, 68.0, 0.5]
+    assert plan_library([bundle(tmp_path, change=on_the_island)], TABLES).maps[0].origin == (54.0, 68.0, 0.5)
+
+
+def test_a_map_with_more_roots_keeps_the_games_origin(tmp_path):
+    def two_roots(b):
+        b.nodes[ROOT]["translation"] = [54.0, 68.0, 0.0]
+        b.add_node("a_floor", None, translation=(3.0, 0.0, 0.0))
+    assert plan_library([bundle(tmp_path, change=two_roots)], TABLES).maps[0].origin == (0.0, 0.0, 0.0)
+
+
 def test_a_thumbnail_for_any_time_of_day_is_used(tmp_path):
     def night_only(b):
         b.map["thumbnails"][0]["times_of_day"] = ["night"]
@@ -86,17 +99,38 @@ def test_overrides_change_the_kind(tmp_path):
 
 
 def test_skipped_shaders(tmp_path):
-    def mirror(b):
-        b.materials["desk"]["shader"] = "FX/MirrorReflection_Transparent"
-    p = plan_library([bundle(tmp_path, change=mirror)], TABLES)
+    def beam(b):
+        b.materials["desk"]["shader"] = "Shader Forge/volumeLight"
+    p = plan_library([bundle(tmp_path, change=beam)], TABLES)
     m = p.maps[0]
     assert not m.drawn(DESK_TOP) and m.drawn(WALL)
     assert [a.game_name for a in p.left_out_assets.values()] == ["p_vase_00", "p_desk_00"]
     report = build_report(p)
     tiers = report["maps"][0]["shader_tiers"]
-    assert tiers == [{"shader": "FX/MirrorReflection_Transparent", "level": "skipped", "reason": "mirror",
+    assert tiers == [{"shader": "Shader Forge/volumeLight", "level": "skipped", "reason": "volumetric light",
                       "materials": 1, "draws": 8}]
-    assert "mirror" in markdown(report)
+    assert "volumetric light" in markdown(report)
+
+
+@pytest.mark.parametrize("shader", ["FX/MirrorReflection_Transparent", "FX/MirrorReflection"])
+def test_a_mirror_is_drawn_opaque_as_an_approximated_mirror(tmp_path, shader):
+    """ADR 0048: KK's mirror blends, but its colour's alpha is 1."""
+    from kkbp_maps.builder import shaders
+    def mirror(b):
+        b.materials["desk"]["shader"] = shader
+        b.materials["desk"]["blend_mode"] = "alpha"
+    p = plan_library([bundle(tmp_path, change=mirror)], TABLES)
+    assert p.maps[0].drawn(DESK_TOP)
+    t = shaders.tier(shader)
+    assert (t.model, t.level) == ("mirror", shaders.APPROXIMATED)
+    assert shaders.blend_mode({"shader": shader, "keywords": [], "blend_mode": "alpha"}) == "opaque"
+
+
+@pytest.mark.parametrize("old", ["Particles/Alpha Blended", "Particles/Anim Alpha Blended", "Particles/Additive",
+                                 "Particles/VertexLit Blended"])
+def test_kks_draws_the_particle_shaders_unity_renamed_as_kk_did(old):
+    from kkbp_maps.builder import shaders
+    assert shaders.tier(f"Legacy Shaders/{old}") == shaders.tier(old)
 
 
 def test_heat_distortion_is_drawn_as_a_filter_that_casts_no_shadow(tmp_path):
@@ -244,6 +278,10 @@ def test_a_map_with_another_maps_geometry_is_that_map(tmp_path):
     b = bundle(tmp_path, key="studio/map/a_studio", name="s", change=lambda x: x.map.update(outdoor=True))
     p = plan_library([a, b], TABLES)
     assert [m.key for m in p.maps] == ["map/scene/a"] and p.maps[0].twins == ["studio/map/a_studio"]
+    assert p.twin_of("studio/map/a_studio") is p.maps[0] and p.twin_of("map/scene/a") is None
+    report = build_report(p)
+    assert report["maps"][0]["twins"] == ["studio/map/a_studio"] and report["not_built"] == []
+    assert "`studio/map/a_studio`" in markdown(report)
 
 
 def test_batched_copies_in_another_map_are_the_same_prop(tmp_path):

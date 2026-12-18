@@ -45,7 +45,8 @@ class KKBPMAPS_UL_maps(bpy.types.UIList):
     def draw_item(self, context, layout, data, item, icon, active_data, active_property, index=0, flt_flag=0):
         row = layout.row(align=True)
         row.prop(item, "selected", text="")
-        row.label(text=item.name, icon="SCENE_DATA" if item.studio_only else "WORLD")
+        row.label(text=f"[KK port] {item.name}" if item.from_kk else item.name,
+                  icon="SCENE_DATA" if item.studio_only else "WORLD")
         sub = row.row()
         sub.alignment = "RIGHT"
         sub.label(text=f"{item.megabytes:.0f} MB")
@@ -112,7 +113,7 @@ class KKBPMAPS_PT_maps(Base, bpy.types.Panel):
         row.operator("kkbp_maps.select", text="All").select = True
         row.operator("kkbp_maps.select", text="None").select = False
         chosen = [m for m in settings.maps if m.selected]
-        disk, seconds = driver.estimate([int(m.megabytes * 2**20) for m in chosen])
+        disk, seconds = driver.estimate(session().install.game.id, [int(m.megabytes * 2**20) for m in chosen])
         layout.label(text=f"{len(chosen)} of {len(settings.maps)} Maps: about {disk / 2**30:.1f} GB, "
                           f"{_duration(seconds)}", icon="TIME")
 

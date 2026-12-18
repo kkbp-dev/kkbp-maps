@@ -1,5 +1,5 @@
 """A survey of a built Map file for placing Capture Views: each Map Variant's bounds, and a top-down
-Workbench render with a 10 m grid. Game content, so it goes to an ignored folder (ADR 0007).
+Workbench render with a 10 m grid. The bounds are in the game's space, as Capture Views are. Game content, so it goes to an ignored folder (ADR 0007).
 
     blender -b <map.blend> --python tests/blender/survey.py -- <out folder>
 """
@@ -29,7 +29,8 @@ for coll in bpy.data.collections:
                 continue
             lo = Vector(map(min, lo, p))
             hi = Vector(map(max, hi, p))
-    report[coll.name] = {"min": list(lo), "max": list(hi)}
+    origin = Vector(coll.get("kkbp_maps_origin", (0.0, 0.0, 0.0)))   # Capture Views are in the game's space (ADR 0047)
+    report[coll.name] = {"min": list(lo + origin), "max": list(hi + origin)}
 
     inst = bpy.data.objects.new("survey", None)
     inst.instance_type = "COLLECTION"

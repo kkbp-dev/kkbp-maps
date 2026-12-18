@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 
 id = "kkbp_maps"
-version = "0.1.0"
+version = "0.2.0"
 name = "kkbp-maps"
-tagline = "Builds asset libraries from the maps of your own KK install"
+tagline = "Builds asset libraries from the maps of your KK or KKS install"
 maintainer = "kkbp-dev"
 type = "add-on"
 tags = ["Import-Export"]

@@ -5,6 +5,7 @@ committing.
     python3 tools/preview_cameras.py "<out>/KKS Maps"                  # every Map file in a Map Library
     python3 tools/preview_cameras.py "<out>/KKS Maps/Maps/Park.blend"  # or some of them
     python3 tools/preview_cameras.py ... --blender latest --dry-run
+    python3 tools/preview_cameras.py ... --name Camera                 # a camera named otherwise
 
 Place the camera in a built Map file, name it "Preview" and save the file; the Map file's scene names
 its Map. The Game is the Map Library's folder name ("KKS Maps"). The files are only read: Blender opens
@@ -28,12 +29,12 @@ from build_golden import blender_path  # noqa: E402
 
 READ = """
 import bpy, json, sys
-files, out = json.loads(sys.argv[-2]), sys.argv[-1]
+name, files, out = sys.argv[-3], json.loads(sys.argv[-2]), sys.argv[-1]
 found = []
 for f in files:
     bpy.ops.wm.open_mainfile(filepath=f, load_ui=False)
     scene = bpy.data.scenes[0]
-    cam = bpy.data.objects.get(%(name)r)
+    cam = bpy.data.objects.get(name)
     entry = {"file": f, "map": scene.get("kkbp_maps_map")}
     if cam is not None and cam.type == "CAMERA":
         m = cam.matrix_world
@@ -41,7 +42,7 @@ for f in files:
         entry.update(location=list(m.to_translation()), rotation=list(m.to_euler("XYZ")), lens=lens)
     found.append(entry)
 json.dump(found, open(out, "w"))
-""" % {"name": pc.CAMERA_NAME}
+"""
 
 
 def map_files(paths: list[Path]) -> tuple[str, list[Path]]:
@@ -58,6 +59,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("paths", nargs="+", type=Path, help="Map Libraries or Map files")
     ap.add_argument("--blender", choices=("min", "latest"), default="min")
+    ap.add_argument("--name", default=pc.CAMERA_NAME, help=f"the camera's name ({pc.CAMERA_NAME!r} by default)")
     ap.add_argument("--dry-run", action="store_true", help="print what would change, write nothing")
     args = ap.parse_args(argv)
     game, files = map_files(args.paths)
@@ -65,7 +67,7 @@ def main(argv: list[str]) -> int:
         script, out = Path(tmp) / "read.py", Path(tmp) / "found.json"
         script.write_text(READ, encoding="utf-8")
         run = subprocess.run([str(blender_path(args.blender)), "-b", "--factory-startup", "--python", str(script),
-                              "--", json.dumps([str(f.resolve()) for f in files]), str(out)],
+                              "--", args.name, json.dumps([str(f.resolve()) for f in files]), str(out)],
                              capture_output=True, text=True)
         if not out.is_file():
             print(run.stderr[-2000:] or run.stdout[-2000:])
@@ -86,7 +88,7 @@ def main(argv: list[str]) -> int:
     for key in changed:
         print(f"{key}: {'updated' if key in pc.load(game) else 'added'}")
     if missing:
-        print(f"{len(missing)} Map files have no camera named {pc.CAMERA_NAME!r}: {', '.join(sorted(missing))}")
+        print(f"{len(missing)} Map files have no camera named {args.name!r}: {', '.join(sorted(missing))}")
     if changed and not args.dry_run:
         pc.path(game).write_text(pc.text(table), encoding="utf-8", newline="\n")
         print(f"wrote {pc.path(game).relative_to(REPO)}; review the diff before committing")

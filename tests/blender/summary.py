@@ -139,6 +139,13 @@ def relationship_lines() -> int:
                if space.type == "VIEW_3D" and space.overlay.show_relationship_lines)
 
 
+def not_at_rest() -> list[str]:
+    """Objects whose own Location, Rotation or Scale isn't at rest: the game's placement is in the delta
+    transform (ADR 0046). Cameras are the user's to place."""
+    return sorted(o.name for o in bpy.data.objects if o.type != "CAMERA" and (
+        any(o.location) or tuple(o.rotation_quaternion) != (1.0, 0.0, 0.0, 0.0) or any(abs(v - 1.0) > 0 for v in o.scale)))
+
+
 def summarize(cats: dict) -> dict:
     trees = list(bpy.data.node_groups)  # fingerprint() adds and removes a scratch group as it goes
     groups = {g.name: fingerprint(g) for g in trees if not g.get(PREFIX + "hash")}
@@ -158,7 +165,8 @@ def summarize(cats: dict) -> dict:
     return {
         "scene": {"engine": bpy.context.scene.render.engine, "view_transform": bpy.context.scene.view_settings.view_transform,
                   "world": bpy.context.scene.world.name if bpy.context.scene.world else None,
-                  "file_browser_folders": file_browser_folders(), "relationship_lines": relationship_lines()},
+                  "file_browser_folders": file_browser_folders(), "relationship_lines": relationship_lines(),
+                  "not_at_rest": not_at_rest()},
         "assets": {f"{type(idb).__name__} {idb.name}": asset(idb, cats)
                    for idb in list(bpy.data.collections) + list(bpy.data.worlds) if idb.asset_data},
         "collections": {c.name: collection(c) for c in bpy.data.collections},

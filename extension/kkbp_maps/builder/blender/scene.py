@@ -2,7 +2,8 @@
 
 - A **Map Variant** is a collection asset holding every node it shows: an object per node (an empty
   where the node has no renderer or draws nothing), named as the game names it and parented as the
-  bundle does, so transforms stay exact. Its clouds or stars come with it; nodes it hides don't. Its sun
+  bundle does, so transforms stay exact. Each object's placement is its delta transform, its own
+  Location, Rotation and Scale left at rest (ADR 0046). Its clouds or stars come with it; nodes it hides don't. Its sun
   is in the collection and its World is a World asset of the same name (ADR 0020).
 - A **Prop or Structure** is a collection asset of its first Placement's nodes, its root at the origin.
 - A renderer that draws a blended material draws through a child object at the centre of its bounds,
@@ -125,10 +126,7 @@ class FileBuilder:
         if mesh is None:
             obj.empty_display_type = "PLAIN_AXES"
             obj.empty_display_size = 0.25
-        obj.rotation_mode = "QUATERNION"
-        obj.location = node["translation"]
-        obj.rotation_quaternion = node["rotation"]
-        obj.scale = node["scale"]
+        place(obj, node["translation"], node["rotation"], node["scale"])
         collection.objects.link(obj)
         if parent is not None:
             obj.parent = parent
@@ -138,7 +136,7 @@ class FileBuilder:
             first = bpy.data.objects.new(f"{node['name']} blended", mesh)
             collection.objects.link(first)
             first.parent = obj
-            first.location = centre
+            place(first, centre)
             first["kkbp_maps_sorting"] = True
             out = [obj, first]
         elif mesh is None:
@@ -167,6 +165,16 @@ class FileBuilder:
                 target.visible_transmission = target.visible_volume_scatter = False
                 target.hide_select = True
         return out
+
+
+def place(obj, location=(0.0, 0.0, 0.0), rotation=(1.0, 0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):
+    """Places an object in its delta transform, leaving its own Location, Rotation and Scale at rest, so
+    clearing them (Alt+G, Alt+R, Alt+S) puts it back where the game placed it (ADR 0046)."""
+    obj.rotation_mode = "QUATERNION"
+    obj.location, obj.rotation_quaternion, obj.scale = (0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0), (1.0, 1.0, 1.0)
+    obj.delta_location = location
+    obj.delta_rotation_quaternion = rotation
+    obj.delta_scale = scale
 
 
 def _keep_wind(obj, bundle, node: dict):
@@ -324,11 +332,8 @@ def _light_object(game: str, light: dict, name: str, reach_m: float | None = Non
             data.spot_blend = look.number("spot_blend", convention.spot_blend)
     data.use_shadow = light["shadows"] != "none"
     obj = bpy.data.objects.new(name, data)
-    obj.rotation_mode = "QUATERNION"
-    if light["type"] != "point":
-        obj.rotation_quaternion = light["rotation"]
-    if light["type"] != "directional":
-        obj.location = light["position"]
+    place(obj, light["position"] if light["type"] != "directional" else (0.0, 0.0, 0.0),
+          light["rotation"] if light["type"] != "point" else (1.0, 0.0, 0.0, 0.0))
     return obj
 
 
@@ -412,9 +417,7 @@ def build_asset(plan: LibraryPlan, asset, fb: FileBuilder, base_cache: dict, gra
         parent = objects.get(n["parent"]) if i != root else None
         obj = fb.make_object(b, n, m.draws.get(i, ()), coll, parent, material_for)[0]
         if i == root:
-            obj.location = (0.0, 0.0, 0.0)
-            obj.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
-            obj.scale = (1.0, 1.0, 1.0)
+            place(obj)
             obj[PROP_ASSET] = asset.hash
             obj[PROP_KIND] = asset.kind
         objects[i] = obj

@@ -95,3 +95,4 @@ Numbered so code and reviews can point at them. Each says what holds now.
 - [0043 KK's heat-distortion water is drawn as a colour filter](../adr/0043-kk-heat-distortion-water-is-drawn-as-a-colour-filter.md)
 - [0044 A built-in Plane drawn with a material is carried](../adr/0044-a-built-in-plane-drawn-with-a-material-is-carried.md)
 - [0045 A Map Variant without a game thumbnail gets a rendered preview](../adr/0045-a-map-variant-without-a-game-thumbnail-gets-a-rendered-preview.md)
+- [0046 An object keeps where the game put it in its delta transform](../adr/0046-an-object-keeps-where-the-game-put-it-in-its-delta-transform.md)

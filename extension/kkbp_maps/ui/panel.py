@@ -45,13 +45,10 @@ class KKBPMAPS_UL_maps(bpy.types.UIList):
     def draw_item(self, context, layout, data, item, icon, active_data, active_property, index=0, flt_flag=0):
         row = layout.row(align=True)
         row.prop(item, "selected", text="")
-        row.label(text=item.name, icon="SCENE_DATA" if item.studio_only else "WORLD")
+        row.label(text=f"[KK port] {item.name}" if item.from_kk else item.name,
+                  icon="SCENE_DATA" if item.studio_only else "WORLD")
         sub = row.row()
         sub.alignment = "RIGHT"
-        if item.from_kk:
-            tag = sub.row()
-            tag.active = False
-            tag.label(text="KK")
         sub.label(text=f"{item.megabytes:.0f} MB")
 
     def filter_items(self, context, data, propname):

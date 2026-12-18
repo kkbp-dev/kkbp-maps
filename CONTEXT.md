@@ -43,8 +43,8 @@ A Map listed in a Game's Studio rather than its story or free mode. It is a Map 
 _Avoid_: studio scene, studio stage
 
 **KK Map in KKS**:
-A Map KKS's Studio carries over from KK and lists under a category of its own. The panel lists these after the Game's own Maps and leaves them unticked.
-_Avoid_: port, legacy map
+A Map KKS's Studio carries over from KK and lists under a category of its own. The panel lists these after the Game's own Maps, prefixed [KK port], and leaves them unticked.
+_Avoid_: legacy map
 
 ### The Map Bundle
 

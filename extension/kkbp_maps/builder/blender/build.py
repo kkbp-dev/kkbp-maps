@@ -27,6 +27,7 @@ from ... import compat
 from .. import NAME, VERSION
 from ..catalogs import FILE_NAME as CATALOG_FILE, catalog_file
 from ..names import NameTables
+from .. import preview_cameras
 from .. import look
 from ..plan import LibraryPlan, plan_library
 from ..report import build_report, markdown
@@ -184,6 +185,7 @@ def _map_file(plan: LibraryPlan, m, library: Path, previews_on: bool) -> dict:
         scene.eevee.ray_tracing_options.use_denoise = False
     catalog = plan.catalog_id(m.catalog)
     with_preview = 0
+    unthumbed = []
     for coll, vp in zip(collections, m.variants):
         scene.collection.children.link(coll)
         world = bpy.data.worlds[coll["kkbp_maps_world"]]
@@ -194,6 +196,9 @@ def _map_file(plan: LibraryPlan, m, library: Path, previews_on: bool) -> dict:
         if previews_on and vp.thumbnail and previews.from_image_file(coll, m.bundle.texture_path(vp.thumbnail)):
             previews.from_image_file(world, m.bundle.texture_path(vp.thumbnail), round_=True)
             with_preview += 1
+        elif previews_on:
+            unthumbed.append((coll, world))
+    with_preview += previews.render_variants(scene, unthumbed, plan.preview_camera_of(m))   # ADR 0045
     for layer_coll in list(bpy.context.view_layer.layer_collection.children)[1:]:
         layer_coll.exclude = True   # the file opens on its first Map Variant
     scene.world = bpy.data.worlds[collections[0]["kkbp_maps_world"]]
@@ -252,7 +257,8 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
     look.set_switches(args.look)
     bundles = [bundle_contract.read(p) for p in args.bundles]
-    plan = plan_library(bundles, NameTables.load(bundles[0].game), camera=args.camera)
+    plan = plan_library(bundles, NameTables.load(bundles[0].game), camera=args.camera,
+                        preview_cameras=preview_cameras.load(bundles[0].game))
     for s in args.step or steps(plan):
         build_step(plan, args.library, s, previews_on=not args.no_previews,
                    log=lambda text: print(f"  {text}", flush=True),

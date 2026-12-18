@@ -116,6 +116,11 @@ class LibraryPlan:
     left_out_assets: dict[str, AssetPlan]  # Candidates with nothing drawn
     grades: list[tuple[str, str, str]]     # (LUT texture id, LUT name, Map key) of each distinct Grade
     camera: str | None = None              # a Camera Profile for every Map instead of each Map's own
+    preview_cameras: dict = field(default_factory=dict)   # Map key -> PreviewCamera (ADR 0045)
+
+    def preview_camera_of(self, m: "MapPlan"):
+        """Map m's Preview Camera, or one of its twins' (D22), or None for the automatic viewpoint."""
+        return next((self.preview_cameras[k] for k in [m.key, *m.twins] if k in self.preview_cameras), None)
 
     def camera_of(self, m: "MapPlan") -> str:
         """The Camera Profile that shows Map m."""
@@ -218,7 +223,8 @@ def trilight_sh(ambient: dict) -> list[float]:
     return out
 
 
-def plan_library(bundles: list[Bundle], tables: NameTables, camera: str | None = None) -> LibraryPlan:
+def plan_library(bundles: list[Bundle], tables: NameTables, camera: str | None = None,
+                 preview_cameras: dict | None = None) -> LibraryPlan:
     """The plan for one Game's Map Library; `bundles` in build order, all of one Game. `camera` shows
     every Map through that Camera Profile instead of its own (the look check builds Studio's view)."""
     games = {b.game for b in bundles}
@@ -267,7 +273,7 @@ def plan_library(bundles: list[Bundle], tables: NameTables, camera: str | None =
             asset.outdoor.add(m.outdoor)
             for root in c["placements"]:
                 m.roots[root] = key
-    return LibraryPlan(game, tables, maps, assets, left_out, list(grades.values()), camera)
+    return LibraryPlan(game, tables, maps, assets, left_out, list(grades.values()), camera, preview_cameras or {})
 
 
 def match_batched(bundles: list[Bundle]) -> dict[str, str]:

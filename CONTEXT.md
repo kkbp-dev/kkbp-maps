@@ -162,6 +162,10 @@ _Avoid_: sample map, test map, fixture
 A frame the running game renders of a Map Variant from a Capture View, made only by developers, that a Blender render of the same Map Variant is compared with.
 _Avoid_: screenshot, ground truth
 
+**Preview Camera**:
+The camera a Map Variant's preview is rendered from where the game gives it no thumbnail, set by hand per Map and kept in the repository as Game data. A Map without one is rendered from a viewpoint the Builder finds in it.
+_Avoid_: thumbnail camera, Capture View (that one is for the look check)
+
 **Capture View**:
 A fixed camera for one Map Variant, its position, target and field of view in Blender's space, kept in the repository as data, from which a Reference Capture is taken and the Blender render made.
 _Avoid_: camera preset, shot

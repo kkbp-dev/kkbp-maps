@@ -1,6 +1,7 @@
-"""Asset previews (D18): Map Variants show the game's own thumbnail, and their Worlds the same thumbnail
-cut to a circle (shapes.round_preview); Props and Structures get an EEVEE render from a fixed
-three-quarter camera, in a grey world with one sun."""
+"""Asset previews (D18): Map Variants show the game's own thumbnail, or where the game has none an EEVEE
+render from inside the Map (ADR 0045), and their Worlds the same picture cut to a circle
+(shapes.round_preview); Props and Structures get an EEVEE render from a fixed three-quarter camera, in a
+grey world with one sun."""
 
 from __future__ import annotations
 
@@ -140,3 +141,98 @@ def render(collections: list) -> int:
     bpy.data.scenes.remove(scene)
     bpy.data.worlds.remove(world)
     return done
+
+
+def render_variants(scene, shown: list, camera=None) -> int:
+    """Renders the preview of each (collection, World) in `shown`, a Map Variant the game gives no
+    thumbnail, from the Map's Preview Camera if it has one (`camera`), else from inside the Map at the
+    automatic viewpoint (ADR 0045, builder/viewpoint.py), with its own World and lights. Its
+    World gets the same render cut to a circle. Leaves the scene's settings and visible layers as they
+    were. Returns how many got one."""
+    from .. import viewpoint
+
+    if not shown:
+        return 0
+    layers = {lc.collection.name: lc for lc in bpy.context.view_layer.layer_collection.children}
+    was = {name: lc.exclude for name, lc in layers.items()}
+    r, ee = scene.render, scene.eevee
+    kept = (scene.camera, scene.world, r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath,
+            r.film_transparent, r.image_settings.file_format, ee.taa_render_samples)
+    cam = bpy.data.objects.new(".KKM preview camera", bpy.data.cameras.new(".KKM preview camera"))
+    cam.data.lens = viewpoint.LENS_MM
+    cam.data.clip_start, cam.data.clip_end = 0.05, 20000.0
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+    r.resolution_x, r.resolution_y = viewpoint.SIZE
+    r.resolution_percentage = 100
+    r.film_transparent = False
+    r.image_settings.file_format = "PNG"
+    ee.taa_render_samples = 16
+    done = 0
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "preview.png"
+            for coll, world in shown:
+                for name, lc in layers.items():
+                    lc.exclude = name != coll.name
+                bpy.context.view_layer.update()
+                if camera is not None:
+                    cam.location, cam.rotation_euler, cam.data.lens = camera.location, camera.rotation, camera.lens
+                elif not _place(cam, scene, coll, viewpoint):
+                    continue
+                scene.world = world
+                r.filepath = str(out)
+                bpy.ops.render.render(write_still=True)
+                if from_image_file(coll, out):
+                    from_image_file(world, out, round_=True)
+                    done += 1
+                _free_images()
+    finally:
+        (scene.camera, scene.world, r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath,
+         r.film_transparent, r.image_settings.file_format, ee.taa_render_samples) = kept
+        for name, lc in layers.items():
+            lc.exclude = was[name]
+        data = cam.data
+        bpy.data.objects.remove(cam)
+        bpy.data.cameras.remove(data)
+    return done
+
+
+def _place(cam, scene, coll, viewpoint) -> bool:
+    boxes = []
+    for obj in coll.all_objects:
+        if obj.type == "MESH" and len(obj.data.vertices):
+            m = _world_matrix(obj)
+            pts = [m @ c for c in _mesh_box(obj.data)]
+            boxes.append((tuple(min(p[i] for p in pts) for i in range(3)), tuple(max(p[i] for p in pts) for i in range(3))))
+    box = viewpoint.extent(boxes)
+    if box is None:
+        return False
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    found = []
+    for x, y in viewpoint.spots(box):
+        hits, z = [], box[1][2] + 1.0
+        while len(hits) < 64:
+            hit, location, normal, *_ = scene.ray_cast(depsgraph, Vector((x, y, z)), Vector((0.0, 0.0, -1.0)))
+            if not hit:
+                break
+            hits.append((location.z, normal.z))
+            z = location.z - 0.001
+        eye, room = viewpoint.floor(hits)
+        if eye is None:
+            found.append((x, y, None, False, []))
+            continue
+        lengths = []
+        for turn in viewpoint.directions():
+            dx, dy = viewpoint.heading(turn)
+            hit, location, *_ = scene.ray_cast(depsgraph, Vector((x, y, eye)), Vector((dx, dy, 0.0)),
+                                               distance=viewpoint.FAR)
+            lengths.append((location - Vector((x, y, eye))).length if hit else None)
+        found.append((x, y, eye, room, lengths))
+    chosen = viewpoint.choose(found)
+    if chosen is None:
+        return False
+    x, y, z, turn = chosen
+    cam.location = (x, y, z)
+    cam.rotation_euler = (math.pi / 2, 0.0, turn)
+    return True

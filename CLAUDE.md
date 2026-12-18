@@ -45,6 +45,7 @@ Status: Phases 1 and 2 of [docs/design/roadmap.md](docs/design/roadmap.md) are d
 | Build copies of the Golden Maps on `min` then `latest`, summarize the files and compare the build snapshot, in the background (about 30 s of building per Blender build, plus a summary per file) | `python3 tools/build_golden.py` |
 | Record the build snapshot after an intended change (review the diff) | `python3 tools/build_golden.py --update-snapshot` |
 | The look check: build the Golden Maps, render the Capture Views, compare with the Reference Captures (both passes) and the look snapshot, in the background; `--camera game` for the story game's | `../kkbp/importer/.venv/bin/python -I tools/look.py [--blender latest] [--camera game]` |
+| Record the Preview Cameras placed (as cameras named `Preview`) in built Map files (review the diff) | `python3 tools/preview_cameras.py "<out>/KKS Maps" [--dry-run]` |
 | Record the look snapshot after an intended change (review the diff), per Blender build and Camera Profile | `../kkbp/importer/.venv/bin/python -I tools/look.py --no-render --update-snapshot [--blender latest] [--camera game]` |
 | Lock the pinned dependencies after raising a pin in `deps/__init__.py` (reads PyPI; review the diff) | `python3 tools/lock_deps.py` |
 | Make the zips, one per platform, into `dist/` (downloads the locked wheels once into `dist/wheels/`) | `python3 tools/package.py` |

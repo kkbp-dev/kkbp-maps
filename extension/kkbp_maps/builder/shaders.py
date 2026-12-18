@@ -116,7 +116,12 @@ TIERS: dict[str, Tier] = {
     "NatureManufacture Shaders/Water/Water River Mobile": _water("_ShalowColor", depth_model="river"),
     "NatureManufacture Shaders/Water/Water River Tesseled": _water("_ShalowColor", depth_model="river"),
     "NatureManufacture Shaders/Water/Water River Tesseled Vertex Color": _water("_ShalowColor", depth_model="river"),
+    # Unity 2018 renamed the particle shaders without changing them: KK's foliage in KKS's Studio.
+    "Legacy Shaders/Particles/Alpha Blended": _unlit(tint="_TintColor", tint_scale=2.0),
+    "Legacy Shaders/Particles/Anim Alpha Blended": _unlit(APPROXIMATED, "its texture sheet animation isn't played",
+                                                          tint="_TintColor", tint_scale=2.0),
     "Legacy Shaders/Particles/VertexLit Blended": _unlit(APPROXIMATED, "drawn unlit", tint="_EmisColor"),
+    "Legacy Shaders/Particles/Additive": _unlit(tint="_TintColor", tint_scale=2.0),
     "FX/MirrorReflection": _skip("mirror"),
     "Custom/MiniMapRoad": _skip("mini-map overlay"),
 }

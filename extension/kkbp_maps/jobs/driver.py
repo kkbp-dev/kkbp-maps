@@ -295,6 +295,14 @@ def list_maps(python: str, game_folder: str, site: list[str], result: Path, *, t
     return {"error": f"Listing the Maps failed: {tail[0]}"}
 
 
+def panel_order(maps: list[dict]) -> list[dict]:
+    """The listed Maps in the panel's order: the Game's own first, in the listing's order, then the KK Maps
+    in KKS, in Studio's order."""
+    own = [m for m in maps if not m.get("from_kk")]
+    kk = sorted((m for m in maps if m.get("from_kk")), key=lambda m: (m.get("list_numbers") or [0])[0])
+    return own + kk
+
+
 # --- estimates --------------------------------------------------------------------------------------
 
 BLENDER_START_S = 5.0   # for Blender to start each step

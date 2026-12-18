@@ -156,6 +156,15 @@ def test_the_estimate_is_measured_per_game():
     assert driver.estimate("KKS", [2**20])[0] > driver.estimate("KK", [2**20])[0]
 
 
+def test_the_panel_lists_kk_maps_in_kks_last_in_studios_order():
+    listed = [{"key": "map/scene/beach", "list_numbers": [5]},
+              {"key": "studio/map/park", "from_kk": True, "list_numbers": [40]},
+              {"key": "studio/map/1f", "from_kk": True, "list_numbers": [1]},
+              {"key": "studio/map/beach_studio", "from_kk": False, "list_numbers": [70]}]
+    assert [m["key"] for m in driver.panel_order(listed)] == [
+        "map/scene/beach", "studio/map/beach_studio", "studio/map/1f", "studio/map/park"]
+
+
 @pytest.mark.skipif(not GAME.is_dir(), reason="no KK install")
 def test_the_worker_lists_the_maps_on_this_python(tmp_path):
     listed = driver.list_maps(sys.executable, str(GAME), [], tmp_path / "list.json")

@@ -49,6 +49,7 @@ class KKBPMapsMap(bpy.types.PropertyGroup):
     name: StringProperty()
     selected: BoolProperty(name="Build", default=True)
     studio_only: BoolProperty()
+    from_kk: BoolProperty()   # a KK Map in KKS: listed last, not chosen at first
     megabytes: FloatProperty()
 
 

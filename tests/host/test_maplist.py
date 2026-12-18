@@ -117,3 +117,19 @@ def test_a_studio_map_named_after_a_story_map_shows_its_thumbnails(tmp_path):
     assert by_key["studio/map/park_studio"].thumbnail == by_key["map/scene/park"].thumbnail
     assert by_key["studio/map/park_studio"].outdoor is None   # only the thumbnails are borrowed
     assert by_key["studio/map/bushitu_studio"].thumbnail is None   # no story Map of that name
+
+
+def test_kks_studio_marks_the_kk_maps_by_their_category(tmp_path):
+    """KKS's Studio files the Maps it carries over from KK under category 0, and its own under 1."""
+    install = detect(make_install(tmp_path / "KKS", "KoikatsuSunshine_Data", bundles=[
+        "studio/map/bushitu.unity3d", "studio/map/beach_studio.unity3d", "studio/info/00.unity3d"]))
+    rows = {"list": [{"list": ["管理番号", "カテゴリ", "名称", "バンドルパス"]},
+                     {"list": ["33", "0", "空き部室", "studio/map/bushitu.unity3d"]},
+                     {"list": ["70", "1", "ビーチ", "studio/map/beach_studio.unity3d"]}]}
+    maps, _ = list_maps(install, lambda path: [("Map_00", rows)] if "studio/info" in path.as_posix() else [])
+    assert {m.key: m.from_kk for m in maps} == {"studio/map/beach_studio": False, "studio/map/bushitu": True}
+
+
+def test_kk_has_no_kk_maps_to_mark(kk):
+    maps, _ = list_maps(kk, fake_reader)
+    assert not any(m.from_kk for m in maps)

@@ -48,6 +48,10 @@ class KKBPMAPS_UL_maps(bpy.types.UIList):
         row.label(text=item.name, icon="SCENE_DATA" if item.studio_only else "WORLD")
         sub = row.row()
         sub.alignment = "RIGHT"
+        if item.from_kk:
+            tag = sub.row()
+            tag.active = False
+            tag.label(text="KK")
         sub.label(text=f"{item.megabytes:.0f} MB")
 
     def filter_items(self, context, data, propname):

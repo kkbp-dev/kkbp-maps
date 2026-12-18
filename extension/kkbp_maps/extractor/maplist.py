@@ -49,6 +49,7 @@ class MapSource:
     thumbnail: Thumbnail | None = None              # KK: one, the others named by suffix
     thumbnails: dict[str, Thumbnail] = field(default_factory=dict)   # KKS: one per Time of Day
     list_files: set[Path] = field(default_factory=set)
+    from_kk: bool = False         # a KK Map in KKS: Studio files it under KK's Maps
 
     @property
     def lists(self) -> set[str]:
@@ -83,6 +84,7 @@ def list_maps(install: Install, read: ListReader | None = None) -> tuple[list[Ma
                 if entry not in m.entries:
                     m.entries.append(entry)
                 m.list_files.add(path)
+                m.from_kk = m.from_kk or bool(extra.get("from_kk"))
                 if source.list == "map":
                     if m.outdoor is None:
                         m.outdoor = bool(extra.get("outdoor"))
@@ -152,7 +154,9 @@ def _entries(source: MapListSource, behaviours):
                 if (len(cells) <= max(source.columns) or not cells[no].strip().lstrip("-").isdigit()
                         or not cells[bundle].strip()):
                     continue  # the two header rows, and rows without a bundle
-                yield cells[bundle], ListEntry(source.list, int(cells[no]), cells[name]), {}
+                kk = source.kk_maps
+                from_kk = kk is not None and len(cells) > kk[0] and cells[kk[0]].strip() == kk[1]
+                yield cells[bundle], ListEntry(source.list, int(cells[no]), cells[name]), {"from_kk": from_kk}
         else:
             raise ValueError(f"unknown map list layout {source.layout!r}")
 

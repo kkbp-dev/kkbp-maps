@@ -21,6 +21,9 @@ class MapListSource:
     name_prefix: str = ""   # only MonoBehaviours whose name starts with this hold Map rows
     # studio_rows: the columns of a row's number, name and Scene Bundle.
     columns: tuple[int, int, int] = (0, 1, 2)
+    # studio_rows: (column, value) of the rows that name a KK Map in KKS, which KKS's Studio carries over
+    # from KK and files under a category of its own.
+    kk_maps: tuple[int, str] | None = None
     # mapinfo: where a record names its thumbnails by ID per Time of Day (KKS), the folder of the lists
     # that give each ID its bundle and sprite, and the record's field for each Time of Day.
     thumbnail_lists: str = ""
@@ -118,7 +121,7 @@ KKS = Game(
                       thumbnail_ids=(("ThumbnailMorningID", "morning"), ("ThumbnailDayTimeID", "day"),
                                      ("ThumbnailEveningID", "evening"), ("ThumbnailNightID", "night"))),
         MapListSource(list="studio", folder="studio/info", layout="studio_rows", name_prefix="Map_",
-                      columns=(0, 2, 3)),
+                      columns=(0, 2, 3), kk_maps=(1, "0")),
     ),
     studio_suffix="_studio",
     containers=(r"^(p_|o_)ks_",),

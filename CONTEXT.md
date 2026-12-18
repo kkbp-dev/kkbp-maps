@@ -42,6 +42,10 @@ _Avoid_: map root, wrapper, group
 A Map listed in a Game's Studio rather than its story or free mode. It is a Map of its own only when its geometry differs from the story Map's.
 _Avoid_: studio scene, studio stage
 
+**KK Map in KKS**:
+A Map KKS's Studio carries over from KK and lists under a category of its own. The panel lists these after the Game's own Maps and leaves them unticked.
+_Avoid_: port, legacy map
+
 ### The Map Bundle
 
 **Map Bundle**:

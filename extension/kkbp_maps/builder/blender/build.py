@@ -185,6 +185,8 @@ def _map_file(plan: LibraryPlan, m, library: Path, previews_on: bool) -> dict:
         scene.eevee.ray_tracing_options.resolution_scale = "1"   # at full resolution, unblurred
         scene.eevee.ray_tracing_options.use_denoise = False
         scene.eevee.ray_tracing_options.screen_trace_thickness = water.TRACE_THICKNESS
+    if any(o.get("kkbp_maps_mirror") for o in bpy.data.objects):
+        scene.eevee.use_raytracing = True   # a mirror's planar probe works only with ray tracing (ADR 0048)
     catalog = plan.catalog_id(m.catalog)
     with_preview = 0
     unthumbed = []

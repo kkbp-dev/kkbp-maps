@@ -99,17 +99,38 @@ def test_overrides_change_the_kind(tmp_path):
 
 
 def test_skipped_shaders(tmp_path):
-    def mirror(b):
-        b.materials["desk"]["shader"] = "FX/MirrorReflection_Transparent"
-    p = plan_library([bundle(tmp_path, change=mirror)], TABLES)
+    def beam(b):
+        b.materials["desk"]["shader"] = "Shader Forge/volumeLight"
+    p = plan_library([bundle(tmp_path, change=beam)], TABLES)
     m = p.maps[0]
     assert not m.drawn(DESK_TOP) and m.drawn(WALL)
     assert [a.game_name for a in p.left_out_assets.values()] == ["p_vase_00", "p_desk_00"]
     report = build_report(p)
     tiers = report["maps"][0]["shader_tiers"]
-    assert tiers == [{"shader": "FX/MirrorReflection_Transparent", "level": "skipped", "reason": "mirror",
+    assert tiers == [{"shader": "Shader Forge/volumeLight", "level": "skipped", "reason": "volumetric light",
                       "materials": 1, "draws": 8}]
-    assert "mirror" in markdown(report)
+    assert "volumetric light" in markdown(report)
+
+
+@pytest.mark.parametrize("shader", ["FX/MirrorReflection_Transparent", "FX/MirrorReflection"])
+def test_a_mirror_is_drawn_opaque_as_an_approximated_mirror(tmp_path, shader):
+    """ADR 0048: KK's mirror blends, but its colour's alpha is 1."""
+    from kkbp_maps.builder import shaders
+    def mirror(b):
+        b.materials["desk"]["shader"] = shader
+        b.materials["desk"]["blend_mode"] = "alpha"
+    p = plan_library([bundle(tmp_path, change=mirror)], TABLES)
+    assert p.maps[0].drawn(DESK_TOP)
+    t = shaders.tier(shader)
+    assert (t.model, t.level) == ("mirror", shaders.APPROXIMATED)
+    assert shaders.blend_mode({"shader": shader, "keywords": [], "blend_mode": "alpha"}) == "opaque"
+
+
+@pytest.mark.parametrize("old", ["Particles/Alpha Blended", "Particles/Anim Alpha Blended", "Particles/Additive",
+                                 "Particles/VertexLit Blended"])
+def test_kks_draws_the_particle_shaders_unity_renamed_as_kk_did(old):
+    from kkbp_maps.builder import shaders
+    assert shaders.tier(f"Legacy Shaders/{old}") == shaders.tier(old)
 
 
 def test_heat_distortion_is_drawn_as_a_filter_that_casts_no_shadow(tmp_path):

@@ -273,6 +273,8 @@ def base_material(bundle, material_id: str, images: Images) -> bpy.types.ShaderN
         _unlit(g, out, bundle, m, tier, images)
     elif tier.model == "filter":
         _filter(g, out, bundle, m, images)
+    elif tier.model == "mirror":
+        _mirror(g, out, m)
     elif tier.model == "water":
         _water(g, out, bundle, m, tier, images, ((tree_in, WATER_DEPTH_INPUT), (tree_in, WATER_BAKED_INPUT)) if depth_aware else None)
     else:
@@ -689,6 +691,19 @@ def _filter(g: Graph, out, bundle, m, images):
     g.set(out, "Reflections", 0.0)
 
 
+def _mirror(g: Graph, out, m):
+    """A mirror (ADR 0048): a Glossy BSDF of no roughness, tinted by _Color, drawn as it is in both
+    renderers like a filter. In EEVEE what it reflects is already lit and graded."""
+    color = tuple(linear_rgb(m["colors"].get("_Color", [1.0, 1.0, 1.0, 1.0])))
+    glossy = g.node("ShaderNodeBsdfGlossy", Color=(*color[:3], 1.0), Roughness=0.0)
+    g.link(glossy, (out, "BSDF"))
+    g.set(out, "Alpha", 1.0)
+    g.set(out, "Albedo", (0.0, 0.0, 0.0, 1.0))
+    g.set(out, "Occlusion", 1.0)
+    g.link((g.node("ShaderNodeNewGeometry"), "Normal"), (out, "Normal"))
+    g.set(out, "Reflections", 0.0)
+
+
 # --- a Map Variant's light ----------------------------------------------------------------------------
 
 LIGHT_INPUTS = [("Direct", "NodeSocketColor", (0.0, 0.0, 0.0, 1.0)), ("Albedo", "NodeSocketColor", (0.0, 0.0, 0.0, 1.0)),
@@ -955,7 +970,7 @@ def variant_material(bundle, material_id: str, variant_name: str, base, light, t
     b = g.group(base)
     if tint is not None and "Light Tint" in b.inputs:
         b.inputs["Light Tint"].default_value = (*tint, 1.0)
-    if tier.model == "filter":
+    if tier.model in ("filter", "mirror"):
         _filter_outputs(g, (b, "BSDF"))
         _finish(mat, m, tier)
         mat["kkbp_maps_variant"] = variant_name
@@ -987,7 +1002,7 @@ def asset_material(bundle, material_id: str, base, grade) -> bpy.types.Material:
     mat.node_tree.nodes.clear()
     g = Graph(mat.node_tree)
     b = g.group(base)
-    if tier.model == "filter":
+    if tier.model in ("filter", "mirror"):
         _filter_outputs(g, (b, "BSDF"))
         _finish(mat, m, tier)
         return mat

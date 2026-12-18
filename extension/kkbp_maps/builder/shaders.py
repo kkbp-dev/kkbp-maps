@@ -16,7 +16,7 @@ REBUILT, APPROXIMATED, SKIPPED = "rebuilt", "approximated", "skipped"
 
 @dataclass(frozen=True)
 class Tier:
-    model: str | None     # "standard", "unlit", "koikano", "water" or "filter"; None when skipped
+    model: str | None     # "standard", "unlit", "koikano", "water", "filter" or "mirror"; None when skipped
     level: str
     reason: str = ""      # why it is approximated or skipped, for the Build Report
     double_sided: bool = False
@@ -65,6 +65,14 @@ def _filter(reason):
     return Tier("filter", APPROXIMATED, reason, double_sided=True, blend="alpha", casts_shadows=False)
 
 
+def _mirror():
+    """A mirror (ADR 0048): the game draws its reflection with a camera script at run time, so the material
+    holds no picture. Drawn as a perfect mirror, with a planar light probe for EEVEE; opaque even where the
+    game blends it, since its colour's alpha is 1."""
+    return Tier("mirror", APPROXIMATED, "drawn as a Blender mirror, which shows the scene, not the game's "
+                "reflection camera", blend="opaque")
+
+
 def _skip(reason):
     return Tier(None, SKIPPED, reason)
 
@@ -89,7 +97,7 @@ TIERS: dict[str, Tier] = {
     "Unlit/Color": _unlit(tint="_Color"),
     # KK's pools and park fountain: the grabbed frame times _MainTex, shimmering by a scrolling noise.
     "Xffect/heat_distortion": _filter("its animated shimmer isn't drawn"),
-    "FX/MirrorReflection_Transparent": _skip("mirror"),
+    "FX/MirrorReflection_Transparent": _mirror(),
     "Shader Forge/spotLight_beam": _skip("volumetric light"),
     "Shader Forge/spotLight_glow": _skip("volumetric light"),
     "Shader Forge/spotLaser": _skip("volumetric light"),
@@ -122,7 +130,7 @@ TIERS: dict[str, Tier] = {
                                                           tint="_TintColor", tint_scale=2.0),
     "Legacy Shaders/Particles/VertexLit Blended": _unlit(APPROXIMATED, "drawn unlit", tint="_EmisColor"),
     "Legacy Shaders/Particles/Additive": _unlit(tint="_TintColor", tint_scale=2.0),
-    "FX/MirrorReflection": _skip("mirror"),
+    "FX/MirrorReflection": _mirror(),
     "Custom/MiniMapRoad": _skip("mini-map overlay"),
 }
 

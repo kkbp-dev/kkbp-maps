@@ -147,7 +147,10 @@ class FileBuilder:
         else:
             first = obj
             out = [obj]
+        mirror_slots: list[int] = []
         for k, assigned in enumerate(passes(r["draws"], tiers)):
+            if k == 0:
+                mirror_slots = [i for i, (_, t) in assigned.items() if t is not None and t.model == "mirror"]
             target = first
             if k:
                 target = bpy.data.objects.new(f"{node['name']} pass {k + 1}", mesh)
@@ -167,7 +170,42 @@ class FileBuilder:
                 target.visible_camera = target.visible_diffuse = target.visible_glossy = False
                 target.visible_transmission = target.visible_volume_scatter = False
                 target.hide_select = True
+        if mirror_slots:
+            probe = mirror_probe(first, mirror_slots, collection)
+            if probe is not None:
+                out.append(probe)
         return out
+
+
+MIRROR_PROBE_DISTANCE = 0.05   # m in front of and behind a mirror that its planar probe reaches
+
+
+def mirror_probe(obj, slots: list[int], collection) -> bpy.types.Object | None:
+    """A planar light probe over the faces of a mirror's material slots, so EEVEE draws a sharp reflection
+    on them (ADR 0048); Cycles needs none. Its plane is the faces' area-weighted normal through the centre
+    of their bounds, its size their extent; a child of the mirror's object."""
+    mesh = obj.data
+    polys = [p for p in mesh.polygons if p.material_index in slots]
+    if not polys:
+        return None
+    normal = sum((p.normal * p.area for p in polys), Vector())
+    if normal.length < 1e-9:
+        return None
+    turn = normal.normalized().to_track_quat("Z", "Y")
+    back = turn.inverted()
+    points = [back @ mesh.vertices[v].co for p in polys for v in p.vertices]
+    lo = Vector(min(q[a] for q in points) for a in range(3))
+    hi = Vector(max(q[a] for q in points) for a in range(3))
+    centre = turn @ ((lo + hi) / 2)
+    half = (hi - lo) / 2
+    data = bpy.data.lightprobes.new(f"{obj.name} mirror", "PLANE")
+    data.influence_distance = MIRROR_PROBE_DISTANCE
+    probe = bpy.data.objects.new(f"{obj.name} mirror", data)
+    collection.objects.link(probe)
+    probe.parent = obj
+    place(probe, centre, turn, (max(half.x, 1e-3), max(half.y, 1e-3), 1.0))
+    probe["kkbp_maps_mirror"] = True
+    return probe
 
 
 def place(obj, location=(0.0, 0.0, 0.0), rotation=(1.0, 0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):

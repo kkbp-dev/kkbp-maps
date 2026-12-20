@@ -54,9 +54,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--no-previews", action="store_true")
     parser.add_argument("--max-rss-gb", type=float, default=8.0)
     parser.add_argument("--min-available-gb", type=float, default=1.5)
-    parser.add_argument("--min-swap-free-gb", type=float, default=6.0)
+    parser.add_argument("--min-headroom-gb", type=float, default=4.0)
     args = parser.parse_args(argv)
-    limits = Limits(args.max_rss_gb, args.min_available_gb, args.min_swap_free_gb)
+    limits = Limits(args.max_rss_gb, args.min_available_gb, args.min_headroom_gb)
 
     bundles = copy_golden(Path(args.golden) / args.game, GOLDEN[args.game])
     if bundles is None:

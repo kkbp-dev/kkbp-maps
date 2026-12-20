@@ -25,14 +25,14 @@ GB = 2**30
 class Limits:
     max_rss_gb: float = 3.0          # the process's own memory (and its swap, where that is counted)
     min_available_gb: float = 1.5    # the machine's memory left for everything else
-    min_swap_free_gb: float = 6.0    # Linux only: swap left, where there is swap
+    min_headroom_gb: float = 4.0     # Linux only, where there is swap: memory left plus swap left
 
     def capped(self, share: float = 0.6) -> "Limits":
         """These limits with the process cap at most `share` of this machine's memory."""
         total = total_memory()
         if total is None:
             return self
-        return Limits(min(self.max_rss_gb, round(total * share / GB, 1)), self.min_available_gb, self.min_swap_free_gb)
+        return Limits(min(self.max_rss_gb, round(total * share / GB, 1)), self.min_available_gb, self.min_headroom_gb)
 
 
 EXTRACT = Limits(3.0)   # a Golden Map takes under 1 GB
@@ -77,8 +77,8 @@ class Watch:
         if available is not None and available < limits.min_available_gb * GB:
             return f"less than {limits.min_available_gb} GB of memory was left"
         swap = swap_free()
-        if swap is not None and swap < limits.min_swap_free_gb * GB:
-            return f"less than {limits.min_swap_free_gb} GB of swap was left"
+        if swap is not None and available is not None and available + swap < limits.min_headroom_gb * GB:
+            return f"less than {limits.min_headroom_gb} GB of memory and swap was left"
         return ""
 
 
@@ -132,7 +132,8 @@ def total_memory() -> int | None:
 
 
 def swap_free() -> int | None:
-    """Linux only, where a full swap is what freezes the desktop; None where there is no swap."""
+    """Linux only, where running out of memory and swap together is what freezes the desktop;
+    None where there is no swap. Counted with the memory left, never on its own: a small swap is no shortage."""
     if not sys.platform.startswith("linux"):
         return None
     try:

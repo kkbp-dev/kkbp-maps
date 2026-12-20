@@ -6,7 +6,7 @@ registers the extension.
 """
 
 NAME = "kkbp-maps"
-VERSION = "0.2.0"  # the same as blender_manifest.toml's version (tests/host/test_package.py)
+VERSION = "0.2.1"  # the same as blender_manifest.toml's version (tests/host/test_package.py)
 
 
 def register():

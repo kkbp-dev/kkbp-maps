@@ -49,7 +49,7 @@ OFF = ".kkbp-maps-off"
 SEED_YAWS = (0, 90, 180, 270)   # eye-level views about the seed's anchor
 SEED_EYE = 1.6
 # Stop the game before it takes the desktop down (the user's rule): its own memory, or the machine's.
-GAME_MAX_GB, MIN_AVAILABLE_GB, MIN_SWAP_FREE_GB = 10.0, 1.2, 6.0
+GAME_MAX_GB, MIN_AVAILABLE_GB, MIN_HEADROOM_GB = 10.0, 1.2, 6.0   # headroom: memory left plus swap left
 
 # Per Game: its folder, play.sh's name for it, the program each Camera Profile runs in, the processes to
 # watch and stop (Linux keeps 15 characters of a process name), SunLightInfo.Info.Type by Time of Day,
@@ -245,7 +245,7 @@ def game_memory() -> int | None:
 
 
 def memory_breach() -> str:
-    """Why the game must stop now, or "": past GAME_MAX_GB, or the machine short of memory or swap."""
+    """Why the game must stop now, or "": past GAME_MAX_GB, or the machine short of memory, or of memory and swap together."""
     gb = 2 ** 30
     used = game_memory()
     if used is not None and used > GAME_MAX_GB * gb:
@@ -254,8 +254,8 @@ def memory_breach() -> str:
     if available is not None and available < MIN_AVAILABLE_GB * gb:
         return f"only {available / gb:.1f} GB of memory left"
     swap = memory.swap_free()
-    if swap is not None and swap < MIN_SWAP_FREE_GB * gb:
-        return f"only {swap / gb:.1f} GB of swap left"
+    if swap is not None and available is not None and available + swap < MIN_HEADROOM_GB * gb:
+        return f"only {(available + swap) / gb:.1f} GB of memory and swap left"
     return ""
 
 

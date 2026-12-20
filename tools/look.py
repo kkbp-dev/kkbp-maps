@@ -224,7 +224,7 @@ def main(argv: list[str]) -> int:
     root = WORK / (("survey+" if SURVEY else "") + run + "".join(f"+{sw}" for sw in sorted(args.look)) + (f"+{args.tag}" if args.tag else ""))
     if not args.no_render and not build_and_render(args.blender, args.game, look,
                                                    Limits(max_rss_gb=args.max_rss_gb, min_available_gb=1.5,
-                                                          min_swap_free_gb=6.0), args.look, root,
+                                                          min_headroom_gb=4.0), args.look, root,
                                                    args.keep_bundles, camera):
         return 1
     rows = {}

@@ -29,7 +29,7 @@ def test_a_finished_command_reports_its_code():
 
 
 def test_a_command_past_its_cap_is_stopped():
-    code, peak, reason = run_watched(GREEDY, Limits(max_rss_gb=0.1, min_available_gb=0, min_swap_free_gb=0),
+    code, peak, reason = run_watched(GREEDY, Limits(max_rss_gb=0.1, min_available_gb=0, min_headroom_gb=0),
                                      notice=lambda t: None)
     assert code != 0 and reason == "stopped: it passed 0.1 GB" and peak > 0.1 * GB
 
@@ -45,4 +45,26 @@ def test_an_unreadable_counter_leaves_its_rule_out(monkeypatch):
     monkeypatch.setattr(memory, "swap_free", lambda: None)
     watch = Watch(0)
     assert "the memory left" in watch.unread
-    assert watch.breach(None, Limits(min_available_gb=10**6, min_swap_free_gb=10**6)) == ""
+    assert watch.breach(None, Limits(min_available_gb=10**6, min_headroom_gb=10**6)) == ""
+
+
+def _machine(monkeypatch, available_gb: float, swap_free_gb: float | None):
+    monkeypatch.setattr(memory, "available_memory", lambda: int(available_gb * GB))
+    monkeypatch.setattr(memory, "swap_free", lambda: None if swap_free_gb is None else int(swap_free_gb * GB))
+
+
+def test_a_small_swap_with_memory_to_spare_is_no_shortage(monkeypatch):
+    _machine(monkeypatch, available_gb=8, swap_free_gb=2)   # a stock 2 GB swapfile, untouched (issue #7)
+    assert Watch(0).breach(None, Limits()) == ""
+
+
+def test_memory_and_swap_running_short_together_stop_a_step(monkeypatch):
+    _machine(monkeypatch, available_gb=2, swap_free_gb=1.5)
+    assert Watch(0).breach(None, Limits()) == "less than 4.0 GB of memory and swap was left"
+
+
+def test_without_swap_only_the_memory_left_counts(monkeypatch):
+    _machine(monkeypatch, available_gb=2, swap_free_gb=None)
+    assert Watch(0).breach(None, Limits()) == ""
+    _machine(monkeypatch, available_gb=1, swap_free_gb=None)
+    assert Watch(0).breach(None, Limits()) == "less than 1.5 GB of memory was left"

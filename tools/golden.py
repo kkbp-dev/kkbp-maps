@@ -8,8 +8,8 @@ Usage (on a Python with UnityPy, such as KKBP's dev venv):
     ... tools/golden.py --maps map/scene/park                       # only some Maps
 
 The Golden Maps go to golden/<Game>/ (ignored by git; ADR 0007). Each Map is extracted in a process of
-its own, watched: it is stopped if it grows past --max-rss-gb, or if the machine runs low on memory or
-swap, before the desktop would freeze (extension/kkbp_maps/jobs/memory.py; the swap rule is Linux only). The snapshot, tests/snapshots/extract/<Game>.json, holds
+its own, watched: it is stopped if it grows past --max-rss-gb, or if the machine runs low on memory, or
+on memory and swap together, before the desktop would freeze (extension/kkbp_maps/jobs/memory.py; the swap rule is Linux only). The snapshot, tests/snapshots/extract/<Game>.json, holds
 counts, hashes and names only, never game content.
 """
 
@@ -44,7 +44,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--update-snapshot", action="store_true")
     parser.add_argument("--max-rss-gb", type=float, default=3.0)
     parser.add_argument("--min-available-gb", type=float, default=1.5)
-    parser.add_argument("--min-swap-free-gb", type=float, default=6.0)
+    parser.add_argument("--min-headroom-gb", type=float, default=4.0)
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.worker:
@@ -64,7 +64,7 @@ def main(argv: list[str]) -> int:
         if args.max_texture_size:
             cmd += ["--max-texture-size", str(args.max_texture_size)]
         start = time.time()
-        code, peak, reason = run_watched(cmd, Limits(args.max_rss_gb, args.min_available_gb, args.min_swap_free_gb))
+        code, peak, reason = run_watched(cmd, Limits(args.max_rss_gb, args.min_available_gb, args.min_headroom_gb))
         took = time.time() - start
         peak_text = f", peak {peak / 2**30:.2f} GB" if peak else ""
         if code != 0:

@@ -13,12 +13,14 @@ It runs in Blender on Windows, Mac and Linux. It reads the game's files directly
 **Status:** v0.2 builds KK's and KKS's Maps, and is tested on Linux only so far: the Windows and macOS zips are built the same way but haven't been tried yet. SVS comes next (see the [roadmap](docs/design/roadmap.md)).
 
 ### Usage
-1. Install the kkbp-maps zip made for your platform in Blender 5.2 or later (Preferences > Get Extensions > Install from Disk).
-1. In the 3D Viewport's sidebar, open the KKBP Maps tab. Pick your KK or KKS folder (the one with abdata in it) and an output folder.
-1. Press List Maps. Every Map is ticked; untick the ones you don't want. For KKS, its own Maps come first; the KK Maps that KKS's Studio carries over come last, prefixed [KK port], and start unticked. The panel will show you how much disk space and time your selection will take to process (about 2 GB for all of KK's Maps, 9 GB for all of KKS's). Options has a texture size limit, and can skip the previews of Props and Structures to build faster.
-1. Press Build. It runs in the background, so Blender stays usable. Cancel stops it, and Resume carries on from there, even after Blender has closed.
-1. When it's done, press Add to Asset Libraries under Build Report. The Asset Browser then shows KK Maps (or KKS Maps), with its Maps, Props and Structures under the KKBP Maps catalog.
-1. Drag a Map into your scene from the Maps catalog: there is one for each time of day. Drag in its World too for the sky and the light. To look like the game, render in EEVEE with the view transform set to Standard (Render Properties > Color Management). 
-1. You can also drag Props and Structures into your scene.
+1. Install the kkbp-maps zip made for your platform in Blender 5.2 or later (Preferences > Get Extensions > Install from Disk > Select the extension's zip file).
+2. In the 3D Viewport's sidebar, open the KKBP Maps tab. Pick your KK or KKS folder (the one with abdata in it) and an output folder.
+3. Press `List Maps`. Every Map is automatically selected; de-select the ones you don't want in your library.  
+    1. KK and KKS have overlapping map data. If you own KKS, you can build the entire library from that. If you want to keep them separate you can build the KK library, then build the KKS library with the `[KK port]` maps unselected.
+    2. Once you make your selection, the panel will show you how much disk space and time your selection will take to process (about 2 GB for all of KK's Maps, 9 GB for all of KKS's). 
+4. Press `Build` and wait a few minutes for the map data to be extracted. Clicking Cancel or closing Blender stops the build, and Resume let's you resume where it left off. 
+5. When it's done, click the `Add to Asset Libraries` button under Build Report. The Asset Browser then shows a new KKBP Maps catalog with the Maps, Props and Structures you selected earlier
+6. Drag a Map into your scene from the Maps catalog. There's one for each time of day. Drag in its World too for the sky and the light. To look like the game, render in EEVEE with the view transform set to Standard (Render Properties > Color Management). 
+7. You can also drag Props and Structures into your scene.
 
-The output folder holds the Map Library and the Map Bundles it was built from. Building again, after an update or to add Maps, keeps what hasn't changed. Delete Map Bundles frees their disk space and leaves the library as it is; the next Build then reads every Map from the game again.
+The output folder holds the Map Library and the Map Bundles it was built from. Once your build is complete you can safely delete the extracted map bundle data. There's also a button in the panel to automatically delete it.
